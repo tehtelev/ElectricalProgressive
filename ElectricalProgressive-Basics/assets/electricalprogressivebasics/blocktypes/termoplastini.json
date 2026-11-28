@@ -60,19 +60,19 @@
 
   "shapebytype": {
     "*-incomplete-north": {
-      "base": "block/termoplastini/termoplastini_base",
+      "base": "block/termoplastini/termoplastini",
       "rotateY": 0
     },
     "*-incomplete-east": {
-      "base": "block/termoplastini/termoplastini_base",
+      "base": "block/termoplastini/termoplastini",
       "rotateY": 270
     },
     "*-incomplete-south": {
-      "base": "block/termoplastini/termoplastini_base",
+      "base": "block/termoplastini/termoplastini",
       "rotateY": 180
     },
     "*-incomplete-west": {
-      "base": "block/termoplastini/termoplastini_base",
+      "base": "block/termoplastini/termoplastini",
       "rotateY": 90
     },
     "*-formed-north": {
@@ -112,11 +112,65 @@
       "brokenDropsRatio": 1,
       "levels": [
         {
-          "shape": "block/termoplastini/termoplastini_base",
+          "addElements": [
+            "Cube301",
+            "Cube302",
+            "Cube313",
+            "Cube316",
+            "FrameMain3/Cube303",
+            "FrameMain3/Cube304",
+            "FrameMain3/Cube305",
+            "FrameMain3/Cube306",
+            "FrameMain3/Cube307",
+            "FrameMain3/Cube308",
+            "FrameMain3/Cube309",
+            "FrameMain3/Cube310",
+            "FrameMain3/Cube311",
+            "FrameMain3/Cube312",
+            "TermalGenSegment"
+          ],
           "actionLangCode": "game:rollers-construct"
         },
         {
-          "shape": "block/termoplastini/termoplastini",
+          "addElements": [
+            "CoilBase/Cube320",
+            "CoilBase/Cube322",
+            "CoilBase/Cube323",
+            "CoilBase10/Cube363",
+            "CoilBase10/Cube365",
+            "CoilBase10/Cube366",
+            "CoilBase11/Cube368",
+            "CoilBase11/Cube370",
+            "CoilBase11/Cube371",
+            "CoilBase12/Cube373",
+            "CoilBase12/Cube375",
+            "CoilBase12/Cube376",
+            "CoilBase2/Cube324",
+            "CoilBase2/Cube326",
+            "CoilBase2/Cube327",
+            "CoilBase3/Cube328",
+            "CoilBase3/Cube330",
+            "CoilBase3/Cube331",
+            "CoilBase4/Cube333",
+            "CoilBase4/Cube335",
+            "CoilBase4/Cube336",
+            "CoilBase5/Cube338",
+            "CoilBase5/Cube340",
+            "CoilBase5/Cube341",
+            "CoilBase6/Cube343",
+            "CoilBase6/Cube345",
+            "CoilBase6/Cube346",
+            "CoilBase7/Cube348",
+            "CoilBase7/Cube350",
+            "CoilBase7/Cube351",
+            "CoilBase8/Cube353",
+            "CoilBase8/Cube355",
+            "CoilBase8/Cube356",
+            "CoilBase9/Cube358",
+            "CoilBase9/Cube360",
+            "CoilBase9/Cube361",
+            "Cube314"
+          ],
           "actionLangCode": "game:rollers-construct",
           "requireStacks": [
             {

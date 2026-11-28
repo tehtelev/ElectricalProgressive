@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -643,6 +644,40 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
         return null;
     }
 
+    /// <summary>
+    /// Накопленные SelectiveElements (add − remove) для текущего визуального этапа.
+    /// Путь к полному shape: уровни 0.._revealedStages. Пути — точные (без "/*"),
+    /// потому что формы инкрементные/обрезанные: "/*" открыл бы потомков из
+    /// следующих этапов (over-show). Тесселяция рекурсивно тянет путь предков
+    /// (ShapeTesselator.cs L352-362), а каждый новый элемент — предок нового листа,
+    /// поэтому раскрытие новых листьев каждого этапа воссоздаёт набор элементов
+    /// этапа точно.
+    /// </summary>
+    private string[]? GetSelectiveElementsForStage()
+    {
+        if (_levels is not { Length: > 0 })
+            return null;
+
+        var idx = Math.Clamp(_revealedStages, 0, _levels.Length - 1);
+        var set = new HashSet<string>(StringComparer.Ordinal);
+        for (var i = 0; i <= idx; i++)
+        {
+            var level = _levels[i];
+            if (level?.AddElements is { Length: > 0 })
+            {
+                foreach (var add in level.AddElements)
+                    set.Add(add);
+            }
+            if (level?.RemoveElements is { Length: > 0 })
+            {
+                foreach (var rem in level.RemoveElements)
+                    set.Remove(rem);
+            }
+        }
+
+        return set.Count > 0 ? set.ToArray() : null;
+    }
+
     private void ApplyBlockShapeOffset(MeshData mesh)
     {
         var sh = Blockentity.Block?.Shape;
@@ -800,17 +835,16 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
             return mesh;
         }
 
-        var path = GetStageShapePath() ?? GetFullShapePath();
-        var shape = !string.IsNullOrEmpty(path) ? LoadShape(path!) : null;
-        shape ??= LoadFullShape();
+        var shape = LoadFullShape();
         if (shape == null)
             return null;
 
+        var selective = GetSelectiveElementsForStage();
         try
         {
             var texSrc = new ShapeTextureSource(capi, shape, "MachineConstructStage");
             tesselator.TesselateShape("MachineConstructStage", shape, out var mesh, texSrc, rot,
-                0, 0, 0, null, null);
+                0, 0, 0, null, selective);
 
             if (!HasDrawables(mesh))
             {
