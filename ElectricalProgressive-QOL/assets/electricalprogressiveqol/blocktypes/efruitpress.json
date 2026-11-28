@@ -4,8 +4,21 @@
   "entityClass": "BlockEntityEFruitPress",
   "attributes": {
     "blockEProperties": "all",
-    "facesEProperties": [ "north", "east", "south", "west", "up", "down" ],
-    "particlesOffsetPos": [ [ 0.8, 0.7, 1.0 ] ],
+    "facesEProperties": [
+      "north",
+      "east",
+      "south",
+      "west",
+      "up",
+      "down"
+    ],
+    "particlesOffsetPos": [
+      [
+        0.8,
+        0.7,
+        1.0
+      ]
+    ],
     "maxConsumption": 200,
     "energyPerLitre": 1000,
     "voltage": 32,
@@ -13,7 +26,9 @@
     "isolated": true,
     "isolatedEnvironment": true,
     "handbook": {
-      "groupBy": [ "efruitpress-*" ],
+      "groupBy": [
+        "efruitpress-*"
+      ],
       "extraSections": [
         {
           "title": "electricalprogressiveqol:block-handbooktitle-efruitpress",
@@ -26,11 +41,141 @@
       "blueprintShape": "block/efruitpress/efruitpress",
       "levels": [
         {
-          "shape": "block/efruitpress/efruitpress_base",
+          "addElements": [
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear67/GrinderGearTooth67",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear68/GrinderGearTooth68",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear69/GrinderGearTooth69",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear70/GrinderGearTooth70",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear71/GrinderGearTooth71",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear72/GrinderGearTooth72",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGearTooth65",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear74/GrinderGearTooth74",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear75/GrinderGearTooth75",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear76/GrinderGearTooth76",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear77/GrinderGearTooth77",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear78/GrinderGearTooth78",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear79/GrinderGearTooth79",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear80/GrinderGearTooth80",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGearTooth73",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear82/GrinderGearTooth82",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear83/GrinderGearTooth83",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear84/GrinderGearTooth84",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear85/GrinderGearTooth85",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear86/GrinderGearTooth86",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear87/GrinderGearTooth87",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear88/GrinderGearTooth88",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGearTooth81",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear90/GrinderGearTooth90",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear91/GrinderGearTooth91",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear92/GrinderGearTooth92",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear93/GrinderGearTooth93",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear94/GrinderGearTooth94",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear95/GrinderGearTooth95",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear96/GrinderGearTooth96",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGearTooth89",
+            "RecycBase/InvFrameCistBase/barrel/Cube7",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist10/Cube24/Cube25",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist11/Cube26/Cube27",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist12/Cube28/Cube29",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist13/Cube30/Cube31",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist14/Cube32/Cube33",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist15/Cube34/Cube35",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist16/Cube36/Cube37",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist2/Cube8/Cube9",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist3/Cube10/Cube11",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist4/Cube12/Cube13",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist5/Cube14/Cube15",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist6/Cube16/Cube17",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist7/Cube18/Cube19",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist8/Cube20/Cube21",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist9/Cube22/Cube23",
+            "RecycBase/panelBase/Cube262/Cube266/Cube267",
+            "RecycBase/panelBase/Cube264/Cube265",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+            "RecycBase/panelBase/PanelFace/Cube403",
+            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+            "RecycBase/panelBase/PanelFace/Cube409",
+            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+            "RecycBase/panelBase/PanelFace/Cube413",
+            "RecycBase/panelBase/PanelFace/Cube415",
+            "RecycBase/panelBase/PanelFace/Cube417",
+            "particle"
+          ],
           "actionLangCode": "game:rollers-construct"
         },
         {
-          "shape": "block/efruitpress/efruitpress_base",
+          "addElements": [
+            "RecycBase/InvFrameCistBase/Cube39/Cube40",
+            "RecycBase/InvFrameCistBase/Cube39/Cube41",
+            "RecycBase/InvFrameCistBase/GrinderBase/Cube42/Cube43",
+            "RecycBase/InvFrameCistBase/GrinderBase/Cube42/Cube46",
+            "RecycBase/InvFrameCistBase/GrinderBase/Cube42/Cube48",
+            "RecycBase/InvFrameCistBase/GrinderBase/Cube44/Cube45",
+            "RecycBase/InvFrameCistBase/GrinderBase/Cube47",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGear2/GrinderGearTooth2",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGear3/GrinderGearTooth3",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGear4/GrinderGearTooth4",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGear5/GrinderGearTooth5",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGear6/GrinderGearTooth6",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGear7/GrinderGearTooth7",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGear8/GrinderGearTooth8",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear/GrinderGearTooth",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGear18/GrinderGearTooth18",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGear19/GrinderGearTooth19",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGear20/GrinderGearTooth20",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGear21/GrinderGearTooth21",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGear22/GrinderGearTooth22",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGear23/GrinderGearTooth23",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGear24/GrinderGearTooth24",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear17/GrinderGearTooth17",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGear26/GrinderGearTooth26",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGear27/GrinderGearTooth27",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGear28/GrinderGearTooth28",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGear29/GrinderGearTooth29",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGear30/GrinderGearTooth30",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGear31/GrinderGearTooth31",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGear32/GrinderGearTooth32",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear25/GrinderGearTooth25",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGear34/GrinderGearTooth34",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGear35/GrinderGearTooth35",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGear36/GrinderGearTooth36",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGear37/GrinderGearTooth37",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGear38/GrinderGearTooth38",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGear39/GrinderGearTooth39",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGear40/GrinderGearTooth40",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear33/GrinderGearTooth33",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGear42/GrinderGearTooth42",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGear43/GrinderGearTooth43",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGear44/GrinderGearTooth44",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGear45/GrinderGearTooth45",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGear46/GrinderGearTooth46",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGear47/GrinderGearTooth47",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGear48/GrinderGearTooth48",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear41/GrinderGearTooth41",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGear10/GrinderGearTooth10",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGear11/GrinderGearTooth11",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGear12/GrinderGearTooth12",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGear13/GrinderGearTooth13",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGear14/GrinderGearTooth14",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGear15/GrinderGearTooth15",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGear16/GrinderGearTooth16",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis/GrinderGear9/GrinderGearTooth9",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGear58/GrinderGearTooth58",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGear59/GrinderGearTooth59",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGear60/GrinderGearTooth60",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGear61/GrinderGearTooth61",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGear62/GrinderGearTooth62",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGear63/GrinderGearTooth63",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGear64/GrinderGearTooth64",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear57/GrinderGearTooth57",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear66/GrinderGearTooth66"
+          ],
           "actionLangCode": "game:rollers-construct",
           "requireStacks": [
             {
@@ -41,7 +186,72 @@
           ]
         },
         {
-          "shape": "block/efruitpress/efruitpress",
+          "addElements": [
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear67/GrinderGearTooth67",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear68/GrinderGearTooth68",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear69/GrinderGearTooth69",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear70/GrinderGearTooth70",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear71/GrinderGearTooth71",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGear72/GrinderGearTooth72",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear65/GrinderGearTooth65",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear74/GrinderGearTooth74",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear75/GrinderGearTooth75",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear76/GrinderGearTooth76",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear77/GrinderGearTooth77",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear78/GrinderGearTooth78",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear79/GrinderGearTooth79",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGear80/GrinderGearTooth80",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear73/GrinderGearTooth73",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear82/GrinderGearTooth82",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear83/GrinderGearTooth83",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear84/GrinderGearTooth84",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear85/GrinderGearTooth85",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear86/GrinderGearTooth86",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear87/GrinderGearTooth87",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGear88/GrinderGearTooth88",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear81/GrinderGearTooth81",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear90/GrinderGearTooth90",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear91/GrinderGearTooth91",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear92/GrinderGearTooth92",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear93/GrinderGearTooth93",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear94/GrinderGearTooth94",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear95/GrinderGearTooth95",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGear96/GrinderGearTooth96",
+            "RecycBase/InvFrameCistBase/GrinderBase/GrinderGearAxis2/GrinderGear89/GrinderGearTooth89",
+            "RecycBase/InvFrameCistBase/barrel/Cube7",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist10/Cube24/Cube25",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist11/Cube26/Cube27",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist12/Cube28/Cube29",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist13/Cube30/Cube31",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist14/Cube32/Cube33",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist15/Cube34/Cube35",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist16/Cube36/Cube37",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist2/Cube8/Cube9",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist3/Cube10/Cube11",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist4/Cube12/Cube13",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist5/Cube14/Cube15",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist6/Cube16/Cube17",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist7/Cube18/Cube19",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist8/Cube20/Cube21",
+            "RecycBase/InvFrameCistBase/barrel/InvFrameCist9/Cube22/Cube23",
+            "RecycBase/panelBase/Cube262/Cube266/Cube267",
+            "RecycBase/panelBase/Cube264/Cube265",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+            "RecycBase/panelBase/PanelFace/Cube403",
+            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+            "RecycBase/panelBase/PanelFace/Cube409",
+            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+            "RecycBase/panelBase/PanelFace/Cube413",
+            "RecycBase/panelBase/PanelFace/Cube415",
+            "RecycBase/panelBase/PanelFace/Cube417",
+            "particle"
+          ],
           "actionLangCode": "game:rollers-construct",
           "requireStacks": [
             {
@@ -55,25 +265,38 @@
       ]
     }
   },
-
   "entityBehaviors": [
-    { "name": "Animatable" },
-    { "name": "BEBehaviorEFruitPress" },
-    { "name": "ElectricalProgressive" }
+    {
+      "name": "Animatable"
+    },
+    {
+      "name": "BEBehaviorEFruitPress"
+    },
+    {
+      "name": "ElectricalProgressive"
+    }
   ],
-
   "creativeinventory": {
-    "general": [ "*-formed-north" ],
-    "electricity": [ "*-formed-north" ]
+    "general": [
+      "*-formed-north"
+    ],
+    "electricity": [
+      "*-formed-north"
+    ]
   },
-
   "behaviors": [
-    { "name": "Container" },
+    {
+      "name": "Container"
+    },
     {
       "name": "HorizontalOrientable",
-      "properties": { "handleDrop": false }
+      "properties": {
+        "handleDrop": false
+      }
     },
-    { "name": "BlockEntityInteract" },
+    {
+      "name": "BlockEntityInteract"
+    },
     {
       "name": "Multiblock",
       "propertiesByType": {
@@ -81,96 +304,107 @@
           "sizex": 2,
           "sizey": 2,
           "sizez": 2,
-          "cposition": { "x": 0, "y": 0, "z": 1 }
+          "cposition": {
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
         },
         "*-east": {
           "sizex": 2,
           "sizey": 2,
           "sizez": 2,
-          "cposition": { "x": 0, "y": 0, "z": 0 }
+          "cposition": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          }
         },
         "*-south": {
           "sizex": 2,
           "sizey": 2,
           "sizez": 2,
-          "cposition": { "x": 1, "y": 0, "z": 0 }
+          "cposition": {
+            "x": 1,
+            "y": 0,
+            "z": 0
+          }
         },
         "*-west": {
           "sizex": 2,
           "sizey": 2,
           "sizez": 2,
-          "cposition": { "x": 1, "y": 0, "z": 1 }
+          "cposition": {
+            "x": 1,
+            "y": 0,
+            "z": 1
+          }
         }
       }
     }
   ],
-
   "blockmaterial": "Metal",
-
   "variantgroups": [
     {
       "code": "state",
-      "states": [ "incomplete", "formed" ]
+      "states": [
+        "incomplete",
+        "formed"
+      ]
     },
     {
       "code": "side",
       "loadFromProperties": "abstract/horizontalorientation"
     }
   ],
-
   "shapebytype": {
+    "*-north": {
+      "base": "block/efruitpress/efruitpress",
+      "rotateY": 0
+    },
+    "*-east": {
+      "base": "block/efruitpress/efruitpress",
+      "rotateY": 0
+    },
+    "*-south": {
+      "base": "block/efruitpress/efruitpress",
+      "rotateY": 0
+    },
+    "*-west": {
+      "base": "block/efruitpress/efruitpress",
+      "rotateY": 0
+    },
     "*-incomplete-north": {
-      "base": "block/efruitpress/efruitpress_base",
+      "base": "block/efruitpress/efruitpress",
       "rotateY": 0
     },
     "*-incomplete-east": {
-      "base": "block/efruitpress/efruitpress_base",
-      "rotateY": 270
+      "base": "block/efruitpress/efruitpress",
+      "rotateY": 0
     },
     "*-incomplete-south": {
-      "base": "block/efruitpress/efruitpress_base",
-      "rotateY": 180
+      "base": "block/efruitpress/efruitpress",
+      "rotateY": 0
     },
     "*-incomplete-west": {
-      "base": "block/efruitpress/efruitpress_base",
-      "rotateY": 90
-    },
-    "*-formed-north": {
       "base": "block/efruitpress/efruitpress",
       "rotateY": 0
-    },
-    "*-formed-east": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 270
-    },
-    "*-formed-south": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 180
-    },
-    "*-formed-west": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 90
     }
   },
-
   "shapeInventoryByType": {
-    "*-incomplete-*": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
-    },
-    "*-formed-*": {
+    "*": {
       "base": "block/efruitpress/efruitpress",
       "rotateY": 0
     }
   },
-
   "lightAbsorptionByType": {
     "*-incomplete-*": 0,
     "*-formed-*": 120
   },
-
   "sidesolidByType": {
-    "*-incomplete-*": { "all": false },
+    "*-incomplete-*": {
+      "all": false
+    },
     "*-north": {
       "all": false,
       "east": true,
@@ -200,45 +434,86 @@
       "down": true
     }
   },
-
-  "sideopaque": { "all": false },
-  "emitSideAo": { "all": false },
-  "sideAo": { "all": true },
-
+  "sideopaque": {
+    "all": false
+  },
+  "emitSideAo": {
+    "all": false
+  },
+  "sideAo": {
+    "all": true
+  },
   "collisionbox": {
-    "x1": 0, "y1": 0, "z1": 0,
-    "x2": 1, "y2": 1, "z2": 1
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 1,
+    "z2": 1
   },
   "selectionbox": {
-    "x1": 0, "y1": 0, "z1": 0,
-    "x2": 1, "y2": 1, "z2": 1
+    "x1": 0,
+    "y1": 0,
+    "z1": 0,
+    "x2": 1,
+    "y2": 1,
+    "z2": 1
   },
-
   "resistance": 3.5,
   "sounds": {
     "place": "game:block/anvil",
     "walk": "game:walk/metal"
   },
-
   "guiTransform": {
-    "translation": { "x": -0.5, "y": -0.6, "z": 0.5 },
-    "rotation": { "x": -22.6, "y": -145, "z": 0 },
-    "origin": { "x": 1.0, "y": 1.0, "z": 0.0 },
+    "translation": {
+      "x": -0.5,
+      "y": -0.6,
+      "z": 0.5
+    },
+    "rotation": {
+      "x": -22.6,
+      "y": -145,
+      "z": 0
+    },
+    "origin": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 0.0
+    },
     "scale": 0.42
   },
   "groundTransform": {
-    "translation": { "x": 0, "y": 0.1, "z": 0 },
-    "rotation": { "x": 0, "y": -45, "z": 0 },
-    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "translation": {
+      "x": 0,
+      "y": 0.1,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": -45,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": 0,
+      "z": 0.5
+    },
     "scale": 0.45
   },
   "heldTpIdleAnimation": "holdbothhandslarge",
   "heldRightReadyAnimation": "heldblockready",
   "heldTpUseAnimation": "twohandplaceblock",
   "tpHandTransform": {
-    "translation": { "x": -0.6, "y": -0.91, "z": -0.8 },
-    "rotation": { "x": -2, "y": 25, "z": -78 },
+    "translation": {
+      "x": -0.6,
+      "y": -0.91,
+      "z": -0.8
+    },
+    "rotation": {
+      "x": -2,
+      "y": 25,
+      "z": -78
+    },
     "scale": 0.25
   }
 }
-
