@@ -4,8 +4,6 @@ using ElectricalProgressive.Content.Block.EDistiller;
 using ElectricalProgressive.Content.Block.ERecycler;
 using ElectricalProgressive.Content.Block.EExtruder;
 using ElectricalProgressive.Content.Block.EHammer;
-using ElectricalProgressive.Content.Block.EMetalForming;
-using ElectricalProgressive.Content.Block.EPress;
 using ElectricalProgressive.Content.Block.ESieve;
 using ElectricalProgressive.Content.Block.ESolenoid;
 using ElectricalProgressive.Content.Block.ECloche;
@@ -59,14 +57,6 @@ public class ElectricalProgressiveIndustry : ModSystem
         api.RegisterBlockClass("BlockEHammer", typeof(BlockEHammer));
         api.RegisterBlockEntityClass("BlockEntityEHammer", typeof(BlockEntityEHammer));
         api.RegisterBlockEntityBehaviorClass("BEBehaviorEHammer", typeof(BEBehaviorEHammer));
-
-        api.RegisterBlockClass("BlockEMetalForming", typeof(BlockEMetalForming));
-        api.RegisterBlockEntityClass("BlockEntityEMetalForming", typeof(BlockEntityEMetalForming));
-        api.RegisterBlockEntityBehaviorClass("BEBehaviorEMetalForming", typeof(BEBehaviorEMetalForming));
-        
-        api.RegisterBlockClass("BlockEPress", typeof(BlockEPress));
-        api.RegisterBlockEntityClass("BlockEntityEPress", typeof(BlockEntityEPress));
-        api.RegisterBlockEntityBehaviorClass("BEBehaviorEPress", typeof(BEBehaviorEPress));
 
         api.RegisterBlockClass("BlockEExtruder", typeof(BlockEExtruder));
         api.RegisterBlockEntityClass("BlockEntityEExtruder", typeof(BlockEntityEExtruder));

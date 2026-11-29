@@ -1,5 +1,4 @@
 using ElectricalProgressive.Content.Block;
-using ElectricalProgressive.Content.Block.EMetalForming;
 using ElectricalProgressive.RecipeSystem;
 using ElectricalProgressive.RecipeSystem.Recipe;
 using ElectricalProgressive.Utils;
@@ -49,7 +48,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
     private readonly HammerWorkpiece _work = new();
     private bool _internalSlotChange;
     private float _workTemperature;
-    private GuiDialogMetalFormingRecipes? _recipeSelector;
+    private GuiDialogHammerRecipes? _recipeSelector;
     
     /// <summary>
     /// Накопленная энергия для текущего рецепта (целые единицы)
@@ -376,6 +375,59 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             32,
             1f
         );
+        SpawnHitSparks(capi);
+    }
+
+    /// <summary>
+    /// Сноп искр с заготовки в кадр удара. Общие электроискры смотрят
+    /// на кадры старого клипа и на сам удар почти не попадают.
+    /// </summary>
+    private void SpawnHitSparks(ICoreClientAPI capi)
+    {
+        var local = GetMeshCenter(_meshes is { Length: > 0 } ? _meshes[0] : null)
+                    ?? new Vec3d(0.5, 0.7, 0.5);
+        var pos = Pos.ToVec3d().Add(local.X, local.Y - 0.06, local.Z);
+        var hot = ColorUtil.ToRgba(255, 255, 220, 64);
+
+        var streak = new SimpleParticleProperties(
+            8, 14,
+            hot,
+            pos, pos,
+            new Vec3f(-3.4f, 0.05f, -3.4f),
+            new Vec3f(3.4f, 0.55f, 3.4f),
+            0.16f,
+            0.55f,
+            0.04f, 0.07f,
+            EnumParticleModel.Quad
+        );
+        streak.AddPos = new Vec3d(1 / 16.0, 0, 1 / 16.0);
+        streak.SizeEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -0.45f);
+        streak.VertexFlags = 200;
+        streak.WindAffected = false;
+        streak.Bounciness = 0.1f;
+
+        var ember = new SimpleParticleProperties(
+            3, 6,
+            hot,
+            pos, pos,
+            new Vec3f(-1.5f, 0.08f, -1.5f),
+            new Vec3f(1.5f, 0.7f, 1.5f),
+            0.32f,
+            0.95f,
+            0.11f, 0.16f,
+            EnumParticleModel.Quad
+        );
+        ember.AddPos = new Vec3d(1 / 16.0, 0, 1 / 16.0);
+        ember.addLifeLength = 0.2f;
+        ember.SizeEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -0.35f);
+        ember.GreenEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -160f);
+        ember.BlueEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -64f);
+        ember.VertexFlags = 180;
+        ember.Bounciness = 0.45f;
+        ember.WindAffected = false;
+
+        capi.World.SpawnParticles(streak);
+        capi.World.SpawnParticles(ember);
     }
 
     public TextureAtlasPosition this[string textureCode]
@@ -1163,12 +1215,16 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             return false;
 
         if (!_work.Active)
-            return BlockEntityEMetalForming.IsWorkableInput(InputSlot?.Itemstack);
+            return HammerSmithing.IsWorkableInput(InputSlot?.Itemstack);
 
-        if (_work.MetalCount >= BlockEntityEMetalForming.CountRecipeVoxels(recipe))
+        // Слот уже пуст после последнего слитка, а бить ещё есть что.
+        if (_work.CanHit(recipe) || _work.IngotReserve > 0)
             return true;
 
-        return InputIsWorkMetal();
+        if (_work.HasEmptyRequired(recipe))
+            return InputIsWorkMetal();
+
+        return _work.MetalCount >= HammerSmithing.CountRecipeVoxels(recipe);
     }
 
     public void OpenRecipeSelector()
@@ -1176,7 +1232,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (Api is not ICoreClientAPI capi)
             return;
 
-        if (!BlockEntityEMetalForming.IsWorkableInput(InputSlot?.Itemstack))
+        if (!HammerSmithing.IsWorkableInput(InputSlot?.Itemstack))
         {
             capi.TriggerIngameError(this, "noinput",
                 Lang.Get("electricalprogressiveindustry:emetalforming-need-ingot"));
@@ -1184,7 +1240,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         }
 
         var groups = SmithingRecipesForInput()
-            .GroupBy(BlockEntityEMetalForming.ProductKey)
+            .GroupBy(HammerSmithing.ProductKey)
             .Where(g => !string.IsNullOrEmpty(g.Key))
             .OrderBy(g => g.First().Output?.ResolvedItemstack?.GetName() ?? "")
             .ToList();
@@ -1197,7 +1253,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         }
 
         _recipeSelector?.Dispose();
-        var selector = new GuiDialogMetalFormingRecipes(
+        var selector = new GuiDialogHammerRecipes(
             Lang.Get("electricalprogressiveindustry:emetalforming-select"),
             groups.Select(g => (IReadOnlyList<SmithingRecipe>)g.ToList()).ToList(),
             selectedIndex =>
@@ -1246,21 +1302,48 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (all == null)
             return null;
 
-        if (_work.Active && _work.RecipeId >= 0)
+        if (_work.Active)
         {
-            var byId = all.FirstOrDefault(r => r.RecipeId == _work.RecipeId);
-            if (byId != null && BlockEntityEMetalForming.ProductKey(byId) == SelectedProductKey)
-                return byId;
+            if (_work.RecipeId >= 0)
+            {
+                var byId = all.FirstOrDefault(r => r.RecipeId == _work.RecipeId);
+                if (byId != null && HammerSmithing.ProductKey(byId) == SelectedProductKey)
+                    return byId;
+            }
+
+            var metal = _work.Metal;
+            var byProduct = all.FirstOrDefault(r =>
+                HammerSmithing.IsIngotRecipe(r) &&
+                HammerSmithing.ProductKey(r) == SelectedProductKey &&
+                OutputMatchesMetal(r, metal));
+            if (byProduct != null)
+                return byProduct;
         }
 
         var stack = InputSlot?.Itemstack;
-        if (!BlockEntityEMetalForming.IsWorkableInput(stack))
+        if (!HammerSmithing.IsWorkableInput(stack))
             return null;
 
         var workable = stack!.Collectible.GetCollectibleInterface<IAnvilWorkable>();
         return workable?.GetMatchingRecipes(stack)?
-            .FirstOrDefault(r => BlockEntityEMetalForming.IsIngotRecipe(r) &&
-                                 BlockEntityEMetalForming.ProductKey(r) == SelectedProductKey);
+            .FirstOrDefault(r => HammerSmithing.IsIngotRecipe(r) &&
+                                 HammerSmithing.ProductKey(r) == SelectedProductKey);
+    }
+
+    private static bool OutputMatchesMetal(SmithingRecipe recipe, string metal)
+    {
+        if (string.IsNullOrEmpty(metal))
+            return false;
+
+        var output = recipe.Output?.ResolvedItemstack?.Collectible?.Code?.Path;
+        if (!string.IsNullOrEmpty(output) &&
+            output.EndsWith("-" + metal, StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        var ingredient = recipe.Ingredient?.ResolvedItemStack?.Collectible?.Code?.Path
+                         ?? recipe.Ingredient?.Code?.Path;
+        return ingredient != null &&
+               ingredient.EndsWith("-" + metal, StringComparison.OrdinalIgnoreCase);
     }
 
     private void AddSmithingEnergy(int amount)
@@ -1308,13 +1391,15 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
     {
         if (!_work.Active)
         {
-            if (!BlockEntityEMetalForming.IsWorkableInput(InputSlot?.Itemstack))
+            if (!HammerSmithing.IsWorkableInput(InputSlot?.Itemstack))
                 return false;
 
             var metal = InputSlot.Itemstack.Collectible.LastCodePart();
             _workTemperature = GetInputTemperature();
             ConsumeOneIngot();
             _work.Begin(Api, metal, recipe);
+            PublishSmithingProgress(recipe);
+            return true;
         }
 
         if (_work.Matches(recipe))
@@ -1323,27 +1408,46 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             return true;
         }
 
-        // Один удар — один воксель. Следующий слиток берём только когда
-        // двигать уже нечего, а рецепту ещё не хватает металла.
-        if (!_work.Hit(recipe))
+        // Один удар — один воксель. Прогресс считается по этому сдвигу.
+        if (_work.Hit(recipe))
         {
-            var needsMetal = _work.MetalCount < BlockEntityEMetalForming.CountRecipeVoxels(recipe);
-            if (!needsMetal || !InputIsWorkMetal() || _work.TryAddIngot() <= 0)
+            if (_work.Matches(recipe))
+                FinishWorkpiece(recipe);
+            else
+                PublishSmithingProgress(recipe);
+            return true;
+        }
+
+        // Двигать нечего. Следующий слиток не засыпаем пачкой: выше 6 слоёв
+        // клетка не существует, и лишние воксели раньше просто пропадали.
+        if (!_work.HasEmptyRequired(recipe))
+            return false;
+
+        if (_work.IngotReserve <= 0)
+        {
+            if (!InputIsWorkMetal())
                 return false;
 
-            _workTemperature = Math.Max(_workTemperature, GetInputTemperature());
             ConsumeOneIngot();
+            _work.IngotReserve = ItemIngot.VoxelCount;
+            _workTemperature = Math.Max(_workTemperature, GetInputTemperature());
         }
 
+        if (!_work.PlaceOneRequired(recipe))
+            return false;
+
+        _work.IngotReserve--;
         if (_work.Matches(recipe))
-        {
             FinishWorkpiece(recipe);
-            return true;
-        }
+        else
+            PublishSmithingProgress(recipe);
+        return true;
+    }
 
+    private void PublishSmithingProgress(SmithingRecipe recipe)
+    {
         RecipeProgress = _work.MatchRatio(recipe);
         UpdateState(RecipeProgress);
-        return true;
     }
 
     private void FinishWorkpiece(SmithingRecipe recipe)
@@ -1355,7 +1459,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             TryMergeOrSpawn(output, OutputSlot);
         }
 
-        var bits = _work.LeftoverMetal(recipe) * BlockEntityEMetalForming.BitsPerIngot / BlockEntityEMetalForming.VoxelsPerIngot;
+        var bits = _work.LeftoverMetal(recipe) * HammerSmithing.BitsPerIngot / HammerSmithing.VoxelsPerIngot;
         var bitStack = MakeMetalBits(_work.Metal, bits);
         if (bitStack != null)
         {
@@ -1376,7 +1480,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (!_work.Active)
             return;
 
-        var bits = _work.MetalCount * BlockEntityEMetalForming.BitsPerIngot / BlockEntityEMetalForming.VoxelsPerIngot;
+        var bits = (_work.MetalCount + _work.IngotReserve) * HammerSmithing.BitsPerIngot / HammerSmithing.VoxelsPerIngot;
         var bitStack = MakeMetalBits(_work.Metal, bits);
         if (bitStack != null)
             Api.World.SpawnItemEntity(bitStack, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
@@ -1415,14 +1519,14 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
     private bool InputIsWorkMetal()
     {
         var stack = InputSlot?.Itemstack;
-        return BlockEntityEMetalForming.IsIngot(stack) &&
+        return HammerSmithing.IsIngot(stack) &&
                string.Equals(stack!.Collectible.LastCodePart(), _work.Metal, StringComparison.OrdinalIgnoreCase);
     }
 
     private List<SmithingRecipe> SmithingRecipesForInput()
     {
         var stack = InputSlot?.Itemstack;
-        if (!BlockEntityEMetalForming.IsWorkableInput(stack))
+        if (!HammerSmithing.IsWorkableInput(stack))
             return [];
 
         var workable = stack!.Collectible.GetCollectibleInterface<IAnvilWorkable>();
@@ -1430,7 +1534,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (list == null || list.Count == 0)
             return [];
 
-        return list.Where(BlockEntityEMetalForming.IsIngotRecipe).ToList();
+        return list.Where(HammerSmithing.IsIngotRecipe).ToList();
     }
 
     private MeshData? GenWorkpieceMesh()
@@ -1463,8 +1567,9 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
     private Vec3d? _seatCenter;
 
     /// <summary>
-    /// Центр слитка на столе. Заготовка наковальни уже стоит на высоте наковальни,
-    /// поэтому её центр переносим сюда, а не прибавляем сдвиг слитка ещё раз.
+    /// Центр слитка на столе. По XZ сетка сажается им,
+    /// а не центром заполненного металла: высокая заготовка иначе уезжает вбок.
+    /// Высота отдельно: низ сетки на плоскости наковальни.
     /// </summary>
     private Vec3d? IngotSeatCenter()
     {
@@ -1492,18 +1597,21 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
     private void PlaceOnSeat(MeshData solid, MeshData? outline)
     {
         var origin = new Vec3f(0.5f, 0f, 0.5f);
-        var yaw = (Block?.Shape?.rotateY ?? 0) * GameMath.DEG2RAD;
+        var yaw = ((Block?.Shape?.rotateY ?? 0) + 90f) * GameMath.DEG2RAD;
         solid.Rotate(origin, 0f, yaw, 0f);
         outline?.Rotate(origin, 0f, yaw, 0f);
 
         var seat = IngotSeatCenter();
-        var here = GetMeshCenter(solid);
-        if (seat == null || here == null)
+        if (seat == null)
             return;
 
-        var dx = (float)(seat.X - here.X);
-        var dy = (float)(seat.Y - here.Y);
-        var dz = (float)(seat.Z - here.Z);
+        // Низ сетки сажается на верх Layer_5 наковальни (y=15 в шейпе).
+        // По XZ сетка остаётся на центре слитка, иначе заготовка уедет вбок.
+        const float anvilTopY = 15f / 16f;
+        const float gridBottomY = 10f / 16f;
+        var dx = (float)seat.X - 0.5f;
+        var dy = anvilTopY - gridBottomY;
+        var dz = (float)seat.Z - 0.5f;
         solid.Translate(dx, dy, dz);
         outline?.Translate(dx, dy, dz);
     }

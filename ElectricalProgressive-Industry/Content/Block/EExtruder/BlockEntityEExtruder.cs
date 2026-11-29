@@ -230,7 +230,8 @@ namespace ElectricalProgressive.Content.Block.EExtruder
 
         private static bool IsGauge(ItemStack? stack)
         {
-            return stack?.Collectible?.Code?.Path?.Contains("gauge") == true;
+            var path = stack?.Collectible?.Code?.Path;
+            return path != null && (path.Contains("gauge") || path.Contains("pressform"));
         }
 
         private ItemSlot? FindGaugeSlot()

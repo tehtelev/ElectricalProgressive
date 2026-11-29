@@ -7,18 +7,18 @@ using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
-namespace ElectricalProgressive.Content.Block.EMetalForming;
+namespace ElectricalProgressive.Content.Block.EHammer;
 
 /// <summary>
 /// Выбор изделия из металла, который лежит во входном слоте.
 /// </summary>
-public class GuiDialogMetalFormingRecipes : GuiDialogGeneric
+public class GuiDialogHammerRecipes : GuiDialogGeneric
 {
     private readonly BlockPos _pos;
     private readonly List<SkillItem> _items;
     private readonly Action<int> _onSelected;
     private int _prevOver = -1;
-    public GuiDialogMetalFormingRecipes(
+    public GuiDialogHammerRecipes(
         string title,
         List<IReadOnlyList<SmithingRecipe>> groups,
         Action<int> onSelected,
@@ -88,7 +88,7 @@ public class GuiDialogMetalFormingRecipes : GuiDialogGeneric
         bg.BothSizing = ElementSizing.FitToChildren;
 
         SingleComposer = capi.Gui
-            .CreateCompo("metalforming-recipes" + _pos, ElementStdBounds.AutosizedMainDialog)
+            .CreateCompo("hammer-recipes" + _pos, ElementStdBounds.AutosizedMainDialog)
             .AddShadedDialogBG(bg)
             .AddDialogTitleBar(DialogTitle, () => TryClose())
             .BeginChildElements(bg)
@@ -146,4 +146,3 @@ public class GuiDialogMetalFormingRecipes : GuiDialogGeneric
         base.OnRenderGUI(deltaTime);
     }
 }
-

@@ -18,6 +18,12 @@ public sealed class HammerWorkpiece
     public int RecipeId = -1;
     public int RemovedMetal;
 
+    /// <summary>
+    /// Воксели уже снятого слитка, которые ещё не легли на наковальню.
+    /// Выше 6 слоёв их не кладём и пачкой в рецепт не засыпаем.
+    /// </summary>
+    public int IngotReserve;
+
     public int MetalCount
     {
         get
@@ -40,6 +46,7 @@ public sealed class HammerWorkpiece
         Metal = "";
         RecipeId = -1;
         RemovedMetal = 0;
+        IngotReserve = 0;
     }
 
     public void Read(ITreeAttribute tree)
@@ -48,6 +55,7 @@ public sealed class HammerWorkpiece
         Metal = tree.GetString("workMetal") ?? "";
         RecipeId = tree.GetInt("workRecipeId", -1);
         RemovedMetal = tree.GetInt("workRemoved");
+        IngotReserve = tree.GetInt("workIngotReserve");
         Voxels = BlockEntityAnvil.deserializeVoxels(tree.GetBytes("workVoxels"));
         if (!Active)
             Voxels = new byte[16, 6, 16];
@@ -59,6 +67,7 @@ public sealed class HammerWorkpiece
         tree.SetString("workMetal", Metal ?? "");
         tree.SetInt("workRecipeId", RecipeId);
         tree.SetInt("workRemoved", RemovedMetal);
+        tree.SetInt("workIngotReserve", IngotReserve);
         tree.SetBytes("workVoxels", Active ? BlockEntityAnvil.serializeVoxels(Voxels) : Array.Empty<byte>());
     }
 
@@ -67,18 +76,65 @@ public sealed class HammerWorkpiece
         Metal = metal;
         RecipeId = recipe.RecipeId;
         RemovedMetal = 0;
+        IngotReserve = 0;
         ItemIngot.CreateVoxelsFromIngot(api, ref Voxels, metal.Equals("blistersteel", StringComparison.OrdinalIgnoreCase));
         Active = true;
     }
 
-    public int TryAddIngot() => ItemIngot.AddVoxelsFromIngot(ref Voxels);
+    /// <summary>
+    /// Высота ковки на наковальне. Выше шести слоёв воксель не кладётся.
+    /// </summary>
+    public static int AnvilHeight(SmithingRecipe recipe)
+    {
+        if (recipe?.Voxels == null)
+            return 6;
+
+        var layers = recipe.QuantityLayers > 0 ? recipe.QuantityLayers : 6;
+        return Math.Min(6, Math.Min(layers, recipe.Voxels.GetLength(1)));
+    }
+
+    public bool HasEmptyRequired(SmithingRecipe recipe) => FindEmptyRequired(recipe) != null;
+
+    /// <summary>
+    /// Один удар — один воксель в пустую клетку рецепта, в пределах высоты наковальни.
+    /// </summary>
+    public bool PlaceOneRequired(SmithingRecipe recipe)
+    {
+        var cell = FindEmptyRequired(recipe);
+        if (cell == null)
+            return false;
+
+        Voxels[cell.X, cell.Y, cell.Z] = (byte)EnumVoxelMaterial.Metal;
+        return true;
+    }
+
+    /// <summary>
+    /// Удар ещё сдвинет шлак или лишний металл. Пустой вход тут ни при чём.
+    /// </summary>
+    public bool CanHit(SmithingRecipe recipe)
+    {
+        if (recipe?.Voxels == null)
+            return false;
+
+        var ymax = AnvilHeight(recipe);
+        if (FindSpare(recipe, ymax) != null)
+            return true;
+
+        foreach (var voxel in Voxels)
+        {
+            if (voxel == (byte)EnumVoxelMaterial.Slag)
+                return true;
+        }
+
+        return false;
+    }
 
     public bool Hit(SmithingRecipe recipe)
     {
         if (recipe.Voxels == null)
             return false;
 
-        var ymax = recipe.QuantityLayers > 0 ? recipe.QuantityLayers : 6;
+        var ymax = AnvilHeight(recipe);
         var spare = FindSpare(recipe, ymax);
 
         for (var x = 0; x < 16; x++)
@@ -119,7 +175,7 @@ public sealed class HammerWorkpiece
         if (recipe.Voxels == null)
             return false;
 
-        var ymax = Math.Min(6, recipe.QuantityLayers > 0 ? recipe.QuantityLayers : 6);
+        var ymax = AnvilHeight(recipe);
         for (var x = 0; x < 16; x++)
         {
             for (var y = 0; y < ymax; y++)
@@ -141,7 +197,7 @@ public sealed class HammerWorkpiece
         if (recipe.Voxels == null)
             return 0f;
 
-        var ymax = Math.Min(6, recipe.QuantityLayers > 0 ? recipe.QuantityLayers : 6);
+        var ymax = AnvilHeight(recipe);
         var need = 0;
         var got = 0;
         var extra = 0;
@@ -172,8 +228,8 @@ public sealed class HammerWorkpiece
 
     public int LeftoverMetal(SmithingRecipe recipe)
     {
-        var ymax = recipe.QuantityLayers > 0 ? recipe.QuantityLayers : 6;
-        var leftover = RemovedMetal;
+        var ymax = AnvilHeight(recipe);
+        var leftover = RemovedMetal + IngotReserve;
         for (var x = 0; x < 16; x++)
         {
             for (var y = 0; y < 6; y++)
@@ -188,6 +244,31 @@ public sealed class HammerWorkpiece
         }
 
         return leftover;
+    }
+
+    private Vec3i? FindEmptyRequired(SmithingRecipe recipe)
+    {
+        if (recipe?.Voxels == null)
+            return null;
+
+        var ymax = AnvilHeight(recipe);
+        var xLim = Math.Min(16, recipe.Voxels.GetLength(0));
+        var zLim = Math.Min(16, recipe.Voxels.GetLength(2));
+        for (var x = 0; x < xLim; x++)
+        {
+            for (var z = 0; z < zLim; z++)
+            {
+                for (var y = 0; y < ymax; y++)
+                {
+                    if (!recipe.Voxels[x, y, z])
+                        continue;
+                    if (Voxels[x, y, z] == (byte)EnumVoxelMaterial.Empty)
+                        return new Vec3i(x, y, z);
+                }
+            }
+        }
+
+        return null;
     }
 
     private Vec3i? FindSpare(SmithingRecipe recipe, int ymax)

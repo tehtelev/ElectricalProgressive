@@ -6,7 +6,7 @@
   "block-handbooktext-ecentrifuge": "Permite moer e processar todos os itens/alimentos perecíveis diretamente em composto. A quantidade de composto obtida é metade do método vanilla. Também suporta receitas de processamento personalizadas, que serão exibidas na descrição do processador e do próprio item.<br>Suporta carregamento e descarregamento automático via funis.",
   "block-ehammer-*": "Martelo Automático",
   "block-handbooktitle-ehammer": "Uso",
-  "block-handbooktext-ehammer": "Simplifica e automatiza o trabalho na bigorna. Multibloco 3×4×2, 128 V. Montagem com placas de aço, bobinas de cobre, placas de ferro e cobre (clique direito no controlador). Chance de materiais bônus. Suporta funis.",
+  "block-handbooktext-ehammer": "Simplifica e automatiza o trabalho na bigorna. Multibloco 3×4×2, 128 V. Montagem com placas de aço, 4 hastes de aço e 8 placas de ferro, um motor de 128 V e 2 placas de circuito, depois um interruptor manual e uma bigorna de aço (clique direito no controlador). Chance de materiais bônus. Suporta funis.",
   "ehammer-structure-complete": "Auto-martelo montado",
   "ehammer-formed-hint": "Auto-martelo montado.",
   "block-emetalforming-*": "Formadora de metal",

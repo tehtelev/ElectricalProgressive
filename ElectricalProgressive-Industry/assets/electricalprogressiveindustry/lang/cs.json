@@ -6,7 +6,7 @@
   "block-handbooktext-ecentrifuge": "Umožňuje drtit a zpracovávat všechny předměty/potraviny podléhající zkáze přímo na kompost. Množství získaného kompostu je poloviční oproti standardní metodě. Také podporuje vlastní receptury zpracování, které se zobrazí v popisu procesoru a samotného předmětu.<br>Podporuje automatické nakládání a vykládání pomocí násypek.",
   "block-ehammer-*": "Automatické kladivo",
   "block-handbooktitle-ehammer": "Použití",
-  "block-handbooktext-ehammer": "Zjednodušuje a automatizuje práci na kovadlině. Multiblok 3×4×2, 128 V. Sestavení ocelovými deskami, měděnými cívkami, železnými a měděnými deskami (PKM na kontroler). Šance na bonusové materiály. Podporuje násypky.",
+  "block-handbooktext-ehammer": "Zjednodušuje a automatizuje práci na kovadlině. Multiblok 3×4×2, 128 V. Sestavení ocelovými deskami, 4 ocelovými tyčemi a 8 železnými deskami, motorem 128 V a 2 schématy, pak ručním spínačem a ocelovou kovadlinou (PKM na kontroler). Šance na bonusové materiály. Podporuje násypky.",
   "ehammer-structure-complete": "Automatické kladivo sestaveno",
   "ehammer-formed-hint": "Sestavené automatické kladivo.",
   "block-emetalforming-*": "Tvářeč kovu",

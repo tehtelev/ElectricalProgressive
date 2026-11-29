@@ -6,7 +6,7 @@
   "block-handbooktext-ecentrifuge": "Ermöglicht das Zerkleinern und Verarbeiten aller verderblichen Gegenstände/Lebensmittel direkt zu Kompost. Die erhaltene Kompostmenge ist halb so groß wie bei der Vanille-Methode. Unterstützt auch benutzerdefinierte Verarbeitungsrezepte, die in der Beschreibung des Verarbeiters und des Gegenstands selbst angezeigt werden.<br>Unterstützt automatisches Laden und Entladen über Trichter.",
   "block-ehammer-*": "Auto-Hammer",
   "block-handbooktitle-ehammer": "Verwendung",
-  "block-handbooktext-ehammer": "Vereinfacht und automatisiert die Arbeit am Amboss. Multiblock 3×4×2, 128 V. Zusammenbau mit Stahlplatten, Kupferspulen, Eisen- und Kupferplatten (RMB auf Controller). Chance auf Bonusmaterialien. Unterstützt Trichter.",
+  "block-handbooktext-ehammer": "Vereinfacht und automatisiert die Arbeit am Amboss. Multiblock 3×4×2, 128 V. Zusammenbau mit Stahlplatten, 4 Stahlstangen und 8 Eisenplatten, einem 128-V-Motor und 2 Schaltplänen, dann einem Handschalter und einem Stahlamboss (RMB auf Controller). Chance auf Bonusmaterialien. Unterstützt Trichter.",
   "ehammer-structure-complete": "Auto-Hammer zusammengebaut",
   "ehammer-formed-hint": "Zusammengebauter Auto-Hammer.",
   "block-emetalforming-*": "Metallformer",

@@ -6,7 +6,7 @@
   "block-handbooktext-ecentrifuge": "Permite moler y procesar todos los objetos/alimentos perecederos directamente en composta. La cantidad de composta obtenida es la mitad que con el método normal. También admite recetas de procesamiento personalizadas, que se mostrarán en la descripción del procesador y del objeto mismo.<br>Admite carga y descarga automática mediante tolvas.",
   "block-ehammer-*": "Martillo Automático",
   "block-handbooktitle-ehammer": "Uso",
-  "block-handbooktext-ehammer": "Simplifica y automatiza el trabajo en el yunque. Multibloque 3×4×2, 128 V. Ensamblar con placas de acero, bobinas de cobre, placas de hierro y cobre (clic derecho en el controlador). Probabilidad de materiales extra. Admite tolvas.",
+  "block-handbooktext-ehammer": "Simplifica y automatiza el trabajo en el yunque. Multibloque 3×4×2, 128 V. Ensamblar con placas de acero, 4 varillas de acero y 8 placas de hierro, un motor de 128 V y 2 circuitos, luego un interruptor manual y un yunque de acero (clic derecho en el controlador). Probabilidad de materiales extra. Admite tolvas.",
   "ehammer-structure-complete": "Auto-martillo ensamblado",
   "ehammer-formed-hint": "Auto-martillo ensamblado.",
   "block-emetalforming-*": "Formadora de metal",

@@ -6,7 +6,7 @@
   "block-handbooktext-ecentrifuge": "Permet de broyer et de transformer tous les objets/aliments périssables directement en compost. La quantité de compost obtenue est deux fois moins importante qu'avec la méthode vanilla. Prend également en charge les recettes de traitement personnalisées, qui seront affichées dans la description du processor et de l'objet lui-même.<br>Prend en charge le chargement et le déchargement automatiques via des entonnoirs.",
   "block-ehammer-*": "Marteau automatique",
   "block-handbooktitle-ehammer": "Utilisation",
-  "block-handbooktext-ehammer": "Simplifie et automatise le travail sur l'enclume. Multibloc 3×4×2, 128 V. Assemblage avec plaques d'acier, bobines de cuivre, plaques de fer et de cuivre (clic droit sur le contrôleur). Chance de matériaux bonus. Prend en charge les trémies.",
+  "block-handbooktext-ehammer": "Simplifie et automatise le travail sur l'enclume. Multibloc 3×4×2, 128 V. Assemblage avec plaques d'acier, 4 tiges d'acier et 8 plaques de fer, un moteur 128 V et 2 schémas, puis un interrupteur manuel et une enclume en acier (clic droit sur le contrôleur). Chance de matériaux bonus. Prend en charge les trémies.",
   "ehammer-structure-complete": "Marteau automatique assemblé",
   "ehammer-formed-hint": "Marteau automatique assemblé.",
   "block-emetalforming-*": "Formeuse de métal",

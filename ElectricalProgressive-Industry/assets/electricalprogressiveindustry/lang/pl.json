@@ -6,7 +6,7 @@
   "block-handbooktext-ecentrifuge": "Umożliwia mielenie i przetwarzanie wszystkich przedmiotów/żywności ulegających zepsuciu bezpośrednio na kompost. Ilość uzyskanego kompostu jest o połowę mniejsza niż w metodzie standardowej. Obsługuje również niestandardowe receptury przetwarzania, które będą wyświetlane w opisie przetwornika i samego przedmiotu.<br>Obsługuje automatyczne ładowanie i rozładowywanie za pomocą lejów.",
   "block-ehammer-*": "Młot automatyczny",
   "block-handbooktitle-ehammer": "Zastosowanie",
-  "block-handbooktext-ehammer": "Upraszcza i automatyzuje pracę na kowadle. Multiblok 3×4×2, 128 V. Montaż: płyty stalowe, miedziane cewki, płyty żelazne i miedziane (PPM na kontroler). Szansa na dodatkowe materiały. Obsługuje leje.",
+  "block-handbooktext-ehammer": "Upraszcza i automatyzuje pracę na kowadle. Multiblok 3×4×2, 128 V. Montaż: płyty stalowe, 4 stalowe pręty i 8 żelaznych płyt, silnik 128 V i 2 schematy, potem przełącznik ręczny i stalowe kowadło (PPM na kontroler). Szansa na dodatkowe materiały. Obsługuje leje.",
   "ehammer-structure-complete": "Automatyczny młot zmontowany",
   "ehammer-formed-hint": "Zmontowany automatyczny młot.",
   "block-emetalforming-*": "Formowarka metalu",

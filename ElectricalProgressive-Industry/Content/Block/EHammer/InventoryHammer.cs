@@ -1,4 +1,3 @@
-using ElectricalProgressive.Content.Block.EMetalForming;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -62,7 +61,7 @@ public class InventoryHammer : InventoryGeneric
         }
 
         if (_entity.WorkpieceActive || _entity.AcceptsSmithingPower() ||
-            BlockEntityEMetalForming.IsWorkableInput(this[0].Itemstack))
+            HammerSmithing.IsWorkableInput(this[0].Itemstack))
         {
             for (var i = 1; i < this.Count; i++)
             {

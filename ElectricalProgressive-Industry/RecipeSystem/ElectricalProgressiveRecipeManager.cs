@@ -13,7 +13,6 @@ public class ElectricalProgressiveRecipeManager : ModSystem
 {
     public static List<RecyclerRecipe> RecyclerRecipes;
     public static List<HammerRecipe> HammerRecipes;
-    public static List<PressRecipe> PressRecipes;
     public static List<ExtruderRecipe> ExtruderRecipes;
     public static List<CrusherRecipe> CrusherRecipes;
     public static List<BlastFurnaceRecipe> BlastFurnaceRecipes;
@@ -30,13 +29,11 @@ public class ElectricalProgressiveRecipeManager : ModSystem
 
         api.Event.SaveGameLoaded += LoadRecyclerRecipes;
         api.Event.SaveGameLoaded += LoadHammerRecipes;
-        api.Event.SaveGameLoaded += LoadPressRecipes;
         api.Event.SaveGameLoaded += LoadExtruderRecipes;
         api.Event.SaveGameLoaded += LoadCrusherRecipes;
         api.Event.SaveGameLoaded += LoadBlastFurnaceRecipes;
         api.Event.SaveGameLoaded += LoadSieveRecipes;
         api.Event.SaveGameLoaded += LoadDistillerRecipes;
-        api.Event.SaveGameLoaded += () => RegisterMetalFormingRecipes(api);
 
         machines = new Dictionary<string, (string, IEnumerable<IRecipeMultyBase>)>(4);
     }
@@ -45,17 +42,6 @@ public class ElectricalProgressiveRecipeManager : ModSystem
     {
         if (machines == null)
             machines = new Dictionary<string, (string, IEnumerable<IRecipeMultyBase>)>();
-
-        api.Event.LevelFinalize += () => RegisterMetalFormingRecipes(api);
-    }
-
-    private static void RegisterMetalFormingRecipes(ICoreAPI api)
-    {
-        if (machines == null)
-            machines = new Dictionary<string, (string, IEnumerable<IRecipeMultyBase>)>();
-
-        machines[MetalFormingHandbookRecipes.MachineKey] =
-            (MetalFormingHandbookRecipes.MachineCode, MetalFormingHandbookRecipes.Build(api));
     }
 
     private void LoadRecyclerRecipes()
@@ -72,14 +58,6 @@ public class ElectricalProgressiveRecipeManager : ModSystem
         LoadRecipes<HammerRecipe>("Hammer Recipe", "recipes/electric/hammerrecipe", HammerRecipes.Add);
         api.World.Logger.Debug(Lang.Get("electricalprogressiveindustry:recipeloading"));
         machines.Add("ehammer-", ("electricalprogressiveindustry:ehammer-incomplete-north", HammerRecipes));
-    }
-
-    private void LoadPressRecipes()
-    {
-        PressRecipes = [];
-        LoadRecipes<PressRecipe>("Press Recipe", "recipes/electric/pressrecipe", PressRecipes.Add);
-        api.World.Logger.Debug(Lang.Get("electricalprogressiveindustry:recipeloading"));
-        machines.Add("epress-", ("electricalprogressiveindustry:epress-incomplete-north", PressRecipes));
     }
 
     private void LoadExtruderRecipes()
@@ -250,7 +228,6 @@ public class ElectricalProgressiveRecipeManager : ModSystem
 
         RecyclerRecipes?.Clear();
         HammerRecipes?.Clear();
-        PressRecipes?.Clear();
         ExtruderRecipes?.Clear();
         CrusherRecipes?.Clear();
         BlastFurnaceRecipes?.Clear();
@@ -260,7 +237,6 @@ public class ElectricalProgressiveRecipeManager : ModSystem
 
         RecyclerRecipes = null;
         HammerRecipes = null;
-        PressRecipes = null;
         ExtruderRecipes = null;
         CrusherRecipes = null;
         BlastFurnaceRecipes = null;
