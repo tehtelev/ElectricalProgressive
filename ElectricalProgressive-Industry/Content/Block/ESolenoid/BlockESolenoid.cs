@@ -37,6 +37,7 @@ public class BlockESolenoid : BlockEBase
         }
 
         entity.Facing = facing;
+        entity.SetOwner(byPlayer);
         LoadEProperties.Load(this, entity, new Selection(blockSel).Face.Index);
         entity.MarkDirty(true);
         return true;

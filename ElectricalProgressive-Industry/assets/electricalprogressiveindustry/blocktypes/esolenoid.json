@@ -14,6 +14,7 @@
   "attributes": {
     "blockEProperties": "main",
     "maxConsumption": 32,
+    "maxPush": 12,
     "voltage": 32,
     "maxCurrent": 10.0,
     "isolated": true,

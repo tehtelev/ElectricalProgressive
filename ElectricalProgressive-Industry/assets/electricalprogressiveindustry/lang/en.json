@@ -50,10 +50,12 @@
   "block-esolenoid": "Solenoid",
   "block-esolenoidhead": "Solenoid head",
   "block-handbooktitle-esolenoid": "Usage",
-  "block-handbooktext-esolenoid": "Electric piston. Placed like a motor: the base sits on the face you click, and the rod points where you look. While powered it pushes up to 12 blocks one step and holds the rod. Without power the rod retracts and does not pull blocks back. The cable connects to the base. 32 V, 32 W.",
+  "block-handbooktext-esolenoid": "Electric piston. Placed like a motor: the base sits on the face you click, and the rod points where you look. While powered it pushes up to 12 blocks one step and holds the rod. Without power the rod retracts and does not pull blocks back. It will not push into a land claim unless the player who placed it may build there. The cable connects to the base. 32 V, 32 W.",
   "esolenoid-out": "Rod extended",
   "esolenoid-in": "Rod retracted",
+  "esolenoid-push": "Pushes up to {0} blocks",
   "esolenoid-blocked": "Path blocked",
+  "esolenoid-claim": "Foreign claim",
 
   "block-ehammer-*": "Auto-Hammer",
   "block-handbooktitle-ehammer": "Usage",
