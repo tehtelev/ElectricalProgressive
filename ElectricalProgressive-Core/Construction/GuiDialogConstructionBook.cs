@@ -7,29 +7,32 @@ using Vintagestory.API.MathTools;
 
 namespace ElectricalProgressive.Construction;
 
+/// <summary>
+/// Диалог «Книга схем машин» — сетка блоков с прокруткой, превью иконок и выбор схемы.
+/// </summary>
 public class GuiDialogConstructionBook : GuiDialog
 {
-    private const int Cols = 3;
-    private const int VisibleRows = 3;
-    private const double CellW = 148;
-    private const double CellH = 128;
-    private const double Gap = 8;
-    private const double ScrollW = 16;
-    private const double ScrollGap = 6;
-    private const double InsetPad = 6;
-    private const double LabelLineH = 15;
-    private const double LabelPad = 4;
-    private const double TitleClear = 36;
-    private const double LabelHMax = LabelLineH * 2;
+    private const int Cols = 3; // Количество колонок в сетке схем
+    private const int VisibleRows = 3; // Максимум видимых рядов до появления прокрутки
+    private const double CellW = 148; // Ширина ячейки схемы (px)
+    private const double CellH = 128; // Высота ячейки схемы (px)
+    private const double Gap = 8; // Отступ между ячейками (px)
+    private const double ScrollW = 16; // Ширина полосы прокрутки (px)
+    private const double ScrollGap = 6; // Отступ от сетки до полосы прокрутки (px)
+    private const double InsetPad = 6; // Внутренний отступ рамки ячейки (px)
+    private const double LabelLineH = 15; // Высота одной строки текста названия (px)
+    private const double LabelPad = 4; // Нижний отступ текста в ячейке (px)
+    private const double TitleClear = 36; // Отступ заголовка от верхней границы диалога (px)
+    private const double LabelHMax = LabelLineH * 2; // Макс. высота лейбла для двухстрочного названия (px)
     // Size vs min(icon box). Inventory uses ~0.53; isometric mesh is larger than `size`.
-    private const double IconFit = 0.72;
-    private const double IconZ = 450;
+    private const double IconFit = 0.72; // Масштаб иконки в ячейке относительно размера ячейки
+    private const double IconZ = 450; // Z-координата рендера иконки (глубина)
 
-    private readonly ItemSlot _slot;
-    private readonly List<(Block Block, DummySlot Dummy, string Name, ElementBounds Cell)> _entries = [];
-    private int _scrollRow;
-    private int _maxScrollRow;
-    private bool _suppressScroll;
+    private readonly ItemSlot _slot; // Слот книги схем, из которого открыт диалог
+    private readonly List<(Block Block, DummySlot Dummy, string Name, ElementBounds Cell)> _entries = []; // Текущие элементы сетки: блок, думми-слот для иконки, имя, bounds ячейки
+    private int _scrollRow; // Текущий номер верхнего видимого ряда (индекс)
+    private int _maxScrollRow; // Максимальный номер ряда прокрутки
+    private bool _suppressScroll; // Флаг: подавлять OnScroll при программном изменении позиции скролла
 
     public override string ToggleKeyCombinationCode => null!;
 

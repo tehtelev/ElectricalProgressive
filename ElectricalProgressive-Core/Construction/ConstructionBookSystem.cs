@@ -4,9 +4,13 @@ using Vintagestory.API.Server;
 
 namespace ElectricalProgressive.Construction;
 
+/// <summary>
+/// Системный мод: регистрация ItemEConstructionBook, сетевой канал для выбора схемы книги.
+/// Клиент отправляет ConstructionBookSelectPacket → сервер применяет к слоту и MarkDirty.
+/// </summary>
 public class ConstructionBookSystem : ModSystem
 {
-    public const string Channel = "epconstructbook";
+    public const string Channel = "epconstructbook"; // Идентификатор сетевого канала
 
     public override void Start(ICoreAPI api)
     {

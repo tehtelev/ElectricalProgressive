@@ -15,13 +15,13 @@ namespace ElectricalProgressive.Construction;
 /// </summary>
 public class MachineConstructMeshBuilder
 {
-    private readonly ICoreAPI _api;
-    private readonly BlockEntity _be;
+    private readonly ICoreAPI _api; // API текущего блока (server/client)
+    private readonly BlockEntity _be; // Блок-сущность, для которой строится mesh
 
-    public MeshData? Mesh { get; set; }
-    public bool MeshReady { get; set; }
-    public int MeshStage { get; set; } = int.MinValue;
-    public int RevealedStages { get; set; }
+    public MeshData? Mesh { get; set; } // Текущий построенный меш
+    public bool MeshReady { get; set; } // Меш валиден и готов к рендеру
+    public int MeshStage { get; set; } = int.MinValue; // Ключ визуального этапа, для которого собран Mesh (инвалидация)
+    public int RevealedStages { get; set; } // Количество раскрытых этапов сборки (от 0 до levels.Length)
 
     /// <summary>Создаёт builder из блока.</summary>
     public static MachineConstructMeshBuilder Create(BlockEntity be, ICoreAPI api) => new(be, api);
@@ -60,6 +60,8 @@ public class MachineConstructMeshBuilder
 
     private string? GetStageShapePath(MachineConstructState state)
     {
+        // Возвращает path shape-а для текущего этапа (levels[revealedStages]).
+        // Если levels нет — возвращает full blueprint. Ищет ближайший непустой Shape сначала "назад", потом "вперёд".
         if (state.Levels is not { Length: > 0 })
             return GetFullShapePath(state);
 
@@ -85,6 +87,8 @@ public class MachineConstructMeshBuilder
 
     private int RenderStageIndex(int revealedStages, int levelsLength, int currentCompletedStage)
     {
+        // Индекс этапа для рендера: max(revealedStages, currentCompletedStage), clamped к уровням.
+        // Если levels нет — возвращает просто max.
         if (levelsLength <= 0)
             return Math.Max(revealedStages, currentCompletedStage);
 
@@ -94,6 +98,8 @@ public class MachineConstructMeshBuilder
 
     private string? GetFullShapePath(MachineConstructState state)
     {
+        // Возвращает path полного blueprint: сначала из BlueprintShape, потом из последнего уровня с shape,
+        // потом из formed-блока (shape/base).
         if (!string.IsNullOrEmpty(state.BlueprintShape))
             return state.BlueprintShape;
 
@@ -111,6 +117,8 @@ public class MachineConstructMeshBuilder
 
     private string? GetFormedBlockShapePath(MachineConstructState state)
     {
+        // Извлекает path shape из formed-блока (убирает "shapes/" и ".json").
+        // Учитывает domain: если domain ≠ game и отличается от блока, возвращает "domain:path".
         var formed = ResolveFormedBlock(state);
         var baseLoc = formed?.Shape?.Base;
         if (baseLoc?.Path == null)
@@ -273,6 +281,8 @@ public class MachineConstructMeshBuilder
 
     public MeshData? BuildMesh(ITesselatorAPI tesselator, ICoreClientAPI capi, MachineConstructState state, byte fillR, byte fillG, byte fillB, byte fillA)
     {
+        // Строит mesh: если этап 0 и нет материалов — blueprint (TintBlueprint); иначе stage-shape с selective elements.
+        // Возвращает null если shape не найден или меш пустой.
         var rot = new Vec3f(0, MachineConstructMeshUtils.GetBlockRotationY(_be.Block), 0);
 
         var showBlueprint = (state.Rcc?.CurrentCompletedStage ?? 0) <= 0
@@ -331,6 +341,7 @@ public class MachineConstructMeshBuilder
         }
     }
 
+    /// <summary>Кэширует mesh по VisualStageKey: если ключ совпадает — возвращает кэш. Иначе инвалидирует и перестраивает.</summary>
     public void EnsureMesh(ITesselatorAPI tesselator, ICoreClientAPI capi, MachineConstructState state, byte fillR, byte fillG, byte fillB, byte fillA)
     {
         if (_api is not ICoreClientAPI || state.IsFormed || state.Rcc == null)
@@ -355,6 +366,7 @@ public class MachineConstructMeshBuilder
         }
     }
 
+    /// <summary>Метод тесселяции: вызывает EnsureMesh и добавляет результат в mesher. Возвращает false если IsFormed или Rcc == null.</summary>
     public bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tessThreadTesselator, MachineConstructState state, byte fillR, byte fillG, byte fillB, byte fillA)
     {
         if (state.IsFormed || state.Rcc == null)

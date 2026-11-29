@@ -5,6 +5,10 @@ using Vintagestory.API.Config;
 
 namespace ElectricalProgressive.Construction;
 
+/// <summary>
+/// Предмет «Книга схем машин» — ПКМ открывает GUI выбора схемы или ставит выбранную схему на блок.
+/// Shift+ПКМ по блоку ставит термопластину/деталь напрямую (не через книгу).
+/// </summary>
 public class ItemEConstructionBook : Item
 {
     public override void OnHeldInteractStart(ItemSlot slot, EntityAgent byEntity, BlockSelection? blockSel,
@@ -66,6 +70,7 @@ public class ItemEConstructionBook : Item
 
     private static void OpenGui(ICoreClientAPI capi, ItemSlot slot)
     {
+        // Закрываем все открытые диалоги книги перед созданием нового (только один экземпляр).
         foreach (var dlg in capi.Gui.LoadedGuis)
         {
             if (dlg is GuiDialogConstructionBook bookDlg)

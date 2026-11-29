@@ -11,21 +11,22 @@ namespace ElectricalProgressive.Construction;
 
 /// <summary>
 /// Blueprint полной машины в точке постановки — тот же вид, что у стоящего incomplete.
+/// Рендерится как полупрозрачный blueprint с синим тинтом; зелёный = можно ставить, красный = нельзя.
 /// </summary>
 public class MachineConstructPlacementPreview : ModSystem, IRenderer
 {
     private static readonly AssetLocation FlatTexLoc =
-        new("electricalprogressivecore", "block/blueprint-flat");
+        new("electricalprogressivecore", "block/blueprint-flat"); // Позиция текстуры blueprint на атласе
 
-    private ICoreClientAPI? _capi;
-    private TextureAtlasPosition? _flatTexPos;
-    private readonly Dictionary<string, PreviewEntry> _cache = new();
-    private readonly Matrixf _modelMat = new();
+    private ICoreClientAPI? _capi; // Клиентский API (инициализируется при старте клиента)
+    private TextureAtlasPosition? _flatTexPos; // Кэшированная позиция flat-texture на атласе
+    private readonly Dictionary<string, PreviewEntry> _cache = new(); // Кэш mesh-ов по ключу "blockCode@rotY"
+    private readonly Matrixf _modelMat = new(); // Матрица модели для рендера (пересоздаётся каждый кадр)
 
     private sealed class PreviewEntry
     {
-        public MeshRef Mesh = null!;
-        public Vec3i[] Cells = [];
+        public MeshRef Mesh = null!; // Загруженный GPU-меш blueprint
+        public Vec3i[] Cells = []; // Клетки, которые занимает AABB mesh (для CanFit)
     }
 
     public double RenderOrder => 0.71;

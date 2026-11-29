@@ -15,17 +15,15 @@ namespace ElectricalProgressive.Construction;
 /// <summary>
 /// Сборка машины ПКМ: incomplete → blueprint полной модели, затем stage-shape, formed.
 /// Thin facade over MachineConstructState / MeshBuilder / MaterialTracker.
+/// Обработчик PCML (ПКМ) для multiblock-блоков с construction.levels.
 /// </summary>
 public class BEBehaviorMachineConstruct : BlockEntityBehavior
 {
-    private MachineConstructState? _state;
-    private MachineConstructMeshBuilder? _meshBuilder;
-    private MachineConstructMaterialTracker? _tracker;
+    private MachineConstructState? _state; // Состояние сборки (lazy init в Initialize)
+    private MachineConstructMeshBuilder? _meshBuilder; // Построитель mesh (lazy init в Initialize)
+    private MachineConstructMaterialTracker? _tracker; // Трекер материалов для дропов (lazy init в Initialize)
 
-    /// <summary>
-    /// Дерево, пришедшее в FromTreeAttributes до Initialize().
-    /// Хранится здесь (а не в State), т.к. State создаётся заново в Initialize().
-    /// </summary>
+    /// <summary>Дерево, пришедшее в FromTreeAttributes до Initialize(). Хранится здесь, т.к. State создаётся заново в Initialize().</summary>
     private ITreeAttribute? _pendingTree;
 
     /// <summary>Incomplete: BE не должен дорисовывать свой default shape.</summary>
@@ -104,6 +102,7 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
     /// <summary>Применяет данные, которые лежат в дереве вне Rcc: revealed stages и consumedMats.</summary>
     private void ApplyExtraTreeData(ITreeAttribute t)
     {
+        // Применяет constructRevealedStages (max текущего) и загружает ConsumedMaterials из дерева.
         if (t.HasAttribute("constructRevealedStages"))
             MeshBuilder.RevealedStages = Math.Max(MeshBuilder.RevealedStages, t.GetInt("constructRevealedStages"));
 
@@ -128,6 +127,9 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
 
     public bool TryConstruct(IPlayer byPlayer)
     {
+        // ПКМ на incomplete-машину: списывает ресурсы текущего этапа, увеличивает RevealedStages,
+        // инвалидит mesh и вызывает TryFormMachine если все этапы завершены.
+        // Возвращает true если этап принят (ресурсы списаны) или «ещё incomplete».
         if (Api == null || _state == null || State.Rcc == null || State.IsFormed)
             return false;
 
@@ -161,6 +163,9 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
 
     private void TryFormMachine()
     {
+        // Завершение сборки: заменяет блок на formed-вариант, запускает звуковой эффект (anvil),
+        // обновляет соседей (TriggerNeighbourBlockUpdate) и передаёт ConsumedMaterials новому BE (если multiblock).
+        // Вызывается только на сервере.
         if (_state == null || State.Forming || Api == null || Api.Side != EnumAppSide.Server || State.IsFormed)
             return;
         if (!State.ShouldFormMachineNow())
@@ -280,11 +285,12 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
 
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
     {
+        // При загрузке мира FromTreeAttributes вызывается ДО Initialize() (Api == null).
+        // Если State/Rcc ещё нет — запоминаем дерево в _pendingTree, Initialize() применит его.
+        // Если Rcc уже есть — применяем напрямую и инвалидируем mesh если этап изменился.
         base.FromTreeAttributes(tree, worldAccessForResolve);
 
-        // При загрузке мира FromTreeAttributes вызывается ДО Initialize() (Api == null).
         // Зависимости здесь не создаём — Initialize() создаёт их заново и затёр бы всё.
-        // Просто запоминаем дерево, Initialize() применит его.
         if (Api == null || _state == null || _meshBuilder == null || _tracker == null || _state.Rcc == null)
         {
             _pendingTree = tree.Clone();
@@ -304,6 +310,8 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
 
     public override void ToTreeAttributes(ITreeAttribute tree)
     {
+        // Сохраняет Rcc, constructRevealedStages и ConsumedMaterials в дерево.
+        // Если Initialize ещё не прошёл — копирует _pendingTree (загружено до инициализации).
         base.ToTreeAttributes(tree);
 
         if (_state == null || _meshBuilder == null || _tracker == null)
@@ -331,10 +339,10 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
 
     public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
     {
+        // Выводит текст «Не завершено» + подсказку + прогресс (этап X/Y).
+        // Только если HasConstruction && !IsReady.
         base.GetBlockInfo(forPlayer, dsc);
 
-        if (_state == null || _meshBuilder == null)
-            return;
         if (!HasConstruction || IsReady)
             return;
 

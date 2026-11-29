@@ -8,11 +8,14 @@ namespace ElectricalProgressive.Construction;
 
 /// <summary>
 /// Список машин с construction.levels и выбранная схема в книге.
+/// Функции для фильтрации блоков, управления выбранным блоком в ItemEConstructionBook,
+/// а также разрешения позиции постановки (GetPlacePos, PreparePlaceSelection, ResolvePlaceBlock).
 /// </summary>
 public static class ConstructionCatalog
 {
-    public const string AttrSelected = "selected";
+    public const string AttrSelected = "selected"; // Имя атрибута ItemStack для выбранного кода блока
 
+    /// <summary>Список всех блоков-схем (domain ≠ game, с construction.levels, north-facing, incomplete).</summary>
     public static List<Block> ListSchematics(IWorldAccessor world)
     {
         var result = new List<Block>();
