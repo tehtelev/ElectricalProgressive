@@ -1,4 +1,5 @@
 using ElectricalProgressive.Utils;
+using System;
 using System.Collections.Generic;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -15,6 +16,8 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
     private const int SoftReplaceable = 6000;
     private const string ExtendedKey = "solenoidExtended";
     private const string BlockedKey = "solenoidBlocked";
+    private const string ClaimKey = "solenoidClaim";
+    private const string OwnerKey = "ownerUid";
     private const string TravelKey = "solenoidTravel";
     private const string AnimExtend = "extend";
     private const string AnimRetract = "retract";
@@ -24,7 +27,10 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
 
     public bool Extended { get; private set; }
     public bool Blocked { get; private set; }
+    public bool ClaimDenied { get; private set; }
     public bool RemovingHead { get; private set; }
+    public string? OwnerUid { get; private set; }
+    public int PushLimit { get; private set; } = MaxPush;
     private bool Travel;
     private long _pushAt;
 
@@ -43,9 +49,24 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
         return FacingHelper.FullFace(value);
     }
 
+    public void SetOwner(IPlayer? player)
+    {
+        if (string.IsNullOrEmpty(player?.PlayerUID))
+            return;
+
+        OwnerUid = player.PlayerUID;
+    }
+
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
+        var configured = MyMiniLib.GetAttributeInt(Block, "maxPush", MaxPush);
+        if (configured < 1)
+            configured = 1;
+        if (configured > MaxPush)
+            configured = MaxPush;
+        PushLimit = configured;
+
         if (api.Side == EnumAppSide.Server)
             RegisterGameTickListener(OnServerTick, 50);
         else
@@ -62,7 +83,10 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
         base.ToTreeAttributes(tree);
         tree.SetBool(ExtendedKey, Extended);
         tree.SetBool(BlockedKey, Blocked);
+        tree.SetBool(ClaimKey, ClaimDenied);
         tree.SetBool(TravelKey, Travel);
+        if (!string.IsNullOrEmpty(OwnerUid))
+            tree.SetString(OwnerKey, OwnerUid);
     }
 
     public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
@@ -70,7 +94,11 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
         base.FromTreeAttributes(tree, worldAccessForResolve);
         Extended = tree.GetBool(ExtendedKey);
         Blocked = tree.GetBool(BlockedKey);
+        ClaimDenied = tree.GetBool(ClaimKey);
         Travel = tree.GetBool(TravelKey);
+        OwnerUid = tree.GetString(OwnerKey);
+        if (string.IsNullOrEmpty(OwnerUid))
+            OwnerUid = null;
         if (_clientReady)
             SyncRod(false);
     }
@@ -119,12 +147,18 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
         if (Extended)
             return;
 
-        var chain = new List<BlockPos>(MaxPush);
+        var chain = new List<BlockPos>(PushLimit);
         var readiness = Inspect(chain, out var gap, out var dir);
         if (!Travel)
         {
             if (readiness == PushReadiness.Unloaded)
                 return;
+            if (readiness == PushReadiness.ClaimDenied)
+            {
+                SetClaimDenied();
+                return;
+            }
+
             if (readiness != PushReadiness.Ready)
             {
                 SetBlocked(true);
@@ -145,6 +179,8 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
         _pushAt = 0;
         if (readiness == PushReadiness.Ready && dir != null && gap != null && Api.World != null)
             Push(Api.World, Api.World.BlockAccessor, chain, gap, dir);
+        else if (readiness == PushReadiness.ClaimDenied)
+            SetClaimDenied();
         else if (readiness == PushReadiness.Blocked)
             SetBlocked(true);
 
@@ -172,10 +208,12 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
 
         var ba = world.BlockAccessor;
         var cursor = Pos.AddCopy(dir);
-        for (var i = 0; i < MaxPush; i++)
+        for (var i = 0; i < PushLimit; i++)
         {
             if (!Loaded(ba, cursor))
                 return PushReadiness.Unloaded;
+            if (!MayBuild(cursor))
+                return PushReadiness.ClaimDenied;
 
             var block = ba.GetBlock(cursor);
             if (IsSoft(block))
@@ -193,6 +231,8 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
 
         if (!Loaded(ba, cursor))
             return PushReadiness.Unloaded;
+        if (!MayBuild(cursor))
+            return PushReadiness.ClaimDenied;
         if (!IsSoft(ba.GetBlock(cursor)))
             return PushReadiness.Blocked;
 
@@ -321,16 +361,67 @@ public class BlockEntityESolenoid : BlockEntityEFacingBase
     {
         Ready,
         Blocked,
+        ClaimDenied,
         Unloaded
     }
 
     private void SetBlocked(bool blocked)
     {
-        if (Blocked == blocked)
+        SetStatus(blocked, false);
+    }
+
+    private void SetClaimDenied()
+    {
+        SetStatus(false, true);
+    }
+
+    private void SetStatus(bool blocked, bool claimDenied)
+    {
+        if (Blocked == blocked && ClaimDenied == claimDenied)
             return;
 
         Blocked = blocked;
+        ClaimDenied = claimDenied;
         MarkDirty();
+    }
+
+    /// <summary>
+    /// Чужая территория не двигается. Хозяин онлайн проверяется через TestAccess.
+    /// Оффлайн проходит только свой приват и явное право строить.
+    /// Соленоид без хозяина в привате молчит, в дикой местности работает.
+    /// </summary>
+    private bool MayBuild(BlockPos pos)
+    {
+        var world = Api?.World;
+        if (world?.Claims == null)
+            return true;
+
+        var claims = world.Claims.Get(pos);
+        if (claims == null || claims.Length == 0)
+            return true;
+
+        if (string.IsNullOrEmpty(OwnerUid))
+            return false;
+
+        var owner = world.PlayerByUid(OwnerUid);
+        if (owner != null)
+            return world.Claims.TestAccess(owner, pos, EnumBlockAccessFlags.BuildOrBreak) == EnumWorldAccessResponse.Granted;
+
+        foreach (var claim in claims)
+        {
+            if (claim == null)
+                continue;
+            if (string.Equals(claim.OwnedByPlayerUid, OwnerUid, StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (claim.PermittedPlayerUids != null
+                && claim.PermittedPlayerUids.TryGetValue(OwnerUid, out var flags)
+                && (flags & EnumBlockAccessFlags.BuildOrBreak) != 0)
+                continue;
+
+            return false;
+        }
+
+        return true;
     }
 
     private static bool Loaded(IBlockAccessor ba, BlockPos pos)

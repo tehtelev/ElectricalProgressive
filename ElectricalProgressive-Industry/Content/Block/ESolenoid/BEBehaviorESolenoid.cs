@@ -57,8 +57,11 @@ public class BEBehaviorESolenoid : BlockEntityBehavior, IElectricConsumer
             ? Lang.Get("electricalprogressiveindustry:esolenoid-out")
             : Lang.Get("electricalprogressiveindustry:esolenoid-in");
         stringBuilder.AppendLine(state);
+        stringBuilder.AppendLine(Lang.Get("electricalprogressiveindustry:esolenoid-push", solenoid.PushLimit));
         stringBuilder.AppendLine(Lang.Get("electricalprogressivebasics:Consumption") + ": " + (int)_power + "/" + _maxConsumption + " " + Lang.Get("electricalprogressivebasics:W"));
-        if (solenoid.Blocked)
+        if (solenoid.ClaimDenied)
+            stringBuilder.AppendLine(Lang.Get("electricalprogressiveindustry:esolenoid-claim"));
+        else if (solenoid.Blocked)
             stringBuilder.AppendLine(Lang.Get("electricalprogressiveindustry:esolenoid-blocked"));
     }
 }
