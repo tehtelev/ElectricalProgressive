@@ -102,16 +102,22 @@ public static class ConstructionCatalog
         return pos;
     }
 
+    /// <summary>Возвращает клон selection с позицией, скорректированной под постановку (DidOffset=true).</summary>
     public static BlockSelection PreparePlaceSelection(IWorldAccessor world, BlockSelection blockSel, Block toPlace)
     {
         var sel = blockSel.Clone();
         var pos = sel.Position.Copy();
         var at = world.BlockAccessor.GetBlock(pos);
+        // Не смещаемся по air (id==0) и не смещаемся если уже replaceable.
         if (at != null && at.Id != 0 && !at.IsReplacableBy(toPlace))
         {
             var face = sel.Face ?? BlockFacing.UP;
             pos = pos.AddCopy(face);
             sel.DidOffset = true;
+        }
+        else
+        {
+            sel.DidOffset = false;
         }
 
         sel.Position = pos;

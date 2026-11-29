@@ -40,9 +40,7 @@ public static class MachineConstructAccess
         return world.BlockAccessor.GetBlockEntity(controllerPos)?.GetBehavior<BEBehaviorMachineConstruct>();
     }
 
-    /// <summary>
-    /// ПКМ-сборка: true если обработали (в т.ч. «уже готова» — false, чтобы GUI).
-    /// </summary>
+    /// <summary>ПКМ-сборка: true если обработали (в т.ч. «уже готова» — false, чтобы GUI).</summary>
     public static bool TryConstructInteract(IWorldAccessor world, IPlayer byPlayer, BlockPos anyPosInStructure)
     {
         var beh = GetBehavior(world, anyPosInStructure);
@@ -54,15 +52,7 @@ public static class MachineConstructAccess
         return advanced || !beh.IsReady;
     }
 
-    public static bool TryConstructInteract(IWorldAccessor world, IPlayer byPlayer, BlockPos clickedPos,
-        Vec3i offsetInv)
-    {
-        var beh = GetBehavior(world, clickedPos, offsetInv);
-        if (beh == null || !beh.HasConstruction || beh.IsReady)
-            return false;
-
-        var advanced = beh.TryConstruct(byPlayer);
-        return advanced || !beh.IsReady;
-    }
+    public static bool TryConstructInteract(IWorldAccessor world, IPlayer byPlayer, BlockPos clickedPos, Vec3i offsetInv)
+        => TryConstructInteract(world, byPlayer, GetControllerPos(clickedPos, offsetInv));
 }
 

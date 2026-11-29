@@ -9,6 +9,8 @@ using Vintagestory.GameContent.Mechanics;
 
 namespace ElectricalProgressive.Patch;
 
+// TODO: в 1.23 удалить, так как скоро внедрят в игру этот патч
+
 public class MechBlockRendererPatch
 {
     private static HarmonyMethod _transpilerMethod;

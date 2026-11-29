@@ -9,6 +9,9 @@ using Vintagestory.API.MathTools;
 
 namespace ElectricalProgressive.Patch;
 
+
+// TODO: в 1.23 удалить, так как Тайрон там что-то сделал
+
 public class ShapeElementPatch
 {
     // ── Layout extended inverseModelTransform ─────────────────────────────────
