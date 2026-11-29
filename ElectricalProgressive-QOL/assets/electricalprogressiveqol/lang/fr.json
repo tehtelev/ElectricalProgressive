@@ -2,7 +2,7 @@
   "block-estove-*": "Cuisinière électrique",
   "block-estove-burned-south": "Cuisinière électrique (brûlée)",
   "block-handbooktitle-estove": "Utilisation",
-  "block-handbooktext-estove": "La cuisinière électrique peut remplacer complètement un feu de camp ordinaire.<br>Prend en charge le chargement et déchargement automatiques via des goulottes.<br><br>Température de chauffe maximale : 1350 °C.",
+  "block-handbooktext-estove": "La cuisinière électrique peut remplacer complètement un feu de camp ordinaire.<br>Prend en charge le chargement et déchargement automatiques via des goulottes.<br><br>Température de chauffe maximale : 900 °C.",
   "BlockEStove": "Cuisinière électrique",
   "block-eoven-*": "Four électrique",
   "block-eoven-burned-north": "Four électrique (brûlé)",
@@ -100,5 +100,10 @@
   "efruitpress-liquid": "Liquide : {0:0.##}/{1} l",
   "efruitpress-warn-incompatible": "Avertissement : liquide incompatible dans le réservoir",
   "efruitpress-unit-liters": "l",
-  "efruitpress-empty": "Vide"
+  "efruitpress-empty": "Vide",
+  "block-eindfurnace-*": "Four à induction",
+  "block-eindfurnace-burned-*": "Four à induction (brûlé)",
+  "block-handbooktitle-eindfurnace": "Utilisation",
+  "block-handbooktext-eindfurnace": "Four à induction. Fait fondre le métal dans un creuset cuit. Multibloc 2×2×2, 128 V, 400 W, jusqu'à 1600 °C. Posé depuis le livre de plans. Assemblage : 6 plaques de fer et 2 tiges d'or, puis une plaque et 2 tiges de fer météorique, puis 8 bobines de cuivre et un circuit. Lingots, morceaux ou pépites dans le creuset. La fonte se verse dans les moules.",
+  "eindfurnace-title-gui": "Four à induction"
 }

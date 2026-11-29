@@ -5,7 +5,7 @@
   "construction-hint": "ПКМ із ресурсами в руці — зібрати (підказки на блоці)",
 
   "construction-handbook-assembly": "Збірка",
-  "construction-handbook-assembly-hint": "Креслення не крафтяться. Синій blueprint ставиться книгою креслень, потім ПКМ по привиду з матеріалами в руці. Під час поломки машини повертаються лише витрачені матеріали.",
+  "construction-handbook-assembly-hint": "Синій blueprint ставиться книгою креслень, потім ПКМ по привиду з матеріалами в руці. Під час поломки машини повертаються лише витрачені матеріали.",
   "construction-handbook-place-with-book": "поставити blueprint (ПКМ книгою)",
   "construction-handbook-step": "Крок {0}",
   "construction-progress": "Збірка: {0}/{1}",

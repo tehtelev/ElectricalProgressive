@@ -2,7 +2,7 @@
   "block-estove-*": "Elektroherd",
   "block-estove-burned-south": "Elektroherd (verbrannt)",
   "block-handbooktitle-estove": "Verwendung",
-  "block-handbooktext-estove": "Der Elektroherd kann ein normales Lagerfeuer vollständig ersetzen.<br>Unterstützt automatische Ein- und Ausgabe über Rinnen.<br><br>Maximale Heiztemperatur: 1350 °C.",
+  "block-handbooktext-estove": "Der Elektroherd kann ein normales Lagerfeuer vollständig ersetzen.<br>Unterstützt automatische Ein- und Ausgabe über Rinnen.<br><br>Maximale Heiztemperatur: 900 °C.",
   "BlockEStove": "Elektroherd",
   "block-eoven-*": "Elektrobackofen",
   "block-eoven-burned-north": "Elektrobackofen (verbrannt)",
@@ -100,5 +100,10 @@
   "efruitpress-liquid": "Flüssigkeit: {0:0.##}/{1} l",
   "efruitpress-warn-incompatible": "Warnung: inkompatible Flüssigkeit im Tank",
   "efruitpress-unit-liters": "l",
-  "efruitpress-empty": "Leer"
+  "efruitpress-empty": "Leer",
+  "block-eindfurnace-*": "Induktionsofen",
+  "block-eindfurnace-burned-*": "Induktionsofen (verbrannt)",
+  "block-handbooktitle-eindfurnace": "Verwendung",
+  "block-handbooktext-eindfurnace": "Induktionsofen. Schmilzt Metall im gebrannten Tiegel. Multiblock 2×2×2, 128 V, 400 W, bis 1600 °C. Wird aus dem Konstruktionsbuch gesetzt. Aufbau: 6 Eisenplatten und 2 Goldstäbe, dann eine Meteoreisenplatte und 2 Meteoreisenstäbe, dann 8 Kupferspulen und eine Leiterplatte. In den Tiegel kommen Barren, Stücke oder Nuggets. Die Schmelze wird in Formen gegossen.",
+  "eindfurnace-title-gui": "Induktionsofen"
 }

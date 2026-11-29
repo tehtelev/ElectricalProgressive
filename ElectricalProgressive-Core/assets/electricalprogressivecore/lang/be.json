@@ -5,7 +5,7 @@
   "construction-hint": "ПКМ з матэрыяламі ў руцэ — сабраць (падказкі на блоку)",
 
   "construction-handbook-assembly": "Зборка",
-  "construction-handbook-assembly-hint": "Чарцяжы не крафцяцца. Сіні blueprint ставіцца кнігай чарцяжоў, затым ПКМ па здані з матэрыяламі ў руцэ. Пры паломцы машыны вяртаюцца толькі выдаткаваныя матэрыялы.",
+  "construction-handbook-assembly-hint": "Сіні blueprint ставіцца кнігай чарцяжоў, затым ПКМ па здані з матэрыяламі ў руцэ. Пры паломцы машыны вяртаюцца толькі выдаткаваныя матэрыялы.",
   "construction-handbook-place-with-book": "паставіць blueprint (ПКМ кнігай)",
   "construction-handbook-step": "Крок {0}",
   "construction-progress": "Зборка: {0}/{1}",

@@ -2,7 +2,7 @@
   "block-estove-*": "Elektrický sporák",
   "block-estove-burned-south": "Elektrický sporák (spálený)",
   "block-handbooktitle-estove": "Použití",
-  "block-handbooktext-estove": "Elektrický sporák může zcela nahradit běžný táborový oheň.<br>Podporuje automatické nakládání a vykládání pomocí žlabů.<br><br>Maximální teplota ohřevu: 1350 °C.",
+  "block-handbooktext-estove": "Elektrický sporák může zcela nahradit běžný táborový oheň.<br>Podporuje automatické nakládání a vykládání pomocí žlabů.<br><br>Maximální teplota ohřevu: 900 °C.",
   "BlockEStove": "Elektrický sporák",
   "block-eoven-*": "Elektrická trouba",
   "block-eoven-burned-north": "Elektrická trouba (spálená)",
@@ -100,5 +100,10 @@
   "efruitpress-liquid": "Kapalina: {0:0.##}/{1} l",
   "efruitpress-warn-incompatible": "Upozornění: v nádrži je nekompatibilní kapalina",
   "efruitpress-unit-liters": "l",
-  "efruitpress-empty": "Prázdné"
+  "efruitpress-empty": "Prázdné",
+  "block-eindfurnace-*": "Indukční pec",
+  "block-eindfurnace-burned-*": "Indukční pec (spálená)",
+  "block-handbooktitle-eindfurnace": "Použití",
+  "block-handbooktext-eindfurnace": "Indukční pec taví kov ve vypáleném kelímku. Multiblok 2×2×2, 128 V, 400 W, až 1600 °C. Staví se z knihy plánů. Sestavení: 6 železných plátů a 2 zlaté tyče, pak plát a 2 tyče z meteoritického železa, pak 8 měděných cívek a deska. Do kelímku patří ingoty, kousky nebo nuggety. Tavenina se lije do forem.",
+  "eindfurnace-title-gui": "Indukční pec"
 }

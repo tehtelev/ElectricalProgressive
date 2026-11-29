@@ -37,6 +37,7 @@ public static class HandbookIconDeferred
 
     private static readonly List<Request> Queue = new(32);
     private static bool _patched;
+    private static bool _renderingHandbook;
     private static ICoreClientAPI? _capi;
 
     private static FieldInfo? _interactiveDrawOrderField;
@@ -57,9 +58,45 @@ public static class HandbookIconDeferred
         }
 
         var harmony = new Harmony("electricalprogressive.handbook.icons.deferred");
-        harmony.Patch(method, postfix: new HarmonyMethod(typeof(HandbookIconDeferred), nameof(OnHandbookRendered)));
+        harmony.Patch(
+            method,
+            prefix: new HarmonyMethod(typeof(HandbookIconDeferred), nameof(BeginHandbookRender)),
+            postfix: new HarmonyMethod(typeof(HandbookIconDeferred), nameof(OnHandbookRendered)),
+            finalizer: new HarmonyMethod(typeof(HandbookIconDeferred), nameof(EndHandbookRender)));
+
+        // Крупная иконка сверху страницы — обычный ItemstackTextComponent (размер 100),
+        // она рисуется сразу, не через очередь. Z = scaled(100), модель толще слоя диалога.
+        var header = AccessTools.Method(typeof(ItemstackTextComponent), nameof(ItemstackTextComponent.RenderInteractiveElements));
+        if (header != null)
+            harmony.Patch(header, prefix: new HarmonyMethod(typeof(HandbookIconDeferred), nameof(SkipWhenCovered)));
+        else
+            capi.Logger.Error("[MachineConstruct] ItemstackTextComponent.RenderInteractiveElements not found");
+
         _patched = true;
         capi.Logger.Notification("[MachineConstruct] Handbook deferred icons (questbook-style) enabled");
+    }
+
+    /// <summary>Не рисовать 3D, если поверх справочника другое окно (креатив) накрывает центр.</summary>
+    public static void BeginHandbookRender()
+    {
+        _renderingHandbook = true;
+    }
+
+    public static void EndHandbookRender()
+    {
+        _renderingHandbook = false;
+    }
+
+    public static bool SkipWhenCovered(ItemstackTextComponent __instance, double renderX, double renderY)
+    {
+        var capi = _capi;
+        if (!_renderingHandbook || capi == null || __instance.BoundsPerLine is not { Length: > 0 } lines || lines[0] == null)
+            return true;
+
+        var line = lines[0];
+        var cx = renderX + line.X + line.Width * 0.5;
+        var cy = renderY + line.Y + line.Height * 0.5;
+        return !IsCoveredByWindowOverHandbook(capi, cx, cy);
     }
 
     public static void Enqueue(HandbookItemstackTextComponent component, float deltaTime, double renderX,
@@ -71,6 +108,9 @@ public static class HandbookIconDeferred
     /// <summary>После 2D handbook — 3D-иконки внутри scissor clip-области.</summary>
     public static void OnHandbookRendered(GuiDialogHandbook __instance, float deltaTime)
     {
+        // Шапка страницы уже нарисована внутри OnRenderGUI. Дальше флаг не нужен.
+        _renderingHandbook = false;
+
         if (Queue.Count == 0)
             return;
 
@@ -225,28 +265,35 @@ public static class HandbookIconDeferred
     }
 
     /// <summary>
-    /// Как questbook skip under modal: не рисуем, только если Focused GUI
-    /// (не handbook) реально накрывает центр иконки. Сбоку — рисуем.
+    /// OpenedGuis идёт от верхнего окна к нижнему. HUD (курсор на весь экран) пропускаем.
+    /// Дошли до справочника — поверх него ничего не накрыло эту точку.
     /// </summary>
     private static bool IsOccludedByFocusedOverlay(ICoreClientAPI capi, Request req)
     {
         if (!req.Component.TryGetScreenCenter(req.RenderX, req.RenderY, out var cx, out var cy))
             return false;
 
-        GuiDialog? focused = null;
+        return IsCoveredByWindowOverHandbook(capi, cx, cy);
+    }
+
+    private static bool IsCoveredByWindowOverHandbook(ICoreClientAPI capi, double sx, double sy)
+    {
         foreach (var dlg in capi.Gui.OpenedGuis)
         {
-            if (dlg != null && dlg.IsOpened() && dlg.Focused)
-            {
-                focused = dlg;
-                break;
-            }
+            if (dlg == null || !dlg.IsOpened())
+                continue;
+
+            if (IsHandbookDialog(dlg))
+                return false;
+
+            if (dlg.DialogType == EnumDialogType.HUD)
+                continue;
+
+            if (DialogContainsScreenPoint(dlg, sx, sy))
+                return true;
         }
 
-        if (focused == null || IsHandbookDialog(focused))
-            return false;
-
-        return DialogContainsScreenPoint(focused, cx, cy);
+        return false;
     }
 
     private static bool DialogContainsScreenPoint(GuiDialog dlg, double sx, double sy)

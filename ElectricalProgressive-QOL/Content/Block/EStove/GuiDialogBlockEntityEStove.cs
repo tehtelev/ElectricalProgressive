@@ -14,7 +14,7 @@ public class GuiDialogBlockEntityEStove : GuiDialogBlockEntity
 
     ElementBounds? cookingSlotsSlotBounds;
 
-    const float maxTemperature = 1350f;
+    const float maxTemperature = BlockEntityEStove.MaxTemperature;
 
     long lastRedrawMs;
     EnumPosFlag screenPos;

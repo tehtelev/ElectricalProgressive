@@ -20,7 +20,7 @@ public class BlockEntityEStove : BlockEntityContainer, IHeatSource, ITexPosition
 
     StoveContentsRenderer renderer;  // Кастомный рендерер для динамики котелка
 
-    public const float MaxTemperature = 1350f;
+    public const float MaxTemperature = 900f;
 
     protected Shape NowTesselatingShape;
     protected CollectibleObject NowTesselatingObj;
@@ -707,6 +707,9 @@ public class BlockEntityEStove : BlockEntityContainer, IHeatSource, ITexPosition
         // Если входной слот пуст - не греем
         if (InputSlot?.Itemstack == null)
             return false;
+
+        if (InventoryEStove.IsMetalWork(InputStack))
+            return false;
         
         // Если процесс плавки уже завершен (топленый жир готов) - не греем
         if (IsInputSlotCompleted())
@@ -722,7 +725,7 @@ public class BlockEntityEStove : BlockEntityContainer, IHeatSource, ITexPosition
 
     public bool CanSmeltInput()
     {
-        if (InputStack == null)
+        if (InputStack == null || InventoryEStove.IsMetalWork(InputStack))
             return false;
 
         if (InputStack.Collectible.OnSmeltAttempt(inventory)) MarkDirty(true);
@@ -768,7 +771,7 @@ public class BlockEntityEStove : BlockEntityContainer, IHeatSource, ITexPosition
 
     public void SmeltItems()
     {
-        if (InputSlot.Empty)
+        if (InputSlot.Empty || InventoryEStove.IsMetalWork(InputStack))
             return;
 
         // Сохраняем информацию до плавки
@@ -946,7 +949,8 @@ public class BlockEntityEStove : BlockEntityContainer, IHeatSource, ITexPosition
             dialogTree.RemoveAttribute("maxOreCookingTime");
         }
 
-        dialogTree.SetString("outputText", inventory.GetOutputText());
+        var outputText = InventoryEStove.IsMetalWork(InputStack) ? "" : inventory.GetOutputText();
+        dialogTree.SetString("outputText", outputText);
         dialogTree.SetInt("haveCookingContainer", inventory.HaveCookingContainer ? 1 : 0);
         dialogTree.SetInt("quantityCookingSlots", inventory.CookingSlots.Length);
     }

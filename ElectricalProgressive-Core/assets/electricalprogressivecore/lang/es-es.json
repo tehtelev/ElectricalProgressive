@@ -5,7 +5,7 @@
   "construction-hint": "Clic derecho con materiales en la mano para ensamblar (ver pistas del bloque)",
 
   "construction-handbook-assembly": "Ensamblaje",
-  "construction-handbook-assembly-hint": "Los planos no se fabrican. Coloca un blueprint azul con el libro de planos y luego haz clic derecho sobre el fantasma con materiales en la mano. Al romper la máquina solo se devuelven los materiales gastados.",
+  "construction-handbook-assembly-hint": "Coloca un blueprint azul con el libro de planos y luego haz clic derecho sobre el fantasma con materiales en la mano. Al romper la máquina solo se devuelven los materiales gastados.",
   "construction-handbook-place-with-book": "colocar blueprint (clic derecho con el libro)",
   "construction-handbook-step": "Paso {0}",
   "construction-progress": "Ensamblaje: {0}/{1}",

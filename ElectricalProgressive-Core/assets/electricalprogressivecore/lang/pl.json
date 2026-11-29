@@ -5,7 +5,7 @@
   "construction-hint": "PPM z materiałami w ręku — złóż (podpowiedzi na bloku)",
 
   "construction-handbook-assembly": "Montaż",
-  "construction-handbook-assembly-hint": "Schematy nie są wytwarzane. Niebieski blueprint stawia się księgą schematów, potem PPM na duchu z materiałami w ręku. Po zniszczeniu maszyny zwracane są tylko zużyte materiały.",
+  "construction-handbook-assembly-hint": "Niebieski blueprint stawia się księgą schematów, potem PPM na duchu z materiałami w ręku. Po zniszczeniu maszyny zwracane są tylko zużyte materiały.",
   "construction-handbook-place-with-book": "postaw blueprint (PPM księgą)",
   "construction-handbook-step": "Krok {0}",
   "construction-progress": "Montaż: {0}/{1}",

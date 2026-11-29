@@ -2,7 +2,7 @@
   "block-estove-*": "Electric Stove",
   "block-estove-burned-south": "Electric Stove (burnt)",
   "block-handbooktitle-estove": "Usage",
-  "block-handbooktext-estove": "The electric stove can completely replace a regular campfire.<br>Supports automatic input and output via chutes.<br><br>Maximum heating temperature: 1350 °C.",
+  "block-handbooktext-estove": "The electric stove can completely replace a regular campfire.<br>Supports automatic input and output via chutes.<br><br>Maximum heating temperature: 900 °C.",
   "BlockEStove": "Electric Stove",
   "block-eoven-*": "Electric Oven",
   "block-eoven-burned-north": "Electric Oven (burnt)",
@@ -101,5 +101,10 @@
   "efruitpress-liquid": "Liquid: {0:0.##}/{1} L",
   "efruitpress-warn-incompatible": "Warning: Incompatible liquid in tank",
   "efruitpress-unit-liters": "L",
-  "efruitpress-empty": "Empty"
+  "efruitpress-empty": "Empty",
+  "block-eindfurnace-*": "Induction Furnace",
+  "block-eindfurnace-burned-*": "Induction Furnace (burned)",
+  "block-handbooktitle-eindfurnace": "Usage",
+  "block-handbooktext-eindfurnace": "Induction furnace. Melts metal in a fired crucible. Multiblock 2×2×2, 128 V, 400 W, up to 1600 °C. Placed from the construction book. Assembly: 6 iron plates and 2 gold rods, then a meteoric iron plate and 2 meteoric iron rods, then 8 copper coils and a circuit board. Put ingots, bits, or nuggets in the crucible. Pour the melt into molds.",
+  "eindfurnace-title-gui": "Induction Furnace"
 }

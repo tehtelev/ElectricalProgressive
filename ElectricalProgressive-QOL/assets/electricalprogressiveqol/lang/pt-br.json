@@ -2,7 +2,7 @@
   "block-estove-*": "Fogão Elétrico",
   "block-estove-burned-south": "Fogão Elétrico (queimado)",
   "block-handbooktitle-estove": "Uso",
-  "block-handbooktext-estove": "O fogão elétrico pode substituir completamente uma fogueira comum.<br>Suporta carga e descarga automática através de calhas.<br><br>Temperatura máxima de aquecimento: 1350 °C.",
+  "block-handbooktext-estove": "O fogão elétrico pode substituir completamente uma fogueira comum.<br>Suporta carga e descarga automática através de calhas.<br><br>Temperatura máxima de aquecimento: 900 °C.",
   "BlockEStove": "Fogão Elétrico",
   "block-eoven-*": "Forno Elétrico",
   "block-eoven-burned-north": "Forno Elétrico (queimado)",
@@ -100,5 +100,10 @@
   "efruitpress-liquid": "Líquido: {0:0.##}/{1} l",
   "efruitpress-warn-incompatible": "Aviso: líquido incompatível no tanque",
   "efruitpress-unit-liters": "l",
-  "efruitpress-empty": "Vazio"
+  "efruitpress-empty": "Vazio",
+  "block-eindfurnace-*": "Forno de indução",
+  "block-eindfurnace-burned-*": "Forno de indução (queimado)",
+  "block-handbooktitle-eindfurnace": "Uso",
+  "block-handbooktext-eindfurnace": "Forno de indução. Derrete metal num cadinho queimado. Multibloco 2×2×2, 128 V, 400 W, até 1600 °C. Colocado pelo livro de plantas. Montagem: 6 placas de ferro e 2 hastes de ouro, depois uma placa e 2 hastes de ferro meteórico, depois 8 bobinas de cobre e a placa. Lingotes, pedaços ou pepitas no cadinho. O metal fundido é vertido nos moldes.",
+  "eindfurnace-title-gui": "Forno de indução"
 }
