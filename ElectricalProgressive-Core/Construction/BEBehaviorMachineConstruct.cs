@@ -22,27 +22,29 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
     private MachineConstructMeshBuilder? _meshBuilder;
     private MachineConstructMaterialTracker? _tracker;
 
+    /// <summary>
+    /// Дерево, пришедшее в FromTreeAttributes до Initialize().
+    /// Хранится здесь (а не в State), т.к. State создаётся заново в Initialize().
+    /// </summary>
+    private ITreeAttribute? _pendingTree;
+
     /// <summary>Incomplete: BE не должен дорисовывать свой default shape.</summary>
-    public bool IsRenderingBlueprint => State.IsRenderingBlueprint;
+    public bool IsRenderingBlueprint => _state?.IsRenderingBlueprint ?? false;
 
-    public bool IsFormed => State.IsFormed;
+    public bool IsFormed => _state?.IsFormed ?? false;
 
-    public bool IsIncomplete => State.IsIncomplete;
+    public bool IsIncomplete => _state?.IsIncomplete ?? false;
 
-    public bool IsConstructionComplete => State.IsConstructionComplete;
+    public bool IsConstructionComplete => _state?.IsConstructionComplete ?? false;
 
-    public bool IsReady => State.IsReady;
+    public bool IsReady => _state?.IsReady ?? false;
 
-    public bool HasConstruction => State.HasConstruction;
+    public bool HasConstruction => _state?.HasConstruction ?? false;
 
     private MachineConstructState State
     {
         get
         {
-            if (_state == null)
-            {
-                _state = MachineConstructState.CreateFromBlockAttributes(Blockentity, Api);
-            }
             return _state!;
         }
     }
@@ -52,9 +54,7 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
         get
         {
             if (_meshBuilder == null)
-            {
-                _meshBuilder = MachineConstructMeshBuilder.Create(Blockentity, Api);
-            }
+                throw new InvalidOperationException("MeshBuilder not initialized — call Initialize() first");
             return _meshBuilder!;
         }
     }
@@ -64,10 +64,7 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
         get
         {
             if (_tracker == null)
-            {
-                _tracker = MachineConstructMaterialTracker.Create(Blockentity, Api);
-                _tracker.BrokenDropsRatio = 1f; // default — InitFromBlockAttributes sets it later
-            }
+                throw new InvalidOperationException("Tracker not initialized — call Initialize() first");
             return _tracker!;
         }
     }
@@ -79,12 +76,59 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
     public override void Initialize(ICoreAPI api, JsonObject properties)
     {
         base.Initialize(api, properties);
-        State.InitFromBlockAttributes();
+
+        _state = MachineConstructState.CreateFromBlockAttributes(Blockentity, Api);
+        _meshBuilder = MachineConstructMeshBuilder.Create(Blockentity, Api);
+        _tracker = MachineConstructMaterialTracker.Create(Blockentity, Api);
+        _tracker.BrokenDropsRatio = 1f;
+
+        var pending = _pendingTree;
+        _pendingTree = null;
+
+        // Rcc.FromTreeAttributes выполнится внутри InitFromBlockAttributes (через PendingTree)
+        _state.PendingTree = pending;
+        try
+        {
+            State.InitFromBlockAttributes();
+        }
+        catch (Exception)
+        {
+            // Если атрибуты construction.levels невалидны — не ломаем основной BE.
+        }
+
+        // Остальные данные (constructRevealedStages, consumedMats) пишутся напрямую в дерево
+        if (pending != null && State.Rcc != null)
+            ApplyExtraTreeData(pending);
+    }
+
+    /// <summary>Применяет данные, которые лежат в дереве вне Rcc: revealed stages и consumedMats.</summary>
+    private void ApplyExtraTreeData(ITreeAttribute t)
+    {
+        if (t.HasAttribute("constructRevealedStages"))
+            MeshBuilder.RevealedStages = Math.Max(MeshBuilder.RevealedStages, t.GetInt("constructRevealedStages"));
+
+        var max = State.Rcc!.CurrentCompletedStage;
+        if (max > MeshBuilder.RevealedStages)
+            MeshBuilder.RevealedStages = max;
+
+        var mats = State.CountMaterialStagesCompleted();
+        if (mats > MeshBuilder.RevealedStages)
+            MeshBuilder.RevealedStages = mats;
+
+        Tracker.ConsumedMaterials.Clear();
+        if (t["consumedMats"] is TreeAttribute matsTree)
+        {
+            foreach (var kv in matsTree)
+            {
+                if (kv.Value is ItemstackAttribute { value: not null } isa)
+                    Tracker.ConsumedMaterials.Add(isa.value.Clone());
+            }
+        }
     }
 
     public bool TryConstruct(IPlayer byPlayer)
     {
-        if (Api == null || State.Rcc == null || State.IsFormed)
+        if (Api == null || _state == null || State.Rcc == null || State.IsFormed)
             return false;
 
         if (State.IsConstructionComplete && State.ShouldFormMachineNow())
@@ -117,7 +161,7 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
 
     private void TryFormMachine()
     {
-        if (State.Forming || Api == null || Api.Side != EnumAppSide.Server || State.IsFormed)
+        if (_state == null || State.Forming || Api == null || Api.Side != EnumAppSide.Server || State.IsFormed)
             return;
         if (!State.ShouldFormMachineNow())
             return;
@@ -183,13 +227,14 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
         => Tracker.ReplaceConsumedMaterials(materials);
 
     public WorldInteraction[]? GetInteractionHelp(IWorldAccessor world, IPlayer forPlayer)
-        => State.GetInteractionHelp(world, forPlayer);
+        => _state?.GetInteractionHelp(world, forPlayer);
 
     public ItemStack[] GetMaterialDrops()
-        => Tracker.GetMaterialDrops(State);
-
-    public ItemStack? GetIncompleteControllerStack()
-        => State.GetIncompleteControllerStack();
+    {
+        if (_state == null || _tracker == null)
+            return Array.Empty<ItemStack>();
+        return _tracker.GetMaterialDrops(_state);
+    }
 
     // ——— Mesh / shapes ———
 
@@ -224,6 +269,8 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
 
     public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tessThreadTesselator)
     {
+        if (_state == null || _meshBuilder == null || _tracker == null)
+            return false;
         if (State.IsFormed || State.Rcc == null)
             return false;
 
@@ -235,36 +282,21 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
     {
         base.FromTreeAttributes(tree, worldAccessForResolve);
 
-        var stageBefore = State.VisualStageKey(MeshBuilder.RevealedStages);
-
-        if (State.Rcc != null)
-            State.Rcc.FromTreeAttributes(tree);
-        else
-            State.PendingTree = tree.Clone() as ITreeAttribute ?? tree;
-
-        if (tree.HasAttribute("constructRevealedStages"))
-            MeshBuilder.RevealedStages = Math.Max(MeshBuilder.RevealedStages, tree.GetInt("constructRevealedStages"));
-
-        // Sync revealed from Rcc after deserialization
-        if (State.Rcc != null)
+        // При загрузке мира FromTreeAttributes вызывается ДО Initialize() (Api == null).
+        // Зависимости здесь не создаём — Initialize() создаёт их заново и затёр бы всё.
+        // Просто запоминаем дерево, Initialize() применит его.
+        if (Api == null || _state == null || _meshBuilder == null || _tracker == null || _state.Rcc == null)
         {
-            var max = State.Rcc.CurrentCompletedStage;
-            if (max > MeshBuilder.RevealedStages)
-                MeshBuilder.RevealedStages = max;
-            var mats = State.CountMaterialStagesCompleted();
-            if (mats > MeshBuilder.RevealedStages)
-                MeshBuilder.RevealedStages = mats;
+            _pendingTree = tree.Clone();
+            return;
         }
 
-        Tracker.ConsumedMaterials.Clear();
-        if (tree["consumedMats"] is TreeAttribute matsTree)
-        {
-            foreach (var kv in matsTree)
-            {
-                if (kv.Value is ItemstackAttribute { value: not null } isa)
-                    Tracker.ConsumedMaterials.Add(isa.value.Clone());
-            }
-        }
+        // Rcc уже есть → применяем напрямую
+        var stageBefore = 0;
+        try { stageBefore = State.VisualStageKey(MeshBuilder.RevealedStages); } catch { /* safe fallback */ }
+
+        State.Rcc.FromTreeAttributes(tree);
+        ApplyExtraTreeData(tree);
 
         if (State.VisualStageKey(MeshBuilder.RevealedStages) != stageBefore || !MeshBuilder.MeshReady)
             InvalidateMesh();
@@ -273,6 +305,18 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
     public override void ToTreeAttributes(ITreeAttribute tree)
     {
         base.ToTreeAttributes(tree);
+
+        if (_state == null || _meshBuilder == null || _tracker == null)
+        {
+            // Initialize ещё не прошёл — не затираем данные, сохраняем то, что прочитали.
+            if (_pendingTree != null)
+            {
+                foreach (var kv in _pendingTree)
+                    tree[kv.Key] = kv.Value;
+            }
+            return;
+        }
+
         State.Rcc?.ToTreeAttributes(tree);
         tree.SetInt("constructRevealedStages", MeshBuilder.RevealedStages);
 
@@ -289,6 +333,8 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
     {
         base.GetBlockInfo(forPlayer, dsc);
 
+        if (_state == null || _meshBuilder == null)
+            return;
         if (!HasConstruction || IsReady)
             return;
 

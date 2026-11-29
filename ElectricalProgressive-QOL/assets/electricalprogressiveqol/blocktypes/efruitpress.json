@@ -274,6 +274,9 @@
     },
     {
       "name": "ElectricalProgressive"
+    },
+    {
+      "name": "MachineConstruct"
     }
   ],
   "creativeinventory": {
@@ -285,6 +288,9 @@
     ]
   },
   "behaviors": [
+    {
+      "name": "MachineConstruct"
+    },
     {
       "name": "Container"
     },

@@ -34,7 +34,7 @@ public class ConstructionBookSystem : ModSystem
             return;
 
         var block = player.Entity.World.GetBlock(new AssetLocation(packet.Code));
-        if (block == null || !MachineConstructSystem.HasConstructionLevels(block))
+        if (block == null || !HasConstructionLevels(block))
             return;
 
         ConstructionCatalog.SetSelected(slot.Itemstack, packet.Code);
@@ -47,6 +47,21 @@ public class ConstructionBookSystem : ModSystem
             .SendPacket(new ConstructionBookSelectPacket { Code = code });
     }
 
+    static bool HasConstructionLevels(Block block)
+    {
+        try
+        {
+            var levelsToken = block.Attributes?["construction"]?["levels"];
+            if (levelsToken == null)
+                return false;
+            var levels = levelsToken.AsObject<ConstructionLevel[]>(null!);
+            return levels is { Length: > 0 };
+        }
+        catch
+        {
+            return false;
+        }
+    }
 
 }
 

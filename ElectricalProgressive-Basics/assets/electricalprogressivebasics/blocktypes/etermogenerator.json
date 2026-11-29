@@ -1,453 +1,522 @@
 {
-  "code": "etermogenerator",
-  "class": "BlockETermoGenerator",
-  "entityClass": "BlockEntityETermoGenerator",
-  "behaviors": [
-    { "name": "Lockable" },
-    { "name": "Container" },
-    {
-      "name": "HorizontalOrientable",
-      "properties": {
-        "dropBlockFace": "south",
-        "handleDrop": false
-      }
+    "code": "etermogenerator",
+    "class": "BlockETermoGenerator",
+    "entityClass": "BlockEntityETermoGenerator",
+    "behaviors": [
+        {
+            "name": "MachineConstruct"
+        },
+        {
+            "name": "Lockable"
+        },
+        {
+            "name": "Container"
+        },
+        {
+            "name": "HorizontalOrientable",
+            "properties": {
+                "dropBlockFace": "south",
+                "handleDrop": false
+            }
+        },
+        {
+            "name": "BlockEntityInteract"
+        },
+        {
+            "name": "Multiblock",
+            "propertiesByType": {
+                "*-north": {
+                    "sizex": 3,
+                    "sizey": 3,
+                    "sizez": 3,
+                    "cposition": {
+                        "x": 2,
+                        "y": 0,
+                        "z": 0
+                    }
+                },
+                "*-east": {
+                    "sizex": 3,
+                    "sizey": 3,
+                    "sizez": 3,
+                    "cposition": {
+                        "x": 2,
+                        "y": 0,
+                        "z": 2
+                    }
+                },
+                "*-south": {
+                    "sizex": 3,
+                    "sizey": 3,
+                    "sizez": 3,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 2
+                    }
+                },
+                "*-west": {
+                    "sizex": 3,
+                    "sizey": 3,
+                    "sizez": 3,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    }
+                }
+            }
+        }
+    ],
+    "entityBehaviors": [
+        {
+            "name": "Animatable"
+        },
+        {
+            "name": "BEBehaviorTermoEGenerator"
+        },
+        {
+            "name": "ElectricalProgressive"
+        },
+        {
+            "name": "MachineConstruct"
+        }
+    ],
+    "attributes": {
+        "particlesType": 3,
+        "blockEProperties": "main",
+        "facesEProperties": [
+            "down"
+        ],
+        "voltage": 32,
+        "maxCurrent": 1024.0,
+        "isolated": true,
+        "isolatedEnvironment": true,
+        "maxHeat": 10.0,
+        "handbook": {
+            "groupBy": [
+                "etermogenerator-*"
+            ],
+            "extraSections": [
+                {
+                    "title": "electricalprogressivebasics:block-handbooktitle-etermogenerator",
+                    "text": "electricalprogressivebasics:block-handbooktext-etermogenerator"
+                }
+            ]
+        },
+        "construction": {
+            "brokenDropsRatio": 1,
+            "blueprintShape": "block/termogenerator/termogenerator",
+            "levels": [
+                {
+                    "addElements": [
+                        "TermalGenBase/Cube100",
+                        "TermalGenBase/Cube101",
+                        "TermalGenBase/Cube102",
+                        "TermalGenBase/Cube105",
+                        "TermalGenBase/Cube106",
+                        "TermalGenBase/Cube13",
+                        "TermalGenBase/Cube159",
+                        "TermalGenBase/Cube28",
+                        "TermalGenBase/Cube29",
+                        "TermalGenBase/Cube30",
+                        "TermalGenBase/Cube300",
+                        "TermalGenBase/Cube301",
+                        "TermalGenBase/Cube302",
+                        "TermalGenBase/Cube31",
+                        "TermalGenBase/Cube47",
+                        "TermalGenBase/Cube48",
+                        "TermalGenBase/Cube7",
+                        "TermalGenBase/Cube8",
+                        "TermalGenBase/Cube95",
+                        "TermalGenBase/Cube96",
+                        "TermalGenBase/Cube97",
+                        "TermalGenBase/Cube98",
+                        "TermalGenBase/Cube99",
+                        "TermalGenBase/FrameMain2/Cube142",
+                        "TermalGenBase/FrameMain2/Cube143",
+                        "TermalGenBase/FrameMain2/Cube144",
+                        "TermalGenBase/FrameMain2/Cube145",
+                        "TermalGenBase/FrameMain2/Cube146",
+                        "TermalGenBase/FrameMain2/Cube147",
+                        "TermalGenBase/FrameMain2/Cube148",
+                        "TermalGenBase/FrameMain2/Cube149",
+                        "TermalGenBase/FrameMain2/Cube150",
+                        "TermalGenBase/FrameMain2/Cube46"
+                    ],
+                    "actionLangCode": "game:rollers-construct"
+                },
+                {
+                    "addElements": [
+                        "TermalGenBase/Cube103",
+                        "TermalGenBase/Cube104",
+                        "TermalGenBase/Cube120",
+                        "TermalGenBase/Cube130",
+                        "TermalGenBase/Cube136/Cube137",
+                        "TermalGenBase/Cube136/Cube138",
+                        "TermalGenBase/Cube136/Cube139",
+                        "TermalGenBase/Cube14",
+                        "TermalGenBase/Cube17",
+                        "TermalGenBase/Cube25",
+                        "TermalGenBase/Cube263",
+                        "TermalGenBase/Cube266",
+                        "TermalGenBase/Cube4",
+                        "TermalGenBase/Cube45",
+                        "TermalGenBase/Cube54",
+                        "TermalGenBase/Cube57",
+                        "TermalGenBase/Cube58",
+                        "TermalGenBase/Cube59/Cube60",
+                        "TermalGenBase/Cube61/Cube62",
+                        "TermalGenBase/Cube63/Cube64",
+                        "TermalGenBase/Cube63/Cube67/Cube68",
+                        "TermalGenBase/Cube63/Cube67/Cube76/Cube75",
+                        "TermalGenBase/Cube63/Cube67/Cube76/Cube80/Cube79",
+                        "TermalGenBase/Cube63/Cube67/Cube76/Cube80/Cube81",
+                        "TermalGenBase/Cube63/Cube67/Cube76/Cube82/Cube83",
+                        "TermalGenBase/Cube63/Cube67/Cube76/Cube82/Cube84",
+                        "TermalGenBase/Cube63/Cube67/Cube77/Cube78",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube162",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube163",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube164",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube165",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube86",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube160",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube161",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube88",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube89",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube90/Cube91",
+                        "TermalGenBase/Cube63/Cube67/Cube85/Cube90/Cube92",
+                        "TermalGenBase/Cube63/Cube69/Cube70",
+                        "TermalGenBase/Cube63/Cube71",
+                        "TermalGenBase/Cube63/Cube73",
+                        "TermalGenBase/Cube65/Cube66",
+                        "TermalGenBase/Cube72",
+                        "TermalGenBase/Cube74",
+                        "TermalGenBase/Cube9",
+                        "TermalGenBase/FrameMain2/Cube153",
+                        "TermalGenBase/FrameMain2/Cube154",
+                        "TermalGenBase/FrameMain2/Cube156",
+                        "TermalGenBase/FrameMain2/InvAxisFrame"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "game:burnedbrick-fire",
+                            "quantity": 16
+                        },
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-iron",
+                            "quantity": 2
+                        }
+                    ]
+                },
+                {
+                    "addElements": [
+                        "TermalGenBase/Cube107",
+                        "TermalGenBase/Cube108",
+                        "TermalGenBase/Cube109",
+                        "TermalGenBase/Cube11",
+                        "TermalGenBase/Cube110",
+                        "TermalGenBase/Cube111",
+                        "TermalGenBase/Cube112",
+                        "TermalGenBase/Cube113",
+                        "TermalGenBase/Cube114",
+                        "TermalGenBase/Cube115",
+                        "TermalGenBase/Cube116",
+                        "TermalGenBase/Cube117",
+                        "TermalGenBase/Cube141",
+                        "TermalGenBase/Cube151",
+                        "TermalGenBase/Cube155",
+                        "TermalGenBase/Cube157",
+                        "TermalGenBase/Cube158",
+                        "TermalGenBase/Cube166",
+                        "TermalGenBase/Cube167",
+                        "TermalGenBase/Cube168",
+                        "TermalGenBase/Cube169",
+                        "TermalGenBase/Cube264",
+                        "TermalGenBase/Cube265",
+                        "TermalGenBase/Cube267",
+                        "TermalGenBase/Cube268",
+                        "TermalGenBase/Cube270",
+                        "TermalGenBase/Cube303",
+                        "TermalGenBase/Cube44",
+                        "TermalGenBase/Cube49",
+                        "TermalGenBase/FrameMain2/Cube423",
+                        "TermalGenBase/FrameMain2/Cube424",
+                        "TermalGenBase/FrameMain2/Cube425",
+                        "TermalGenBase/hatchBase/Cube118/Cube131/Cube132",
+                        "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever2",
+                        "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever3",
+                        "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever4",
+                        "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever5",
+                        "TermalGenBase/hatchBase/Cube118/Cube133/Cube134",
+                        "TermalGenBase/hatchBase/Cube118/Cube133/Cube135",
+                        "TermalGenBase/hatchBase/Cube119",
+                        "TermalGenBase/hatchBase/Cube121",
+                        "TermalGenBase/hatchBase/Cube122",
+                        "TermalGenBase/hatchBase/Cube123",
+                        "TermalGenBase/hatchBase/Cube124",
+                        "TermalGenBase/hatchBase/Cube125",
+                        "TermalGenBase/hatchBase/Cube126",
+                        "TermalGenBase/hatchBase/Cube127",
+                        "TermalGenBase/hatchBase/Cube128",
+                        "TermalGenBase/hatchBase/Cube129"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "game:burnedbrick-fire",
+                            "quantity": 8
+                        },
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-copper",
+                            "quantity": 2
+                        }
+                    ]
+                },
+                {
+                    "addElements": [
+                        "TermalGenBase/Cube271/Cube272",
+                        "TermalGenBase/Cube271/Cube274/Cube275/Cube276/Cube278",
+                        "TermalGenBase/Cube271/Cube277",
+                        "TermalGenBase/Cube273/Cube279",
+                        "TermalGenBase/Cube280/Cube281",
+                        "TermalGenBase/Cube282/Cube283",
+                        "TermalGenBase/Cube284/Cube285",
+                        "TermalGenBase/Cube286/Cube287",
+                        "TermalGenBase/Cube288/Cube289",
+                        "TermalGenBase/Cube290/Cube291",
+                        "TermalGenBase/Cube292/Cube293",
+                        "TermalGenBase/Cube294/Cube295",
+                        "TermalGenBase/Cube296/Cube297",
+                        "TermalGenBase/Cube298/Cube299",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube183",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube184",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube185",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube186",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube187",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube188",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube189",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube190",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube233",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube234",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube235",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube236",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube237",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube238",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube239",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube240",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube243",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube244",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube245",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube246",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube247",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube248",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube249",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube250",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube193",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube194",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube195",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube196",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube197",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube198",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube199",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube200",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube201",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube203",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube204",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube205",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube206",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube207",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube208",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube209",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube210",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube211",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube213",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube214",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube215",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube216",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube217",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube218",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube219",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube220",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube221",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube223",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube224",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube225",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube226",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube227",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube228",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube229",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube230",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube231",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube253",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube254",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube255",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube256",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube257",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube258",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube259",
+                        "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube260",
+                        "TermalGenBase/ePipe/Cube170",
+                        "TermalGenBase/ePipe/Cube171",
+                        "TermalGenBase/ePipe/Cube172",
+                        "TermalGenBase/ePipe/Cube173",
+                        "TermalGenBase/ePipe/Cube174",
+                        "TermalGenBase/ePipe/Cube175",
+                        "TermalGenBase/ePipe/Cube176",
+                        "TermalGenBase/ePipe/Cube177",
+                        "TermalGenBase/ePipe/Cube178",
+                        "TermalGenBase/ePipe/Cube179",
+                        "TermalGenBase/ePipe/Cube180",
+                        "TermalGenBase/ePipe/Cube181"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "block",
+                            "code": "electricalprogressivebasics:ecable-32v-copper-single-part",
+                            "quantity": 4
+                        }
+                    ],
+                    "formMachine": true
+                }
+            ]
+        }
     },
-    { "name": "BlockEntityInteract" },
-    {
-      "name": "Multiblock",
-      "propertiesByType": {
+    "attributesbytype": {
         "*-north": {
-          "sizex": 3,
-          "sizey": 3,
-          "sizez": 3,
-          "cposition": { "x": 2, "y": 0, "z": 0 }
+            "particlesOffsetPos": [
+                [
+                    -0.6,
+                    3,
+                    1.7
+                ]
+            ]
         },
         "*-east": {
-          "sizex": 3,
-          "sizey": 3,
-          "sizez": 3,
-          "cposition": { "x": 2, "y": 0, "z": 2 }
+            "particlesOffsetPos": [
+                [
+                    -0.7,
+                    3,
+                    -0.6
+                ]
+            ]
         },
         "*-south": {
-          "sizex": 3,
-          "sizey": 3,
-          "sizez": 3,
-          "cposition": { "x": 0, "y": 0, "z": 2 }
+            "particlesOffsetPos": [
+                [
+                    1.7,
+                    3,
+                    -0.6
+                ]
+            ]
         },
         "*-west": {
-          "sizex": 3,
-          "sizey": 3,
-          "sizez": 3,
-          "cposition": { "x": 0, "y": 0, "z": 0 }
+            "particlesOffsetPos": [
+                [
+                    1.7,
+                    3,
+                    1.5
+                ]
+            ]
         }
-      }
-    }
-  ],
-
-  "entityBehaviors": [
-    { "name": "Animatable" },
-    { "name": "BEBehaviorTermoEGenerator" },
-    { "name": "ElectricalProgressive" }
-  ],
-
-  "attributes": {
-    "particlesType": 3,
-    "blockEProperties": "main",
-    "facesEProperties": [ "down" ],
-    "voltage": 32,
-    "maxCurrent": 1024.0,
-    "isolated": true,
-    "isolatedEnvironment": true,
-    "maxHeat": 10.0,
-    "handbook": {
-      "groupBy": [ "etermogenerator-*" ],
-      "extraSections": [
-        {
-          "title": "electricalprogressivebasics:block-handbooktitle-etermogenerator",
-          "text": "electricalprogressivebasics:block-handbooktext-etermogenerator"
-        }
-      ]
     },
-    "construction": {
-      "brokenDropsRatio": 1,
-      "blueprintShape": "block/termogenerator/termogenerator",
-      "levels": [
+    "creativeinventory": {
+        "general": [
+            "*-formed-south"
+        ],
+        "electricity": [
+            "*-formed-south"
+        ]
+    },
+    "variantgroups": [
         {
-          "addElements": [
-            "TermalGenBase/Cube100",
-            "TermalGenBase/Cube101",
-            "TermalGenBase/Cube102",
-            "TermalGenBase/Cube105",
-            "TermalGenBase/Cube106",
-            "TermalGenBase/Cube13",
-            "TermalGenBase/Cube159",
-            "TermalGenBase/Cube28",
-            "TermalGenBase/Cube29",
-            "TermalGenBase/Cube30",
-            "TermalGenBase/Cube300",
-            "TermalGenBase/Cube301",
-            "TermalGenBase/Cube302",
-            "TermalGenBase/Cube31",
-            "TermalGenBase/Cube47",
-            "TermalGenBase/Cube48",
-            "TermalGenBase/Cube7",
-            "TermalGenBase/Cube8",
-            "TermalGenBase/Cube95",
-            "TermalGenBase/Cube96",
-            "TermalGenBase/Cube97",
-            "TermalGenBase/Cube98",
-            "TermalGenBase/Cube99",
-            "TermalGenBase/FrameMain2/Cube142",
-            "TermalGenBase/FrameMain2/Cube143",
-            "TermalGenBase/FrameMain2/Cube144",
-            "TermalGenBase/FrameMain2/Cube145",
-            "TermalGenBase/FrameMain2/Cube146",
-            "TermalGenBase/FrameMain2/Cube147",
-            "TermalGenBase/FrameMain2/Cube148",
-            "TermalGenBase/FrameMain2/Cube149",
-            "TermalGenBase/FrameMain2/Cube150",
-            "TermalGenBase/FrameMain2/Cube46"
-          ],
-          "actionLangCode": "game:rollers-construct"
+            "code": "state",
+            "states": [
+                "incomplete",
+                "formed"
+            ]
         },
         {
-          "addElements": [
-            "TermalGenBase/Cube103",
-            "TermalGenBase/Cube104",
-            "TermalGenBase/Cube120",
-            "TermalGenBase/Cube130",
-            "TermalGenBase/Cube136/Cube137",
-            "TermalGenBase/Cube136/Cube138",
-            "TermalGenBase/Cube136/Cube139",
-            "TermalGenBase/Cube14",
-            "TermalGenBase/Cube17",
-            "TermalGenBase/Cube25",
-            "TermalGenBase/Cube263",
-            "TermalGenBase/Cube266",
-            "TermalGenBase/Cube4",
-            "TermalGenBase/Cube45",
-            "TermalGenBase/Cube54",
-            "TermalGenBase/Cube57",
-            "TermalGenBase/Cube58",
-            "TermalGenBase/Cube59/Cube60",
-            "TermalGenBase/Cube61/Cube62",
-            "TermalGenBase/Cube63/Cube64",
-            "TermalGenBase/Cube63/Cube67/Cube68",
-            "TermalGenBase/Cube63/Cube67/Cube76/Cube75",
-            "TermalGenBase/Cube63/Cube67/Cube76/Cube80/Cube79",
-            "TermalGenBase/Cube63/Cube67/Cube76/Cube80/Cube81",
-            "TermalGenBase/Cube63/Cube67/Cube76/Cube82/Cube83",
-            "TermalGenBase/Cube63/Cube67/Cube76/Cube82/Cube84",
-            "TermalGenBase/Cube63/Cube67/Cube77/Cube78",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube162",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube163",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube164",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube165",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube86",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube160",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube161",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube88",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube87/Cube89",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube90/Cube91",
-            "TermalGenBase/Cube63/Cube67/Cube85/Cube90/Cube92",
-            "TermalGenBase/Cube63/Cube69/Cube70",
-            "TermalGenBase/Cube63/Cube71",
-            "TermalGenBase/Cube63/Cube73",
-            "TermalGenBase/Cube65/Cube66",
-            "TermalGenBase/Cube72",
-            "TermalGenBase/Cube74",
-            "TermalGenBase/Cube9",
-            "TermalGenBase/FrameMain2/Cube153",
-            "TermalGenBase/FrameMain2/Cube154",
-            "TermalGenBase/FrameMain2/Cube156",
-            "TermalGenBase/FrameMain2/InvAxisFrame"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "game:burnedbrick-fire",
-              "quantity": 16
-            },
-            {
-              "type": "item",
-              "code": "game:metalplate-iron",
-              "quantity": 2
-            }
-          ]
-        },
-        {
-          "addElements": [
-            "TermalGenBase/Cube107",
-            "TermalGenBase/Cube108",
-            "TermalGenBase/Cube109",
-            "TermalGenBase/Cube11",
-            "TermalGenBase/Cube110",
-            "TermalGenBase/Cube111",
-            "TermalGenBase/Cube112",
-            "TermalGenBase/Cube113",
-            "TermalGenBase/Cube114",
-            "TermalGenBase/Cube115",
-            "TermalGenBase/Cube116",
-            "TermalGenBase/Cube117",
-            "TermalGenBase/Cube141",
-            "TermalGenBase/Cube151",
-            "TermalGenBase/Cube155",
-            "TermalGenBase/Cube157",
-            "TermalGenBase/Cube158",
-            "TermalGenBase/Cube166",
-            "TermalGenBase/Cube167",
-            "TermalGenBase/Cube168",
-            "TermalGenBase/Cube169",
-            "TermalGenBase/Cube264",
-            "TermalGenBase/Cube265",
-            "TermalGenBase/Cube267",
-            "TermalGenBase/Cube268",
-            "TermalGenBase/Cube270",
-            "TermalGenBase/Cube303",
-            "TermalGenBase/Cube44",
-            "TermalGenBase/Cube49",
-            "TermalGenBase/FrameMain2/Cube423",
-            "TermalGenBase/FrameMain2/Cube424",
-            "TermalGenBase/FrameMain2/Cube425",
-            "TermalGenBase/hatchBase/Cube118/Cube131/Cube132",
-            "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever2",
-            "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever3",
-            "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever4",
-            "TermalGenBase/hatchBase/Cube118/Cube131/hatchLeverOrg/hatchLever5",
-            "TermalGenBase/hatchBase/Cube118/Cube133/Cube134",
-            "TermalGenBase/hatchBase/Cube118/Cube133/Cube135",
-            "TermalGenBase/hatchBase/Cube119",
-            "TermalGenBase/hatchBase/Cube121",
-            "TermalGenBase/hatchBase/Cube122",
-            "TermalGenBase/hatchBase/Cube123",
-            "TermalGenBase/hatchBase/Cube124",
-            "TermalGenBase/hatchBase/Cube125",
-            "TermalGenBase/hatchBase/Cube126",
-            "TermalGenBase/hatchBase/Cube127",
-            "TermalGenBase/hatchBase/Cube128",
-            "TermalGenBase/hatchBase/Cube129"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "game:burnedbrick-fire",
-              "quantity": 8
-            },
-            {
-              "type": "item",
-              "code": "game:metalplate-copper",
-              "quantity": 2
-            }
-          ]
-        },
-        {
-          "addElements": [
-            "TermalGenBase/Cube271/Cube272",
-            "TermalGenBase/Cube271/Cube274/Cube275/Cube276/Cube278",
-            "TermalGenBase/Cube271/Cube277",
-            "TermalGenBase/Cube273/Cube279",
-            "TermalGenBase/Cube280/Cube281",
-            "TermalGenBase/Cube282/Cube283",
-            "TermalGenBase/Cube284/Cube285",
-            "TermalGenBase/Cube286/Cube287",
-            "TermalGenBase/Cube288/Cube289",
-            "TermalGenBase/Cube290/Cube291",
-            "TermalGenBase/Cube292/Cube293",
-            "TermalGenBase/Cube294/Cube295",
-            "TermalGenBase/Cube296/Cube297",
-            "TermalGenBase/Cube298/Cube299",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube183",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube184",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube185",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube186",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube187",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube188",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube189",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/Cube190",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube233",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube234",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube235",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube236",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube237",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube238",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube239",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame6/Cube232/Cube240",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube243",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube244",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube245",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube246",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube247",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube248",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube249",
-            "TermalGenBase/FrameMain2/InvAxisFrame/Cube182/InvAxisFrame7/Cube242/Cube250",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube193",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube194",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube195",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube196",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube197",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube198",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube199",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube192/Cube200",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame2/Cube201",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube203",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube204",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube205",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube206",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube207",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube208",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube209",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube202/Cube210",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame3/Cube211",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube213",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube214",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube215",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube216",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube217",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube218",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube219",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube212/Cube220",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame4/Cube221",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube223",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube224",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube225",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube226",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube227",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube228",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube229",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube222/Cube230",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame5/Cube231",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube253",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube254",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube255",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube256",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube257",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube258",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube259",
-            "TermalGenBase/FrameMain2/InvAxisFrame/InvAxisFrame8/Cube252/Cube260",
-            "TermalGenBase/ePipe/Cube170",
-            "TermalGenBase/ePipe/Cube171",
-            "TermalGenBase/ePipe/Cube172",
-            "TermalGenBase/ePipe/Cube173",
-            "TermalGenBase/ePipe/Cube174",
-            "TermalGenBase/ePipe/Cube175",
-            "TermalGenBase/ePipe/Cube176",
-            "TermalGenBase/ePipe/Cube177",
-            "TermalGenBase/ePipe/Cube178",
-            "TermalGenBase/ePipe/Cube179",
-            "TermalGenBase/ePipe/Cube180",
-            "TermalGenBase/ePipe/Cube181"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "block",
-              "code": "electricalprogressivebasics:ecable-32v-copper-single-part",
-              "quantity": 4
-            }
-          ],
-          "formMachine": true
+            "code": "side",
+            "loadFromProperties": "abstract/horizontalorientation"
         }
-      ]
+    ],
+    "shapebytype": {
+        "*-north": {
+            "base": "block/termogenerator/termogenerator",
+            "rotateY": 0
+        },
+        "*-east": {
+            "base": "block/termogenerator/termogenerator",
+            "rotateY": 270
+        },
+        "*-south": {
+            "base": "block/termogenerator/termogenerator",
+            "rotateY": 180
+        },
+        "*-west": {
+            "base": "block/termogenerator/termogenerator",
+            "rotateY": 90
+        }
+    },
+    "shapeInventory": {
+        "base": "block/termogenerator/termogenerator",
+        "rotateY": 180
+    },
+    "blockmaterial": "Stone",
+    "emitSideAo": {
+        "all": false
+    },
+    "sideAo": {
+        "all": true
+    },
+    "sidesolid": {
+        "all": false
+    },
+    "sideopaque": {
+        "all": false
+    },
+    "resistance": 3.5,
+    "lightAbsorption": 2,
+    "sounds": {
+        "walk": "game:walk/stone"
+    },
+    "heldTpIdleAnimation": "holdbothhandslarge",
+    "heldTpUseAnimation": "twohandplaceblock",
+    "guiTransform": {
+        "translation": {
+            "x": -1.0,
+            "y": -0.1,
+            "z": 1.25
+        },
+        "rotation": {
+            "x": -22.6,
+            "y": -145,
+            "z": 0
+        },
+        "origin": {
+            "x": 1.5,
+            "y": 1.0,
+            "z": -0.75
+        },
+        "scale": 0.4
+    },
+    "tpHandTransform": {
+        "translation": {
+            "x": -2.1,
+            "y": -1,
+            "z": -1.2
+        },
+        "rotation": {
+            "x": 7,
+            "y": 21,
+            "z": -92
+        }
     }
-  },
-
-  "attributesbytype": {
-    "*-north": {
-      "particlesOffsetPos": [ [ -0.6, 3, 1.7 ] ]
-    },
-    "*-east": {
-      "particlesOffsetPos": [ [ -0.7, 3, -0.6 ] ]
-    },
-    "*-south": {
-      "particlesOffsetPos": [ [ 1.7, 3, -0.6 ] ]
-    },
-    "*-west": {
-      "particlesOffsetPos": [ [ 1.7, 3, 1.5 ] ]
-    }
-  },
-
-  "creativeinventory": {
-    "general": [ "*-formed-south" ],
-    "electricity": [ "*-formed-south" ]
-  },
-
-  "variantgroups": [
-    {
-      "code": "state",
-      "states": [ "incomplete", "formed" ]
-    },
-    {
-      "code": "side",
-      "loadFromProperties": "abstract/horizontalorientation"
-    }
-  ],
-
-  "shapebytype": {
-    "*-north": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 0
-    },
-    "*-east": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 270
-    },
-    "*-south": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 180
-    },
-    "*-west": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 90
-    }
-  },
-
-  "shapeInventory": {
-    "base": "block/termogenerator/termogenerator",
-    "rotateY": 180
-  },
-
-  "blockmaterial": "Stone",
-  "emitSideAo": {
-    "all": false
-  },
-  "sideAo": {
-    "all": true
-  },
-  "sidesolid": {
-    "all": false
-  },
-  "sideopaque": {
-    "all": false
-  },
-  "resistance": 3.5,
-  "lightAbsorption": 2,
-
-  "sounds": {
-    "walk": "game:walk/stone"
-  },
-
-  "heldTpIdleAnimation": "holdbothhandslarge",
-  "heldTpUseAnimation": "twohandplaceblock",
-
-  "guiTransform": {
-    "translation": { "x": -1.0, "y": -0.1, "z": 1.25 },
-    "rotation": { "x": -22.6, "y": -145, "z": 0 },
-    "origin": { "x": 1.5, "y": 1.0, "z": -0.75 },
-    "scale": 0.4
-  },
-  "tpHandTransform": {
-    "translation": {
-      "x": -2.1,
-      "y": -1,
-      "z": -1.2
-    },
-    "rotation": {
-      "x": 7,
-      "y": 21,
-      "z": -92
-    }
-  }
 }
-

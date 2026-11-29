@@ -13,6 +13,15 @@ namespace ElectricalProgressive.Construction;
 /// </summary>
 public class MachineConstructState
 {
+    /// <summary>Ключ variant-поля состояния блока (по умолчанию "state").</summary>
+    public const string StateKey = "state";
+
+    /// <summary>Значение variant для incomplete-состояния.</summary>
+    public const string IncompleteStateValue = "incomplete";
+
+    /// <summary>Значение variant для formed-состояния.</summary>
+    public const string FormedStateValue = "formed";
+
     private readonly ICoreAPI _api;
     private readonly BlockEntity _be;
 
@@ -108,6 +117,8 @@ public class MachineConstructState
 
     private void InitFromBlockAttributesCore()
     {
+        _initialized = true;  // ставим до любого обращения к геттерам — они вызывают EnsureInitialized() → рекурсия
+
         var conf = _be.Block?.Attributes?["construction"];
         if (conf == null || !conf.KeyExists("levels"))
             return;
@@ -138,6 +149,13 @@ public class MachineConstructState
         Rcc = new RightClickConstruction();
         Rcc.LateInit(stages, _api, () => _be.Pos.ToVec3d(),
             "MachineConstruct " + _be.Block.Code);
+
+        // Применяем сохранённое дерево из FromTreeAttributes (вызванного ДО Initialize)
+        if (PendingTree != null && Rcc != null)
+        {
+            Rcc.FromTreeAttributes(PendingTree);
+            PendingTree = null;
+        }
     }
 
     private static void PatchLevelShapesFromJson(JsonObject levelsToken, ConstructionLevel[] levels)
@@ -210,22 +228,6 @@ public class MachineConstructState
         if (IsConstructionComplete || IsFormed)
             return null;
         return Rcc.GetInteractionHelp(world, forPlayer);
-    }
-
-    public ItemStack? GetIncompleteControllerStack()
-    {
-        EnsureInitialized();
-        if (_be.Block?.Variant == null || !_be.Block.Variant.ContainsKey(StateVariant))
-            return new ItemStack(_be.Block);
-
-        var code = _be.Block.CodeWithVariant(StateVariant, IncompleteState);
-        if (_be.Block.Variant.ContainsKey("side"))
-            code = _be.Block.CodeWithVariants(
-                [StateVariant, "side"],
-                [IncompleteState, "north"]);
-
-        var block = _api?.World.GetBlock(code);
-        return block != null ? new ItemStack(block) : null;
     }
 
     private static bool LevelHasMaterials(ConstructionLevel? level)

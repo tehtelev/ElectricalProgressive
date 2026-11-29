@@ -5,7 +5,8 @@
   "entityBehaviors": [
     { "name": "BEBehaviorESolenoid" },
     { "name": "Animatable" },
-    { "name": "ElectricalProgressive" }
+    { "name": "ElectricalProgressive" },
+    { "name": "MachineConstruct" }
   ],
   "creativeinventory": {
     "general": [ "*" ],

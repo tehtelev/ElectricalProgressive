@@ -1,437 +1,541 @@
 {
-  "code": "eacidaccum",
-  "class": "BlockEAcidAccum",
-  "entityClass": "BlockEntityEAcidAccum",
-  "attributes": {
-    "voltage": 512,
-    "maxCurrent": 100.0,
-    "isolated": true,
-    "isolatedEnvironment": true,
-    "maxcapacity": 4096000,
-    "power": 2048.0,
-    "capacityLitres": 100,
-    "chargable": false,
-    "handbook": {
-      "groupBy": [ "eacidaccum-*" ],
-      "extraSections": [
-        {
-          "title": "electricalprogressivebasics:block-handbooktitle-eacidaccum",
-          "text": "electricalprogressivebasics:block-handbooktext-eacidaccum"
+    "code": "eacidaccum",
+    "class": "BlockEAcidAccum",
+    "entityClass": "BlockEntityEAcidAccum",
+    "attributes": {
+        "voltage": 512,
+        "maxCurrent": 100.0,
+        "isolated": true,
+        "isolatedEnvironment": true,
+        "maxcapacity": 4096000,
+        "power": 2048.0,
+        "capacityLitres": 100,
+        "chargable": false,
+        "handbook": {
+            "groupBy": [
+                "eacidaccum-*"
+            ],
+            "extraSections": [
+                {
+                    "title": "electricalprogressivebasics:block-handbooktitle-eacidaccum",
+                    "text": "electricalprogressivebasics:block-handbooktext-eacidaccum"
+                }
+            ]
+        },
+        "wireNodes": [
+            {
+                "index": 0,
+                "voltage": "512",
+                "x": 0.42,
+                "y": 2.32,
+                "z": -0.44,
+                "dxdydz": 0.1
+            }
+        ],
+        "construction": {
+            "brokenDropsRatio": 1,
+            "blueprintShape": "block/eacidaccum/eacidaccum",
+            "levels": [
+                {
+                    "addElements": [
+                        "RecycBase/Cube3/Cube4",
+                        "RecycBase/Cube5/Cube248/Cube2",
+                        "RecycBase/Cube5/Cube248/Cube251",
+                        "RecycBase/Cube5/Cube248/Cube252",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube364",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube365",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube366",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube367",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube368",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube369",
+                        "RecycBase/Cube5/Cube248/Cube52",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
+                        "RecycBase/Cube5/Cube248/Cube54",
+                        "RecycBase/Cube5/Cube248/Cube55"
+                    ],
+                    "actionLangCode": "game:rollers-construct"
+                },
+                {
+                    "addElements": [
+                        "RecycBase/Cube5/Cube248/Cube129",
+                        "RecycBase/Cube5/Cube248/Cube130",
+                        "RecycBase/Cube5/Cube248/Cube131",
+                        "RecycBase/Cube5/Cube248/Cube132",
+                        "RecycBase/Cube5/Cube248/Cube133",
+                        "RecycBase/Cube5/Cube248/Cube134",
+                        "RecycBase/Cube5/Cube248/Cube135",
+                        "RecycBase/Cube5/Cube248/Cube136",
+                        "RecycBase/Cube5/Cube248/Cube137",
+                        "RecycBase/Cube5/Cube248/Cube138",
+                        "RecycBase/Cube5/Cube248/Cube139",
+                        "RecycBase/Cube5/Cube248/Cube140",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube40",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube41",
+                        "RecycBase/InvFrameCistBase/barrel/Cube7",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist10/Cube24/Cube25",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist11/Cube26/Cube27",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist12/Cube28/Cube29",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist13/Cube30/Cube31",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist14/Cube32/Cube33",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist15/Cube34/Cube35",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist16/Cube36/Cube37",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist2/Cube8/Cube9",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist3/Cube10/Cube11",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist4/Cube12/Cube13",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist5/Cube14/Cube15",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist6/Cube16/Cube17",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist7/Cube18/Cube19",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist8/Cube20/Cube21",
+                        "RecycBase/InvFrameCistBase/barrel/InvFrameCist9/Cube22/Cube23",
+                        "RecycBase/panelBase/Cube262/Cube266/Cube267",
+                        "RecycBase/panelBase/Cube264/Cube265",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+                        "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+                        "RecycBase/panelBase/PanelFace/Cube403",
+                        "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+                        "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+                        "RecycBase/panelBase/PanelFace/Cube409",
+                        "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+                        "RecycBase/panelBase/PanelFace/Cube413",
+                        "RecycBase/panelBase/PanelFace/Cube415",
+                        "RecycBase/panelBase/PanelFace/Cube417"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-steel",
+                            "quantity": 6
+                        },
+                        {
+                            "type": "item",
+                            "code": "electricalprogressivebasics:coil",
+                            "quantity": 8
+                        }
+                    ]
+                },
+                {
+                    "addElements": [
+                        "Cube14/CableDot",
+                        "Cube14/Cube17",
+                        "Cube14/Cube19",
+                        "Cube14/Cube20",
+                        "Cube14/Cube21",
+                        "Cube14/Cube22",
+                        "Cube2/Cube115/Cube116",
+                        "Cube2/Cube115/Cube117",
+                        "Cube2/Cube115/Cube118",
+                        "Cube2/Cube115/Cube119",
+                        "Cube2/Cube115/Cube120",
+                        "Cube2/Cube121/Cube122",
+                        "Cube2/Cube121/Cube123",
+                        "Cube2/Cube121/Cube124",
+                        "Cube2/Cube121/Cube125",
+                        "Cube2/Cube121/Cube126",
+                        "Cube2/Cube127/Cube128",
+                        "Cube2/Cube127/Cube129",
+                        "Cube2/Cube127/Cube130",
+                        "Cube2/Cube127/Cube131",
+                        "Cube2/Cube127/Cube132",
+                        "Cube2/Cube13/Cube14",
+                        "Cube2/Cube13/Cube15",
+                        "Cube2/Cube13/Cube16",
+                        "Cube2/Cube13/Cube17",
+                        "Cube2/Cube133/Cube134",
+                        "Cube2/Cube133/Cube135",
+                        "Cube2/Cube133/Cube136",
+                        "Cube2/Cube133/Cube137",
+                        "Cube2/Cube133/Cube138",
+                        "Cube2/Cube139/Cube140",
+                        "Cube2/Cube139/Cube141",
+                        "Cube2/Cube139/Cube142",
+                        "Cube2/Cube139/Cube143",
+                        "Cube2/Cube139/Cube144",
+                        "Cube2/Cube145/Cube146",
+                        "Cube2/Cube145/Cube147",
+                        "Cube2/Cube145/Cube148",
+                        "Cube2/Cube145/Cube149",
+                        "Cube2/Cube145/Cube150",
+                        "Cube2/Cube151/Cube152",
+                        "Cube2/Cube151/Cube153",
+                        "Cube2/Cube151/Cube154",
+                        "Cube2/Cube151/Cube155",
+                        "Cube2/Cube151/Cube156",
+                        "Cube2/Cube157/Cube158",
+                        "Cube2/Cube157/Cube159",
+                        "Cube2/Cube157/Cube160",
+                        "Cube2/Cube157/Cube161",
+                        "Cube2/Cube157/Cube162",
+                        "Cube2/Cube18/Cube19",
+                        "Cube2/Cube18/Cube20",
+                        "Cube2/Cube18/Cube21",
+                        "Cube2/Cube18/Cube22",
+                        "Cube2/Cube23/Cube24",
+                        "Cube2/Cube23/Cube25",
+                        "Cube2/Cube23/Cube26",
+                        "Cube2/Cube23/Cube27",
+                        "Cube2/Cube28/Cube29",
+                        "Cube2/Cube28/Cube30",
+                        "Cube2/Cube28/Cube31",
+                        "Cube2/Cube28/Cube32",
+                        "Cube2/Cube3/Cube4",
+                        "Cube2/Cube3/Cube5",
+                        "Cube2/Cube3/Cube6",
+                        "Cube2/Cube3/Cube7",
+                        "Cube2/Cube33/Cube34",
+                        "Cube2/Cube33/Cube35",
+                        "Cube2/Cube33/Cube36",
+                        "Cube2/Cube33/Cube37",
+                        "Cube2/Cube38/Cube39",
+                        "Cube2/Cube38/Cube40",
+                        "Cube2/Cube38/Cube41",
+                        "Cube2/Cube38/Cube42",
+                        "Cube2/Cube43/Cube44",
+                        "Cube2/Cube43/Cube45",
+                        "Cube2/Cube43/Cube46",
+                        "Cube2/Cube43/Cube47",
+                        "Cube2/Cube48/Cube49",
+                        "Cube2/Cube48/Cube50",
+                        "Cube2/Cube48/Cube51",
+                        "Cube2/Cube48/Cube52",
+                        "Cube2/Cube53/Cube54",
+                        "Cube2/Cube53/Cube55",
+                        "Cube2/Cube53/Cube56",
+                        "Cube2/Cube53/Cube57",
+                        "Cube2/Cube58",
+                        "Cube2/Cube59",
+                        "Cube2/Cube60",
+                        "Cube2/Cube61",
+                        "Cube2/Cube62",
+                        "Cube2/Cube63",
+                        "Cube2/Cube64",
+                        "Cube2/Cube65/Cube89",
+                        "Cube2/Cube66/Cube80",
+                        "Cube2/Cube67/Cube77/Cube78",
+                        "Cube2/Cube67/Cube77/Cube79",
+                        "Cube2/Cube68/Cube76",
+                        "Cube2/Cube69/Cube75",
+                        "Cube2/Cube70/Cube74",
+                        "Cube2/Cube71/Cube73/Cube100/Cube101",
+                        "Cube2/Cube71/Cube73/Cube100/Cube102",
+                        "Cube2/Cube71/Cube73/Cube100/Cube103",
+                        "Cube2/Cube71/Cube73/Cube100/Cube104",
+                        "Cube2/Cube71/Cube73/Cube100/Cube105",
+                        "Cube2/Cube71/Cube73/Cube100/Cube106",
+                        "Cube2/Cube71/Cube73/Cube107",
+                        "Cube2/Cube71/Cube73/Cube108",
+                        "Cube2/Cube71/Cube73/Cube109",
+                        "Cube2/Cube71/Cube73/Cube110",
+                        "Cube2/Cube71/Cube73/Cube111",
+                        "Cube2/Cube71/Cube73/Cube112",
+                        "Cube2/Cube71/Cube73/Cube81/Cube82/Cube83/Cube84/Cube85",
+                        "Cube2/Cube71/Cube73/Cube86/Cube87/Cube88/Cube113",
+                        "Cube2/Cube71/Cube73/Cube86/Cube87/Cube88/Cube114",
+                        "Cube2/Cube71/Cube73/Cube90",
+                        "Cube2/Cube71/Cube73/Cube91",
+                        "Cube2/Cube71/Cube73/Cube92",
+                        "Cube2/Cube71/Cube73/Cube93/Cube94",
+                        "Cube2/Cube71/Cube73/Cube93/Cube95",
+                        "Cube2/Cube71/Cube73/Cube93/Cube96",
+                        "Cube2/Cube71/Cube73/Cube93/Cube97",
+                        "Cube2/Cube71/Cube73/Cube93/Cube98",
+                        "Cube2/Cube71/Cube73/Cube93/Cube99",
+                        "Cube2/Cube72",
+                        "Cube2/Cube8/Cube10",
+                        "Cube2/Cube8/Cube11",
+                        "Cube2/Cube8/Cube12",
+                        "Cube2/Cube8/Cube9"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "electricalprogressivebasics:eschematic",
+                            "quantity": 1
+                        },
+                        {
+                            "type": "block",
+                            "code": "electricalprogressivebasics:cabledotdown",
+                            "quantity": 1
+                        }
+                    ]
+                },
+                {
+                    "addElements": [
+                        "Cube20/Cube10",
+                        "Cube20/Cube11",
+                        "Cube20/Cube12",
+                        "Cube20/Cube13",
+                        "Cube20/Cube15",
+                        "Cube20/Cube19/Cube37",
+                        "Cube20/Cube19/Cube41",
+                        "Cube20/Cube21",
+                        "Cube20/Cube22",
+                        "Cube20/Cube23",
+                        "Cube20/Cube24",
+                        "Cube20/Cube25",
+                        "Cube20/Cube26",
+                        "Cube20/Cube27",
+                        "Cube20/Cube28",
+                        "Cube20/Cube29",
+                        "Cube20/Cube30",
+                        "Cube20/Cube31",
+                        "Cube20/Cube32",
+                        "Cube20/Cube36/Cube38",
+                        "Cube20/Cube36/Cube42",
+                        "Cube20/Cube40/Cube39",
+                        "Cube20/Cube40/Cube43",
+                        "Cube20/Cube44",
+                        "Cube20/Cube62",
+                        "Cube20/Cube63",
+                        "Cube20/Cube64",
+                        "Cube20/Cube65",
+                        "Cube20/Cube66",
+                        "Cube20/Cube67",
+                        "Cube20/Cube68",
+                        "Cube20/Cube69",
+                        "Cube20/Cube70",
+                        "Cube20/Cube71",
+                        "Cube20/Cube72",
+                        "Cube20/Cube73",
+                        "Cube20/Cube74",
+                        "Cube20/Cube75",
+                        "Cube20/Cube76",
+                        "Cube20/Cube77",
+                        "Cube20/Cube78",
+                        "Cube20/Cube80/Cube79",
+                        "Cube20/Cube80/Cube81"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "block",
+                            "code": "electricalprogressivebasics:accumulator-tier2-normal",
+                            "quantity": 1
+                        }
+                    ],
+                    "formMachine": true
+                }
+            ]
         }
-      ]
     },
-    "wireNodes": [
-      {
-        "index": 0,
-        "voltage": "512",
-        "x": 0.42,
-        "y": 2.32,
-        "z": -0.44,
-        "dxdydz": 0.1
-      }
+    "entityBehaviors": [
+        {
+            "name": "BEBehaviorEAcidAccum"
+        },
+        {
+            "name": "ElectricalProgressiveImmersive"
+        },
+        {
+            "name": "MachineConstruct"
+        }
     ],
-    "construction": {
-      "brokenDropsRatio": 1,
-      "blueprintShape": "block/eacidaccum/eacidaccum",
-      "levels": [
-        {
-          "addElements": [
-            "RecycBase/Cube3/Cube4",
-            "RecycBase/Cube5/Cube248/Cube2",
-            "RecycBase/Cube5/Cube248/Cube251",
-            "RecycBase/Cube5/Cube248/Cube252",
-            "RecycBase/Cube5/Cube248/Cube363/Cube364",
-            "RecycBase/Cube5/Cube248/Cube363/Cube365",
-            "RecycBase/Cube5/Cube248/Cube363/Cube366",
-            "RecycBase/Cube5/Cube248/Cube363/Cube367",
-            "RecycBase/Cube5/Cube248/Cube363/Cube368",
-            "RecycBase/Cube5/Cube248/Cube363/Cube369",
-            "RecycBase/Cube5/Cube248/Cube52",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
-            "RecycBase/Cube5/Cube248/Cube54",
-            "RecycBase/Cube5/Cube248/Cube55"
-          ],
-          "actionLangCode": "game:rollers-construct"
-        },
-        {
-          "addElements": [
-            "RecycBase/Cube5/Cube248/Cube129",
-            "RecycBase/Cube5/Cube248/Cube130",
-            "RecycBase/Cube5/Cube248/Cube131",
-            "RecycBase/Cube5/Cube248/Cube132",
-            "RecycBase/Cube5/Cube248/Cube133",
-            "RecycBase/Cube5/Cube248/Cube134",
-            "RecycBase/Cube5/Cube248/Cube135",
-            "RecycBase/Cube5/Cube248/Cube136",
-            "RecycBase/Cube5/Cube248/Cube137",
-            "RecycBase/Cube5/Cube248/Cube138",
-            "RecycBase/Cube5/Cube248/Cube139",
-            "RecycBase/Cube5/Cube248/Cube140",
-            "RecycBase/InvFrameCistBase/Cube39/Cube40",
-            "RecycBase/InvFrameCistBase/Cube39/Cube41",
-            "RecycBase/InvFrameCistBase/barrel/Cube7",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist10/Cube24/Cube25",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist11/Cube26/Cube27",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist12/Cube28/Cube29",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist13/Cube30/Cube31",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist14/Cube32/Cube33",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist15/Cube34/Cube35",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist16/Cube36/Cube37",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist2/Cube8/Cube9",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist3/Cube10/Cube11",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist4/Cube12/Cube13",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist5/Cube14/Cube15",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist6/Cube16/Cube17",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist7/Cube18/Cube19",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist8/Cube20/Cube21",
-            "RecycBase/InvFrameCistBase/barrel/InvFrameCist9/Cube22/Cube23",
-            "RecycBase/panelBase/Cube262/Cube266/Cube267",
-            "RecycBase/panelBase/Cube264/Cube265",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
-            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
-            "RecycBase/panelBase/PanelFace/Cube403",
-            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
-            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
-            "RecycBase/panelBase/PanelFace/Cube409",
-            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
-            "RecycBase/panelBase/PanelFace/Cube413",
-            "RecycBase/panelBase/PanelFace/Cube415",
-            "RecycBase/panelBase/PanelFace/Cube417"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "game:metalplate-steel",
-              "quantity": 6
-            },
-            {
-              "type": "item",
-              "code": "electricalprogressivebasics:coil",
-              "quantity": 8
-            }
-          ]
-        },
-        {
-          "addElements": [
-            "Cube14/CableDot",
-            "Cube14/Cube17",
-            "Cube14/Cube19",
-            "Cube14/Cube20",
-            "Cube14/Cube21",
-            "Cube14/Cube22",
-            "Cube2/Cube115/Cube116",
-            "Cube2/Cube115/Cube117",
-            "Cube2/Cube115/Cube118",
-            "Cube2/Cube115/Cube119",
-            "Cube2/Cube115/Cube120",
-            "Cube2/Cube121/Cube122",
-            "Cube2/Cube121/Cube123",
-            "Cube2/Cube121/Cube124",
-            "Cube2/Cube121/Cube125",
-            "Cube2/Cube121/Cube126",
-            "Cube2/Cube127/Cube128",
-            "Cube2/Cube127/Cube129",
-            "Cube2/Cube127/Cube130",
-            "Cube2/Cube127/Cube131",
-            "Cube2/Cube127/Cube132",
-            "Cube2/Cube13/Cube14",
-            "Cube2/Cube13/Cube15",
-            "Cube2/Cube13/Cube16",
-            "Cube2/Cube13/Cube17",
-            "Cube2/Cube133/Cube134",
-            "Cube2/Cube133/Cube135",
-            "Cube2/Cube133/Cube136",
-            "Cube2/Cube133/Cube137",
-            "Cube2/Cube133/Cube138",
-            "Cube2/Cube139/Cube140",
-            "Cube2/Cube139/Cube141",
-            "Cube2/Cube139/Cube142",
-            "Cube2/Cube139/Cube143",
-            "Cube2/Cube139/Cube144",
-            "Cube2/Cube145/Cube146",
-            "Cube2/Cube145/Cube147",
-            "Cube2/Cube145/Cube148",
-            "Cube2/Cube145/Cube149",
-            "Cube2/Cube145/Cube150",
-            "Cube2/Cube151/Cube152",
-            "Cube2/Cube151/Cube153",
-            "Cube2/Cube151/Cube154",
-            "Cube2/Cube151/Cube155",
-            "Cube2/Cube151/Cube156",
-            "Cube2/Cube157/Cube158",
-            "Cube2/Cube157/Cube159",
-            "Cube2/Cube157/Cube160",
-            "Cube2/Cube157/Cube161",
-            "Cube2/Cube157/Cube162",
-            "Cube2/Cube18/Cube19",
-            "Cube2/Cube18/Cube20",
-            "Cube2/Cube18/Cube21",
-            "Cube2/Cube18/Cube22",
-            "Cube2/Cube23/Cube24",
-            "Cube2/Cube23/Cube25",
-            "Cube2/Cube23/Cube26",
-            "Cube2/Cube23/Cube27",
-            "Cube2/Cube28/Cube29",
-            "Cube2/Cube28/Cube30",
-            "Cube2/Cube28/Cube31",
-            "Cube2/Cube28/Cube32",
-            "Cube2/Cube3/Cube4",
-            "Cube2/Cube3/Cube5",
-            "Cube2/Cube3/Cube6",
-            "Cube2/Cube3/Cube7",
-            "Cube2/Cube33/Cube34",
-            "Cube2/Cube33/Cube35",
-            "Cube2/Cube33/Cube36",
-            "Cube2/Cube33/Cube37",
-            "Cube2/Cube38/Cube39",
-            "Cube2/Cube38/Cube40",
-            "Cube2/Cube38/Cube41",
-            "Cube2/Cube38/Cube42",
-            "Cube2/Cube43/Cube44",
-            "Cube2/Cube43/Cube45",
-            "Cube2/Cube43/Cube46",
-            "Cube2/Cube43/Cube47",
-            "Cube2/Cube48/Cube49",
-            "Cube2/Cube48/Cube50",
-            "Cube2/Cube48/Cube51",
-            "Cube2/Cube48/Cube52",
-            "Cube2/Cube53/Cube54",
-            "Cube2/Cube53/Cube55",
-            "Cube2/Cube53/Cube56",
-            "Cube2/Cube53/Cube57",
-            "Cube2/Cube58",
-            "Cube2/Cube59",
-            "Cube2/Cube60",
-            "Cube2/Cube61",
-            "Cube2/Cube62",
-            "Cube2/Cube63",
-            "Cube2/Cube64",
-            "Cube2/Cube65/Cube89",
-            "Cube2/Cube66/Cube80",
-            "Cube2/Cube67/Cube77/Cube78",
-            "Cube2/Cube67/Cube77/Cube79",
-            "Cube2/Cube68/Cube76",
-            "Cube2/Cube69/Cube75",
-            "Cube2/Cube70/Cube74",
-            "Cube2/Cube71/Cube73/Cube100/Cube101",
-            "Cube2/Cube71/Cube73/Cube100/Cube102",
-            "Cube2/Cube71/Cube73/Cube100/Cube103",
-            "Cube2/Cube71/Cube73/Cube100/Cube104",
-            "Cube2/Cube71/Cube73/Cube100/Cube105",
-            "Cube2/Cube71/Cube73/Cube100/Cube106",
-            "Cube2/Cube71/Cube73/Cube107",
-            "Cube2/Cube71/Cube73/Cube108",
-            "Cube2/Cube71/Cube73/Cube109",
-            "Cube2/Cube71/Cube73/Cube110",
-            "Cube2/Cube71/Cube73/Cube111",
-            "Cube2/Cube71/Cube73/Cube112",
-            "Cube2/Cube71/Cube73/Cube81/Cube82/Cube83/Cube84/Cube85",
-            "Cube2/Cube71/Cube73/Cube86/Cube87/Cube88/Cube113",
-            "Cube2/Cube71/Cube73/Cube86/Cube87/Cube88/Cube114",
-            "Cube2/Cube71/Cube73/Cube90",
-            "Cube2/Cube71/Cube73/Cube91",
-            "Cube2/Cube71/Cube73/Cube92",
-            "Cube2/Cube71/Cube73/Cube93/Cube94",
-            "Cube2/Cube71/Cube73/Cube93/Cube95",
-            "Cube2/Cube71/Cube73/Cube93/Cube96",
-            "Cube2/Cube71/Cube73/Cube93/Cube97",
-            "Cube2/Cube71/Cube73/Cube93/Cube98",
-            "Cube2/Cube71/Cube73/Cube93/Cube99",
-            "Cube2/Cube72",
-            "Cube2/Cube8/Cube10",
-            "Cube2/Cube8/Cube11",
-            "Cube2/Cube8/Cube12",
-            "Cube2/Cube8/Cube9"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "electricalprogressivebasics:eschematic",
-              "quantity": 1
-            },
-            {
-              "type": "block",
-              "code": "electricalprogressivebasics:cabledotdown",
-              "quantity": 1
-            }
-          ]
-        },
-        {
-          "addElements": [
-            "Cube20/Cube10",
-            "Cube20/Cube11",
-            "Cube20/Cube12",
-            "Cube20/Cube13",
-            "Cube20/Cube15",
-            "Cube20/Cube19/Cube37",
-            "Cube20/Cube19/Cube41",
-            "Cube20/Cube21",
-            "Cube20/Cube22",
-            "Cube20/Cube23",
-            "Cube20/Cube24",
-            "Cube20/Cube25",
-            "Cube20/Cube26",
-            "Cube20/Cube27",
-            "Cube20/Cube28",
-            "Cube20/Cube29",
-            "Cube20/Cube30",
-            "Cube20/Cube31",
-            "Cube20/Cube32",
-            "Cube20/Cube36/Cube38",
-            "Cube20/Cube36/Cube42",
-            "Cube20/Cube40/Cube39",
-            "Cube20/Cube40/Cube43",
-            "Cube20/Cube44",
-            "Cube20/Cube62",
-            "Cube20/Cube63",
-            "Cube20/Cube64",
-            "Cube20/Cube65",
-            "Cube20/Cube66",
-            "Cube20/Cube67",
-            "Cube20/Cube68",
-            "Cube20/Cube69",
-            "Cube20/Cube70",
-            "Cube20/Cube71",
-            "Cube20/Cube72",
-            "Cube20/Cube73",
-            "Cube20/Cube74",
-            "Cube20/Cube75",
-            "Cube20/Cube76",
-            "Cube20/Cube77",
-            "Cube20/Cube78",
-            "Cube20/Cube80/Cube79",
-            "Cube20/Cube80/Cube81"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "block",
-              "code": "electricalprogressivebasics:accumulator-tier2-normal",
-              "quantity": 1
-            }
-          ],
-          "formMachine": true
-        }
-      ]
-    }
-  },
-  "entityBehaviors": [
-    { "name": "BEBehaviorEAcidAccum" },
-    { "name": "ElectricalProgressiveImmersive" }
-  ],
-  "creativeinventory": {
-    "general": [ "*-formed-north" ],
-    "electricity": [ "*-formed-north" ]
-  },
-  "behaviors": [
-    { "name": "Container" },
-    {
-      "name": "HorizontalOrientable",
-      "properties": { "handleDrop": false }
+    "creativeinventory": {
+        "general": [
+            "*-formed-north"
+        ],
+        "electricity": [
+            "*-formed-north"
+        ]
     },
-    { "name": "BlockEntityInteract" },
-    {
-      "name": "Multiblock",
-      "propertiesByType": {
+    "behaviors": [
+        {
+            "name": "MachineConstruct"
+        },
+        {
+            "name": "Container"
+        },
+        {
+            "name": "HorizontalOrientable",
+            "properties": {
+                "handleDrop": false
+            }
+        },
+        {
+            "name": "BlockEntityInteract"
+        },
+        {
+            "name": "Multiblock",
+            "propertiesByType": {
+                "*-north": {
+                    "sizex": 2,
+                    "sizey": 3,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    }
+                },
+                "*-east": {
+                    "sizex": 2,
+                    "sizey": 3,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    }
+                },
+                "*-south": {
+                    "sizex": 2,
+                    "sizey": 3,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 0
+                    }
+                },
+                "*-west": {
+                    "sizex": 2,
+                    "sizey": 3,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 1
+                    }
+                }
+            }
+        }
+    ],
+    "blockmaterial": "Metal",
+    "variantgroups": [
+        {
+            "code": "state",
+            "states": [
+                "incomplete",
+                "formed",
+                "burned"
+            ]
+        },
+        {
+            "code": "side",
+            "loadFromProperties": "abstract/horizontalorientation"
+        }
+    ],
+    "shapebytype": {
         "*-north": {
-          "sizex": 2,
-          "sizey": 3,
-          "sizez": 2,
-          "cposition": { "x": 0, "y": 0, "z": 1 }
+            "base": "block/eacidaccum/eacidaccum",
+            "rotateY": 0
         },
         "*-east": {
-          "sizex": 2,
-          "sizey": 3,
-          "sizez": 2,
-          "cposition": { "x": 0, "y": 0, "z": 0 }
+            "base": "block/eacidaccum/eacidaccum",
+            "rotateY": 270
         },
         "*-south": {
-          "sizex": 2,
-          "sizey": 3,
-          "sizez": 2,
-          "cposition": { "x": 1, "y": 0, "z": 0 }
+            "base": "block/eacidaccum/eacidaccum",
+            "rotateY": 180
         },
         "*-west": {
-          "sizex": 2,
-          "sizey": 3,
-          "sizez": 2,
-          "cposition": { "x": 1, "y": 0, "z": 1 }
+            "base": "block/eacidaccum/eacidaccum",
+            "rotateY": 90
         }
-      }
-    }
-  ],
-  "blockmaterial": "Metal",
-  "variantgroups": [
-    {
-      "code": "state",
-      "states": [ "incomplete", "formed", "burned" ]
     },
-    {
-      "code": "side",
-      "loadFromProperties": "abstract/horizontalorientation"
+    "shapeInventoryByType": {
+        "*": {
+            "base": "block/eacidaccum/eacidaccum",
+            "rotateY": 0
+        }
+    },
+    "lightAbsorptionByType": {
+        "*-incomplete-*": 0,
+        "*-formed-*": 120,
+        "*-burned-*": 120
+    },
+    "sidesolid": {
+        "all": false
+    },
+    "sideopaque": {
+        "all": false
+    },
+    "emitSideAo": {
+        "all": false
+    },
+    "sideAo": {
+        "all": true
+    },
+    "collisionbox": {
+        "x1": 0,
+        "y1": 0,
+        "z1": 0,
+        "x2": 1,
+        "y2": 1,
+        "z2": 1
+    },
+    "selectionbox": {
+        "x1": 0,
+        "y1": 0,
+        "z1": 0,
+        "x2": 1,
+        "y2": 1,
+        "z2": 1
+    },
+    "resistance": 3.5,
+    "sounds": {
+        "place": "game:block/anvil",
+        "walk": "game:walk/metal"
+    },
+    "guiTransform": {
+        "translation": {
+            "x": -0.5,
+            "y": -0.6,
+            "z": 0.5
+        },
+        "rotation": {
+            "x": -22.6,
+            "y": -145,
+            "z": 0
+        },
+        "origin": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 0.0
+        },
+        "scale": 0.38
+    },
+    "groundTransform": {
+        "translation": {
+            "x": 0,
+            "y": 0.1,
+            "z": 0
+        },
+        "rotation": {
+            "x": 0,
+            "y": -45,
+            "z": 0
+        },
+        "origin": {
+            "x": 0.5,
+            "y": 0,
+            "z": 0.5
+        },
+        "scale": 0.4
+    },
+    "heldTpIdleAnimation": "holdbothhandslarge",
+    "heldRightReadyAnimation": "heldblockready",
+    "heldTpUseAnimation": "twohandplaceblock",
+    "tpHandTransform": {
+        "translation": {
+            "x": -0.6,
+            "y": -0.91,
+            "z": -0.8
+        },
+        "rotation": {
+            "x": -2,
+            "y": 25,
+            "z": -78
+        },
+        "scale": 0.22
     }
-  ],
-  "shapebytype": {
-    "*-north": { "base": "block/eacidaccum/eacidaccum", "rotateY": 0 },
-    "*-east": { "base": "block/eacidaccum/eacidaccum", "rotateY": 270 },
-    "*-south": { "base": "block/eacidaccum/eacidaccum", "rotateY": 180 },
-    "*-west": { "base": "block/eacidaccum/eacidaccum", "rotateY": 90 }
-  },
-  "shapeInventoryByType": {
-    "*": { "base": "block/eacidaccum/eacidaccum", "rotateY": 0 }
-  },
-  "lightAbsorptionByType": {
-    "*-incomplete-*": 0,
-    "*-formed-*": 120,
-    "*-burned-*": 120
-  },
-  "sidesolid": { "all": false },
-  "sideopaque": { "all": false },
-  "emitSideAo": { "all": false },
-  "sideAo": { "all": true },
-  "collisionbox": {
-    "x1": 0, "y1": 0, "z1": 0,
-    "x2": 1, "y2": 1, "z2": 1
-  },
-  "selectionbox": {
-    "x1": 0, "y1": 0, "z1": 0,
-    "x2": 1, "y2": 1, "z2": 1
-  },
-  "resistance": 3.5,
-  "sounds": {
-    "place": "game:block/anvil",
-    "walk": "game:walk/metal"
-  },
-  "guiTransform": {
-    "translation": { "x": -0.5, "y": -0.6, "z": 0.5 },
-    "rotation": { "x": -22.6, "y": -145, "z": 0 },
-    "origin": { "x": 1.0, "y": 1.0, "z": 0.0 },
-    "scale": 0.38
-  },
-  "groundTransform": {
-    "translation": { "x": 0, "y": 0.1, "z": 0 },
-    "rotation": { "x": 0, "y": -45, "z": 0 },
-    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
-    "scale": 0.4
-  },
-  "heldTpIdleAnimation": "holdbothhandslarge",
-  "heldRightReadyAnimation": "heldblockready",
-  "heldTpUseAnimation": "twohandplaceblock",
-  "tpHandTransform": {
-    "translation": { "x": -0.6, "y": -0.91, "z": -0.8 },
-    "rotation": { "x": -2, "y": 25, "z": -78 },
-    "scale": 0.22
-  }
 }
-

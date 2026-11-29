@@ -106,16 +106,13 @@ namespace ElectricalProgressive
             harmony3 = new Harmony("electricalprogressive.ShapeElementPatch");
             ShapeElementPatch.RegisterPatch(harmony3, api);
 
-            MachineConstructSystem.Register(api);
+            api.RegisterBlockEntityBehaviorClass("MachineConstruct", typeof(BEBehaviorMachineConstruct));
+            api.RegisterBlockBehaviorClass("MachineConstruct", typeof(BlockBehaviorMachineConstruct));
         }
 
-        /// <summary>
-        /// Автоподключение MachineConstruct к блокам с attributes.construction.levels.
-        /// </summary>
         public override void AssetsFinalize(ICoreAPI api)
         {
             base.AssetsFinalize(api);
-            MachineConstructSystem.InjectIntoBlocks(api);
         }
 
 

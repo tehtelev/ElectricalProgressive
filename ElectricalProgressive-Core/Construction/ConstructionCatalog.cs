@@ -24,12 +24,12 @@ public static class ConstructionCatalog
                 continue;
             if (block.Code.Domain == "game")
                 continue;
-            if (!MachineConstructSystem.HasConstructionLevels(block))
+            if (!HasConstructionLevels(block))
                 continue;
 
             if (block.Variant != null)
             {
-                if (block.Variant.TryGetValue("state", out var state) && state != "incomplete")
+                if (block.Variant.TryGetValue(MachineConstructState.StateKey, out var state) && state != MachineConstructState.IncompleteStateValue)
                     continue;
                 if (block.Variant.TryGetValue("side", out var side) && side != "north")
                     continue;
@@ -76,10 +76,10 @@ public static class ConstructionCatalog
             return GetSelectedBlock(world, held);
 
         if (held.Block != null &&
-            MachineConstructSystem.HasConstructionLevels(held.Block) &&
+            HasConstructionLevels(held.Block) &&
             held.Block.Variant != null &&
-            held.Block.Variant.TryGetValue("state", out var state) &&
-            state == "incomplete")
+            held.Block.Variant.TryGetValue(MachineConstructState.StateKey, out var state) &&
+            state == MachineConstructState.IncompleteStateValue)
             return held.Block;
 
         return null;
@@ -139,20 +139,36 @@ public static class ConstructionCatalog
             return block;
 
         var side = block.Variant.TryGetValue("side", out var s) && !string.IsNullOrEmpty(s) ? s : "north";
-        if (block.Variant.ContainsKey("state") && block.Variant.ContainsKey("side"))
+        if (block.Variant.ContainsKey(MachineConstructState.StateKey) && block.Variant.ContainsKey("side"))
         {
-            var inc = world.GetBlock(block.CodeWithVariants(["state", "side"], ["incomplete", side]));
+            var inc = world.GetBlock(block.CodeWithVariants([MachineConstructState.StateKey, "side"], [MachineConstructState.IncompleteStateValue, side]));
             if (inc != null)
                 return inc;
         }
-        else if (block.Variant.ContainsKey("state"))
+        else if (block.Variant.ContainsKey(MachineConstructState.StateKey))
         {
-            var inc = world.GetBlock(block.CodeWithVariant("state", "incomplete"));
+            var inc = world.GetBlock(block.CodeWithVariant(MachineConstructState.StateKey, MachineConstructState.IncompleteStateValue));
             if (inc != null)
                 return inc;
         }
 
         return block;
+    }
+
+    static bool HasConstructionLevels(Block block)
+    {
+        try
+        {
+            var levelsToken = block.Attributes?["construction"]?["levels"];
+            if (levelsToken == null)
+                return false;
+            var levels = levelsToken.AsObject<ConstructionLevel[]>(null!);
+            return levels is { Length: > 0 };
+        }
+        catch
+        {
+            return false;
+        }
     }
 }
 

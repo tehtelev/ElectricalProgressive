@@ -63,7 +63,7 @@ public class MachineConstructMeshBuilder
         if (state.Levels is not { Length: > 0 })
             return GetFullShapePath(state);
 
-        var idx = Math.Clamp(RenderStageIndex(), 0, state.Levels.Length - 1);
+        var idx = Math.Clamp(RenderStageIndex(RevealedStages, state.Levels!.Length, state.Rcc?.CurrentCompletedStage ?? -1), 0, state.Levels.Length - 1);
 
         // Ищем ближайший непустой Shape сначала "назад", потом "вперёд"
         for (var i = idx; i >= 0; i--)
@@ -83,7 +83,14 @@ public class MachineConstructMeshBuilder
         return GetFullShapePath(state);
     }
 
-    private int RenderStageIndex() => _be.Block == null ? 0 : 0; // placeholder — uses state param
+    private int RenderStageIndex(int revealedStages, int levelsLength, int currentCompletedStage)
+    {
+        if (levelsLength <= 0)
+            return Math.Max(revealedStages, currentCompletedStage);
+
+        var idx = Math.Max(currentCompletedStage, revealedStages);
+        return GameMath.Clamp(idx, 0, levelsLength - 1);
+    }
 
     private string? GetFullShapePath(MachineConstructState state)
     {

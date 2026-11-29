@@ -1267,6 +1267,9 @@
         },
         {
             "name": "ElectricalProgressive"
+        },
+        {
+            "name": "MachineConstruct"
         }
     ],
     "creativeinventory": {
@@ -1278,6 +1281,9 @@
         ]
     },
     "behaviors": [
+        {
+            "name": "MachineConstruct"
+        },
         {
             "name": "HorizontalOrientable",
             "properties": {

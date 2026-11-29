@@ -321,6 +321,9 @@
     },
     {
       "name": "ElectricalProgressiveImmersive"
+    },
+    {
+      "name": "MachineConstruct"
     }
   ],
 
@@ -330,6 +333,9 @@
   },
 
   "behaviors": [
+    {
+      "name": "MachineConstruct"
+    },
     {
       "name": "HorizontalOrientable",
       "properties": { "handleDrop": false }

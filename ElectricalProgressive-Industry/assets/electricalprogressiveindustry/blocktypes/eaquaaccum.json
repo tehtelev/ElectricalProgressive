@@ -1,629 +1,741 @@
 {
-  "code": "eaquaaccum",
-  "class": "BlockEAquaAccum",
-  "entityClass": "BlockEntityEAquaAccum",
-  "attributes": {
-    "blockEProperties": "all",
-    "facesEProperties": [ "north", "east", "south", "west", "up", "down" ],
-    "particlesType": 6,
-    "particlesFramesAnim": [
-      [ 1, 50 ],
-      [ 1, 50 ],
-      [ 1, 50 ]
+    "code": "eaquaaccum",
+    "class": "BlockEAquaAccum",
+    "entityClass": "BlockEntityEAquaAccum",
+    "attributes": {
+        "blockEProperties": "all",
+        "facesEProperties": [
+            "north",
+            "east",
+            "south",
+            "west",
+            "up",
+            "down"
+        ],
+        "particlesType": 6,
+        "particlesFramesAnim": [
+            [
+                1,
+                50
+            ],
+            [
+                1,
+                50
+            ],
+            [
+                1,
+                50
+            ]
+        ],
+        "particlesOffsetPos": [
+            [
+                0.5,
+                1.02,
+                0.5
+            ]
+        ],
+        "isolated": true,
+        "isolatedEnvironment": true,
+        "capacityLitres": 100,
+        "handbook": {
+            "groupBy": [
+                "eaquaaccum-*"
+            ],
+            "extraSections": [
+                {
+                    "title": "electricalprogressiveindustry:block-handbooktitle-eaquaaccum",
+                    "text": "electricalprogressiveindustry:block-handbooktext-eaquaaccum"
+                }
+            ]
+        },
+        "attributesbytype": {
+            "*-incomplete-*": {
+                "maxConsumption": 0,
+                "voltage": 0,
+                "maxCurrent": 0.0
+            },
+            "*-formed-*": {
+                "maxConsumption": 80,
+                "voltage": 32,
+                "maxCurrent": 80.0
+            }
+        },
+        "construction": {
+            "brokenDropsRatio": 1,
+            "blueprintShape": "block/eaquaaccum/eaquaaccum",
+            "levels": [
+                {
+                    "addElements": [
+                        "RecycBase/Cube3/Cube4",
+                        "RecycBase/panelBase/Cube262/Cube266/Cube267",
+                        "RecycBase/panelBase/Cube264/Cube265",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+                        "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+                        "RecycBase/panelBase/PanelFace/Cube403",
+                        "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+                        "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+                        "RecycBase/panelBase/PanelFace/Cube409",
+                        "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+                        "RecycBase/panelBase/PanelFace/Cube413",
+                        "RecycBase/panelBase/PanelFace/Cube415",
+                        "RecycBase/panelBase/PanelFace/Cube417"
+                    ],
+                    "actionLangCode": "game:rollers-construct"
+                },
+                {
+                    "addElements": [
+                        "RecycBase/Cube3/Cube4",
+                        "RecycBase/panelBase/Cube262/Cube266/Cube267",
+                        "RecycBase/panelBase/Cube264/Cube265",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+                        "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+                        "RecycBase/panelBase/PanelFace/Cube403",
+                        "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+                        "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+                        "RecycBase/panelBase/PanelFace/Cube409",
+                        "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+                        "RecycBase/panelBase/PanelFace/Cube413",
+                        "RecycBase/panelBase/PanelFace/Cube415",
+                        "RecycBase/panelBase/PanelFace/Cube417",
+                        "RecycBase/Cube5/Cube248/Cube129",
+                        "RecycBase/Cube5/Cube248/Cube130",
+                        "RecycBase/Cube5/Cube248/Cube131",
+                        "RecycBase/Cube5/Cube248/Cube132",
+                        "RecycBase/Cube5/Cube248/Cube133",
+                        "RecycBase/Cube5/Cube248/Cube134",
+                        "RecycBase/Cube5/Cube248/Cube135",
+                        "RecycBase/Cube5/Cube248/Cube136",
+                        "RecycBase/Cube5/Cube248/Cube137",
+                        "RecycBase/Cube5/Cube248/Cube138",
+                        "RecycBase/Cube5/Cube248/Cube139",
+                        "RecycBase/Cube5/Cube248/Cube140",
+                        "RecycBase/Cube5/Cube248/Cube2",
+                        "RecycBase/Cube5/Cube248/Cube251",
+                        "RecycBase/Cube5/Cube248/Cube252",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube364",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube365",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube366",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube367",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube368",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube369",
+                        "RecycBase/Cube5/Cube248/Cube52",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
+                        "RecycBase/Cube5/Cube248/Cube54",
+                        "RecycBase/Cube5/Cube248/Cube55",
+                        "RecycBase/Cube5/Cube248/Cube60",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube70",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube71",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
+                        "RecycBase/Cube5/Cube248/Cube66",
+                        "RecycBase/Cube5/Cube248/Cube67",
+                        "RecycBase/Cube5/Cube248/Cube68",
+                        "RecycBase/Cube5/Cube248/Cube69"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-iron",
+                            "quantity": 6
+                        }
+                    ]
+                },
+                {
+                    "addElements": [
+                        "RecycBase/Cube3/Cube4",
+                        "RecycBase/panelBase/Cube262/Cube266/Cube267",
+                        "RecycBase/panelBase/Cube264/Cube265",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+                        "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+                        "RecycBase/panelBase/PanelFace/Cube403",
+                        "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+                        "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+                        "RecycBase/panelBase/PanelFace/Cube409",
+                        "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+                        "RecycBase/panelBase/PanelFace/Cube413",
+                        "RecycBase/panelBase/PanelFace/Cube415",
+                        "RecycBase/panelBase/PanelFace/Cube417",
+                        "RecycBase/Cube5/Cube248/Cube129",
+                        "RecycBase/Cube5/Cube248/Cube130",
+                        "RecycBase/Cube5/Cube248/Cube131",
+                        "RecycBase/Cube5/Cube248/Cube132",
+                        "RecycBase/Cube5/Cube248/Cube133",
+                        "RecycBase/Cube5/Cube248/Cube134",
+                        "RecycBase/Cube5/Cube248/Cube135",
+                        "RecycBase/Cube5/Cube248/Cube136",
+                        "RecycBase/Cube5/Cube248/Cube137",
+                        "RecycBase/Cube5/Cube248/Cube138",
+                        "RecycBase/Cube5/Cube248/Cube139",
+                        "RecycBase/Cube5/Cube248/Cube140",
+                        "RecycBase/Cube5/Cube248/Cube2",
+                        "RecycBase/Cube5/Cube248/Cube251",
+                        "RecycBase/Cube5/Cube248/Cube252",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube364",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube365",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube366",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube367",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube368",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube369",
+                        "RecycBase/Cube5/Cube248/Cube52",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
+                        "RecycBase/Cube5/Cube248/Cube54",
+                        "RecycBase/Cube5/Cube248/Cube55",
+                        "RecycBase/Cube5/Cube248/Cube60",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube70",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube71",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
+                        "RecycBase/Cube5/Cube248/Cube66",
+                        "RecycBase/Cube5/Cube248/Cube67",
+                        "RecycBase/Cube5/Cube248/Cube68",
+                        "RecycBase/Cube5/Cube248/Cube69",
+                        "RecycBase/InvFrameCistBase/Cube38",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube40",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube41",
+                        "RecycBase/InvFrameCistBase/Cube6/Cube7",
+                        "RecycBase/InvFrameCistBase/InvFrameCist10/Cube24/Cube25",
+                        "RecycBase/InvFrameCistBase/InvFrameCist11/Cube26/Cube27",
+                        "RecycBase/InvFrameCistBase/InvFrameCist12/Cube28/Cube29",
+                        "RecycBase/InvFrameCistBase/InvFrameCist13/Cube30/Cube31",
+                        "RecycBase/InvFrameCistBase/InvFrameCist14/Cube32/Cube33",
+                        "RecycBase/InvFrameCistBase/InvFrameCist15/Cube34/Cube35",
+                        "RecycBase/InvFrameCistBase/InvFrameCist16/Cube36/Cube37",
+                        "RecycBase/InvFrameCistBase/InvFrameCist2/Cube8/Cube9",
+                        "RecycBase/InvFrameCistBase/InvFrameCist3/Cube10/Cube11",
+                        "RecycBase/InvFrameCistBase/InvFrameCist4/Cube12/Cube13",
+                        "RecycBase/InvFrameCistBase/InvFrameCist5/Cube14/Cube15",
+                        "RecycBase/InvFrameCistBase/InvFrameCist6/Cube16/Cube17",
+                        "RecycBase/InvFrameCistBase/InvFrameCist7/Cube18/Cube19",
+                        "RecycBase/InvFrameCistBase/InvFrameCist8/Cube20/Cube21",
+                        "RecycBase/InvFrameCistBase/InvFrameCist9/Cube22/Cube23"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "electricalprogressivebasics:coil",
+                            "quantity": 2
+                        }
+                    ]
+                },
+                {
+                    "addElements": [
+                        "RecycBase/Cube3/Cube4",
+                        "RecycBase/panelBase/Cube262/Cube266/Cube267",
+                        "RecycBase/panelBase/Cube264/Cube265",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+                        "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+                        "RecycBase/panelBase/PanelFace/Cube403",
+                        "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+                        "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+                        "RecycBase/panelBase/PanelFace/Cube409",
+                        "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+                        "RecycBase/panelBase/PanelFace/Cube413",
+                        "RecycBase/panelBase/PanelFace/Cube415",
+                        "RecycBase/panelBase/PanelFace/Cube417",
+                        "RecycBase/Cube5/Cube248/Cube129",
+                        "RecycBase/Cube5/Cube248/Cube130",
+                        "RecycBase/Cube5/Cube248/Cube131",
+                        "RecycBase/Cube5/Cube248/Cube132",
+                        "RecycBase/Cube5/Cube248/Cube133",
+                        "RecycBase/Cube5/Cube248/Cube134",
+                        "RecycBase/Cube5/Cube248/Cube135",
+                        "RecycBase/Cube5/Cube248/Cube136",
+                        "RecycBase/Cube5/Cube248/Cube137",
+                        "RecycBase/Cube5/Cube248/Cube138",
+                        "RecycBase/Cube5/Cube248/Cube139",
+                        "RecycBase/Cube5/Cube248/Cube140",
+                        "RecycBase/Cube5/Cube248/Cube2",
+                        "RecycBase/Cube5/Cube248/Cube251",
+                        "RecycBase/Cube5/Cube248/Cube252",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube364",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube365",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube366",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube367",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube368",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube369",
+                        "RecycBase/Cube5/Cube248/Cube52",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
+                        "RecycBase/Cube5/Cube248/Cube54",
+                        "RecycBase/Cube5/Cube248/Cube55",
+                        "RecycBase/Cube5/Cube248/Cube60",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube70",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube71",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
+                        "RecycBase/Cube5/Cube248/Cube66",
+                        "RecycBase/Cube5/Cube248/Cube67",
+                        "RecycBase/Cube5/Cube248/Cube68",
+                        "RecycBase/Cube5/Cube248/Cube69",
+                        "RecycBase/InvFrameCistBase/Cube38",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube40",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube41",
+                        "RecycBase/InvFrameCistBase/Cube6/Cube7",
+                        "RecycBase/InvFrameCistBase/InvFrameCist10/Cube24/Cube25",
+                        "RecycBase/InvFrameCistBase/InvFrameCist11/Cube26/Cube27",
+                        "RecycBase/InvFrameCistBase/InvFrameCist12/Cube28/Cube29",
+                        "RecycBase/InvFrameCistBase/InvFrameCist13/Cube30/Cube31",
+                        "RecycBase/InvFrameCistBase/InvFrameCist14/Cube32/Cube33",
+                        "RecycBase/InvFrameCistBase/InvFrameCist15/Cube34/Cube35",
+                        "RecycBase/InvFrameCistBase/InvFrameCist16/Cube36/Cube37",
+                        "RecycBase/InvFrameCistBase/InvFrameCist2/Cube8/Cube9",
+                        "RecycBase/InvFrameCistBase/InvFrameCist3/Cube10/Cube11",
+                        "RecycBase/InvFrameCistBase/InvFrameCist4/Cube12/Cube13",
+                        "RecycBase/InvFrameCistBase/InvFrameCist5/Cube14/Cube15",
+                        "RecycBase/InvFrameCistBase/InvFrameCist6/Cube16/Cube17",
+                        "RecycBase/InvFrameCistBase/InvFrameCist7/Cube18/Cube19",
+                        "RecycBase/InvFrameCistBase/InvFrameCist8/Cube20/Cube21",
+                        "RecycBase/InvFrameCistBase/InvFrameCist9/Cube22/Cube23",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube118",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube120",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube121",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube123/Cube124/Cube125/Cube127/Cube128",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube126",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube42",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube43",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube44",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube46",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube47",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube100",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube89",
+                        "RecycBase/Lamp-Base/Cube141",
+                        "RecycBase/Lamp-Base/Cube142",
+                        "RecycBase/Lamp-Base/Cube143",
+                        "RecycBase/Lamp-Base/Cube2",
+                        "RecycBase/Lamp-Base/Cube6",
+                        "RecycBase/Lamp-Base/lCube5/lCube7",
+                        "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube14",
+                        "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube15",
+                        "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube16",
+                        "RecycBase/PrsPanel/Cube215/Cube223",
+                        "RecycBase/PrsPanel/Cube215/Cube225",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube229",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube230",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube231",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube232",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube233",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube234",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube235",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube236",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube237",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube238",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube239",
+                        "RecycBase/PrsPanel/Cube215/Cube240",
+                        "RecycBase/PrsPanel/Cube217",
+                        "RecycBase/PrsPanel/Cube219",
+                        "RecycBase/PrsPanel/Cube221",
+                        "RecycBase/PrsPanel/Cube241"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-copper",
+                            "quantity": 2
+                        }
+                    ]
+                },
+                {
+                    "addElements": [
+                        "RecycBase/Cube3/Cube4",
+                        "RecycBase/panelBase/Cube262/Cube266/Cube267",
+                        "RecycBase/panelBase/Cube264/Cube265",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
+                        "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
+                        "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
+                        "RecycBase/panelBase/PanelFace/Cube403",
+                        "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
+                        "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
+                        "RecycBase/panelBase/PanelFace/Cube409",
+                        "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
+                        "RecycBase/panelBase/PanelFace/Cube413",
+                        "RecycBase/panelBase/PanelFace/Cube415",
+                        "RecycBase/panelBase/PanelFace/Cube417",
+                        "RecycBase/Cube5/Cube248/Cube129",
+                        "RecycBase/Cube5/Cube248/Cube130",
+                        "RecycBase/Cube5/Cube248/Cube131",
+                        "RecycBase/Cube5/Cube248/Cube132",
+                        "RecycBase/Cube5/Cube248/Cube133",
+                        "RecycBase/Cube5/Cube248/Cube134",
+                        "RecycBase/Cube5/Cube248/Cube135",
+                        "RecycBase/Cube5/Cube248/Cube136",
+                        "RecycBase/Cube5/Cube248/Cube137",
+                        "RecycBase/Cube5/Cube248/Cube138",
+                        "RecycBase/Cube5/Cube248/Cube139",
+                        "RecycBase/Cube5/Cube248/Cube140",
+                        "RecycBase/Cube5/Cube248/Cube2",
+                        "RecycBase/Cube5/Cube248/Cube251",
+                        "RecycBase/Cube5/Cube248/Cube252",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube364",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube365",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube366",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube367",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube368",
+                        "RecycBase/Cube5/Cube248/Cube363/Cube369",
+                        "RecycBase/Cube5/Cube248/Cube52",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
+                        "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
+                        "RecycBase/Cube5/Cube248/Cube54",
+                        "RecycBase/Cube5/Cube248/Cube55",
+                        "RecycBase/Cube5/Cube248/Cube60",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube70",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube71",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
+                        "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
+                        "RecycBase/Cube5/Cube248/Cube66",
+                        "RecycBase/Cube5/Cube248/Cube67",
+                        "RecycBase/Cube5/Cube248/Cube68",
+                        "RecycBase/Cube5/Cube248/Cube69",
+                        "RecycBase/InvFrameCistBase/Cube38",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube40",
+                        "RecycBase/InvFrameCistBase/Cube39/Cube41",
+                        "RecycBase/InvFrameCistBase/Cube6/Cube7",
+                        "RecycBase/InvFrameCistBase/InvFrameCist10/Cube24/Cube25",
+                        "RecycBase/InvFrameCistBase/InvFrameCist11/Cube26/Cube27",
+                        "RecycBase/InvFrameCistBase/InvFrameCist12/Cube28/Cube29",
+                        "RecycBase/InvFrameCistBase/InvFrameCist13/Cube30/Cube31",
+                        "RecycBase/InvFrameCistBase/InvFrameCist14/Cube32/Cube33",
+                        "RecycBase/InvFrameCistBase/InvFrameCist15/Cube34/Cube35",
+                        "RecycBase/InvFrameCistBase/InvFrameCist16/Cube36/Cube37",
+                        "RecycBase/InvFrameCistBase/InvFrameCist2/Cube8/Cube9",
+                        "RecycBase/InvFrameCistBase/InvFrameCist3/Cube10/Cube11",
+                        "RecycBase/InvFrameCistBase/InvFrameCist4/Cube12/Cube13",
+                        "RecycBase/InvFrameCistBase/InvFrameCist5/Cube14/Cube15",
+                        "RecycBase/InvFrameCistBase/InvFrameCist6/Cube16/Cube17",
+                        "RecycBase/InvFrameCistBase/InvFrameCist7/Cube18/Cube19",
+                        "RecycBase/InvFrameCistBase/InvFrameCist8/Cube20/Cube21",
+                        "RecycBase/InvFrameCistBase/InvFrameCist9/Cube22/Cube23",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube118",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube120",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube121",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube123/Cube124/Cube125/Cube127/Cube128",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube126",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube42",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube43",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube44",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube46",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube47",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube100",
+                        "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube89",
+                        "RecycBase/Lamp-Base/Cube141",
+                        "RecycBase/Lamp-Base/Cube142",
+                        "RecycBase/Lamp-Base/Cube143",
+                        "RecycBase/Lamp-Base/Cube2",
+                        "RecycBase/Lamp-Base/Cube6",
+                        "RecycBase/Lamp-Base/lCube5/lCube7",
+                        "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube14",
+                        "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube15",
+                        "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube16",
+                        "RecycBase/PrsPanel/Cube215/Cube223",
+                        "RecycBase/PrsPanel/Cube215/Cube225",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube229",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube230",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube231",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube232",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube233",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube234",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube235",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube236",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube237",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube238",
+                        "RecycBase/PrsPanel/Cube215/Cube227/Cube239",
+                        "RecycBase/PrsPanel/Cube215/Cube240",
+                        "RecycBase/PrsPanel/Cube217",
+                        "RecycBase/PrsPanel/Cube219",
+                        "RecycBase/PrsPanel/Cube221",
+                        "RecycBase/PrsPanel/Cube241"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-copper",
+                            "quantity": 2
+                        }
+                    ],
+                    "formMachine": true
+                }
+            ]
+        }
+    },
+    "entityBehaviors": [
+        {
+            "name": "Animatable"
+        },
+        {
+            "name": "BEBehaviorEAquaAccum"
+        },
+        {
+            "name": "ElectricalProgressive"
+        },
+        {
+            "name": "MachineConstruct"
+        }
     ],
-    "particlesOffsetPos": [ [ 0.5, 1.02, 0.5 ] ],
-    "isolated": true,
-    "isolatedEnvironment": true,
-    "capacityLitres": 100,
-    "handbook": {
-      "groupBy": [ "eaquaaccum-*" ],
-      "extraSections": [
+    "creativeinventory": {
+        "general": [
+            "*-formed-north"
+        ],
+        "electricity": [
+            "*-formed-north"
+        ]
+    },
+    "behaviors": [
         {
-          "title": "electricalprogressiveindustry:block-handbooktitle-eaquaaccum",
-          "text": "electricalprogressiveindustry:block-handbooktext-eaquaaccum"
+            "name": "MachineConstruct"
+        },
+        {
+            "name": "Container"
+        },
+        {
+            "name": "HorizontalOrientable",
+            "properties": {
+                "handleDrop": false
+            }
+        },
+        {
+            "name": "BlockEntityInteract"
+        },
+        {
+            "name": "Multiblock",
+            "propertiesByType": {
+                "*-north": {
+                    "sizex": 2,
+                    "sizey": 2,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    }
+                },
+                "*-east": {
+                    "sizex": 2,
+                    "sizey": 2,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0
+                    }
+                },
+                "*-south": {
+                    "sizex": 2,
+                    "sizey": 2,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 0
+                    }
+                },
+                "*-west": {
+                    "sizex": 2,
+                    "sizey": 2,
+                    "sizez": 2,
+                    "cposition": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 1
+                    }
+                }
+            }
         }
-      ]
-    },
-    "attributesbytype": {
-      "*-incomplete-*": {
-        "maxConsumption": 0,
-        "voltage": 0,
-        "maxCurrent": 0.0
-      },
-      "*-formed-*": {
-        "maxConsumption": 80,
-        "voltage": 32,
-        "maxCurrent": 80.0
-      }
-    },
-    "construction": {
-      "brokenDropsRatio": 1,
-      "blueprintShape": "block/eaquaaccum/eaquaaccum",
-      "levels": [
+    ],
+    "blockmaterial": "Metal",
+    "variantgroups": [
         {
-          "addElements": [
-            "RecycBase/Cube3/Cube4",
-            "RecycBase/panelBase/Cube262/Cube266/Cube267",
-            "RecycBase/panelBase/Cube264/Cube265",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
-            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
-            "RecycBase/panelBase/PanelFace/Cube403",
-            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
-            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
-            "RecycBase/panelBase/PanelFace/Cube409",
-            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
-            "RecycBase/panelBase/PanelFace/Cube413",
-            "RecycBase/panelBase/PanelFace/Cube415",
-            "RecycBase/panelBase/PanelFace/Cube417"
-          ],
-          "actionLangCode": "game:rollers-construct"
+            "code": "state",
+            "states": [
+                "incomplete",
+                "formed"
+            ]
         },
         {
-          "addElements": [
-            "RecycBase/Cube3/Cube4",
-            "RecycBase/panelBase/Cube262/Cube266/Cube267",
-            "RecycBase/panelBase/Cube264/Cube265",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
-            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
-            "RecycBase/panelBase/PanelFace/Cube403",
-            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
-            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
-            "RecycBase/panelBase/PanelFace/Cube409",
-            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
-            "RecycBase/panelBase/PanelFace/Cube413",
-            "RecycBase/panelBase/PanelFace/Cube415",
-            "RecycBase/panelBase/PanelFace/Cube417",
-            "RecycBase/Cube5/Cube248/Cube129",
-            "RecycBase/Cube5/Cube248/Cube130",
-            "RecycBase/Cube5/Cube248/Cube131",
-            "RecycBase/Cube5/Cube248/Cube132",
-            "RecycBase/Cube5/Cube248/Cube133",
-            "RecycBase/Cube5/Cube248/Cube134",
-            "RecycBase/Cube5/Cube248/Cube135",
-            "RecycBase/Cube5/Cube248/Cube136",
-            "RecycBase/Cube5/Cube248/Cube137",
-            "RecycBase/Cube5/Cube248/Cube138",
-            "RecycBase/Cube5/Cube248/Cube139",
-            "RecycBase/Cube5/Cube248/Cube140",
-            "RecycBase/Cube5/Cube248/Cube2",
-            "RecycBase/Cube5/Cube248/Cube251",
-            "RecycBase/Cube5/Cube248/Cube252",
-            "RecycBase/Cube5/Cube248/Cube363/Cube364",
-            "RecycBase/Cube5/Cube248/Cube363/Cube365",
-            "RecycBase/Cube5/Cube248/Cube363/Cube366",
-            "RecycBase/Cube5/Cube248/Cube363/Cube367",
-            "RecycBase/Cube5/Cube248/Cube363/Cube368",
-            "RecycBase/Cube5/Cube248/Cube363/Cube369",
-            "RecycBase/Cube5/Cube248/Cube52",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
-            "RecycBase/Cube5/Cube248/Cube54",
-            "RecycBase/Cube5/Cube248/Cube55",
-            "RecycBase/Cube5/Cube248/Cube60",
-            "RecycBase/Cube5/Cube248/Cube61/Cube70",
-            "RecycBase/Cube5/Cube248/Cube61/Cube71",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
-            "RecycBase/Cube5/Cube248/Cube66",
-            "RecycBase/Cube5/Cube248/Cube67",
-            "RecycBase/Cube5/Cube248/Cube68",
-            "RecycBase/Cube5/Cube248/Cube69"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "game:metalplate-iron",
-              "quantity": 6
-            }
-          ]
-        },
-        {
-          "addElements": [
-            "RecycBase/Cube3/Cube4",
-            "RecycBase/panelBase/Cube262/Cube266/Cube267",
-            "RecycBase/panelBase/Cube264/Cube265",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
-            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
-            "RecycBase/panelBase/PanelFace/Cube403",
-            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
-            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
-            "RecycBase/panelBase/PanelFace/Cube409",
-            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
-            "RecycBase/panelBase/PanelFace/Cube413",
-            "RecycBase/panelBase/PanelFace/Cube415",
-            "RecycBase/panelBase/PanelFace/Cube417",
-            "RecycBase/Cube5/Cube248/Cube129",
-            "RecycBase/Cube5/Cube248/Cube130",
-            "RecycBase/Cube5/Cube248/Cube131",
-            "RecycBase/Cube5/Cube248/Cube132",
-            "RecycBase/Cube5/Cube248/Cube133",
-            "RecycBase/Cube5/Cube248/Cube134",
-            "RecycBase/Cube5/Cube248/Cube135",
-            "RecycBase/Cube5/Cube248/Cube136",
-            "RecycBase/Cube5/Cube248/Cube137",
-            "RecycBase/Cube5/Cube248/Cube138",
-            "RecycBase/Cube5/Cube248/Cube139",
-            "RecycBase/Cube5/Cube248/Cube140",
-            "RecycBase/Cube5/Cube248/Cube2",
-            "RecycBase/Cube5/Cube248/Cube251",
-            "RecycBase/Cube5/Cube248/Cube252",
-            "RecycBase/Cube5/Cube248/Cube363/Cube364",
-            "RecycBase/Cube5/Cube248/Cube363/Cube365",
-            "RecycBase/Cube5/Cube248/Cube363/Cube366",
-            "RecycBase/Cube5/Cube248/Cube363/Cube367",
-            "RecycBase/Cube5/Cube248/Cube363/Cube368",
-            "RecycBase/Cube5/Cube248/Cube363/Cube369",
-            "RecycBase/Cube5/Cube248/Cube52",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
-            "RecycBase/Cube5/Cube248/Cube54",
-            "RecycBase/Cube5/Cube248/Cube55",
-            "RecycBase/Cube5/Cube248/Cube60",
-            "RecycBase/Cube5/Cube248/Cube61/Cube70",
-            "RecycBase/Cube5/Cube248/Cube61/Cube71",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
-            "RecycBase/Cube5/Cube248/Cube66",
-            "RecycBase/Cube5/Cube248/Cube67",
-            "RecycBase/Cube5/Cube248/Cube68",
-            "RecycBase/Cube5/Cube248/Cube69",
-            "RecycBase/InvFrameCistBase/Cube38",
-            "RecycBase/InvFrameCistBase/Cube39/Cube40",
-            "RecycBase/InvFrameCistBase/Cube39/Cube41",
-            "RecycBase/InvFrameCistBase/Cube6/Cube7",
-            "RecycBase/InvFrameCistBase/InvFrameCist10/Cube24/Cube25",
-            "RecycBase/InvFrameCistBase/InvFrameCist11/Cube26/Cube27",
-            "RecycBase/InvFrameCistBase/InvFrameCist12/Cube28/Cube29",
-            "RecycBase/InvFrameCistBase/InvFrameCist13/Cube30/Cube31",
-            "RecycBase/InvFrameCistBase/InvFrameCist14/Cube32/Cube33",
-            "RecycBase/InvFrameCistBase/InvFrameCist15/Cube34/Cube35",
-            "RecycBase/InvFrameCistBase/InvFrameCist16/Cube36/Cube37",
-            "RecycBase/InvFrameCistBase/InvFrameCist2/Cube8/Cube9",
-            "RecycBase/InvFrameCistBase/InvFrameCist3/Cube10/Cube11",
-            "RecycBase/InvFrameCistBase/InvFrameCist4/Cube12/Cube13",
-            "RecycBase/InvFrameCistBase/InvFrameCist5/Cube14/Cube15",
-            "RecycBase/InvFrameCistBase/InvFrameCist6/Cube16/Cube17",
-            "RecycBase/InvFrameCistBase/InvFrameCist7/Cube18/Cube19",
-            "RecycBase/InvFrameCistBase/InvFrameCist8/Cube20/Cube21",
-            "RecycBase/InvFrameCistBase/InvFrameCist9/Cube22/Cube23"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "electricalprogressivebasics:coil",
-              "quantity": 2
-            }
-          ]
-        },
-        {
-          "addElements": [
-            "RecycBase/Cube3/Cube4",
-            "RecycBase/panelBase/Cube262/Cube266/Cube267",
-            "RecycBase/panelBase/Cube264/Cube265",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
-            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
-            "RecycBase/panelBase/PanelFace/Cube403",
-            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
-            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
-            "RecycBase/panelBase/PanelFace/Cube409",
-            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
-            "RecycBase/panelBase/PanelFace/Cube413",
-            "RecycBase/panelBase/PanelFace/Cube415",
-            "RecycBase/panelBase/PanelFace/Cube417",
-            "RecycBase/Cube5/Cube248/Cube129",
-            "RecycBase/Cube5/Cube248/Cube130",
-            "RecycBase/Cube5/Cube248/Cube131",
-            "RecycBase/Cube5/Cube248/Cube132",
-            "RecycBase/Cube5/Cube248/Cube133",
-            "RecycBase/Cube5/Cube248/Cube134",
-            "RecycBase/Cube5/Cube248/Cube135",
-            "RecycBase/Cube5/Cube248/Cube136",
-            "RecycBase/Cube5/Cube248/Cube137",
-            "RecycBase/Cube5/Cube248/Cube138",
-            "RecycBase/Cube5/Cube248/Cube139",
-            "RecycBase/Cube5/Cube248/Cube140",
-            "RecycBase/Cube5/Cube248/Cube2",
-            "RecycBase/Cube5/Cube248/Cube251",
-            "RecycBase/Cube5/Cube248/Cube252",
-            "RecycBase/Cube5/Cube248/Cube363/Cube364",
-            "RecycBase/Cube5/Cube248/Cube363/Cube365",
-            "RecycBase/Cube5/Cube248/Cube363/Cube366",
-            "RecycBase/Cube5/Cube248/Cube363/Cube367",
-            "RecycBase/Cube5/Cube248/Cube363/Cube368",
-            "RecycBase/Cube5/Cube248/Cube363/Cube369",
-            "RecycBase/Cube5/Cube248/Cube52",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
-            "RecycBase/Cube5/Cube248/Cube54",
-            "RecycBase/Cube5/Cube248/Cube55",
-            "RecycBase/Cube5/Cube248/Cube60",
-            "RecycBase/Cube5/Cube248/Cube61/Cube70",
-            "RecycBase/Cube5/Cube248/Cube61/Cube71",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
-            "RecycBase/Cube5/Cube248/Cube66",
-            "RecycBase/Cube5/Cube248/Cube67",
-            "RecycBase/Cube5/Cube248/Cube68",
-            "RecycBase/Cube5/Cube248/Cube69",
-            "RecycBase/InvFrameCistBase/Cube38",
-            "RecycBase/InvFrameCistBase/Cube39/Cube40",
-            "RecycBase/InvFrameCistBase/Cube39/Cube41",
-            "RecycBase/InvFrameCistBase/Cube6/Cube7",
-            "RecycBase/InvFrameCistBase/InvFrameCist10/Cube24/Cube25",
-            "RecycBase/InvFrameCistBase/InvFrameCist11/Cube26/Cube27",
-            "RecycBase/InvFrameCistBase/InvFrameCist12/Cube28/Cube29",
-            "RecycBase/InvFrameCistBase/InvFrameCist13/Cube30/Cube31",
-            "RecycBase/InvFrameCistBase/InvFrameCist14/Cube32/Cube33",
-            "RecycBase/InvFrameCistBase/InvFrameCist15/Cube34/Cube35",
-            "RecycBase/InvFrameCistBase/InvFrameCist16/Cube36/Cube37",
-            "RecycBase/InvFrameCistBase/InvFrameCist2/Cube8/Cube9",
-            "RecycBase/InvFrameCistBase/InvFrameCist3/Cube10/Cube11",
-            "RecycBase/InvFrameCistBase/InvFrameCist4/Cube12/Cube13",
-            "RecycBase/InvFrameCistBase/InvFrameCist5/Cube14/Cube15",
-            "RecycBase/InvFrameCistBase/InvFrameCist6/Cube16/Cube17",
-            "RecycBase/InvFrameCistBase/InvFrameCist7/Cube18/Cube19",
-            "RecycBase/InvFrameCistBase/InvFrameCist8/Cube20/Cube21",
-            "RecycBase/InvFrameCistBase/InvFrameCist9/Cube22/Cube23",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube118",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube120",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube121",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube123/Cube124/Cube125/Cube127/Cube128",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube126",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube42",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube43",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube44",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube46",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube47",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube100",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube89",
-            "RecycBase/Lamp-Base/Cube141",
-            "RecycBase/Lamp-Base/Cube142",
-            "RecycBase/Lamp-Base/Cube143",
-            "RecycBase/Lamp-Base/Cube2",
-            "RecycBase/Lamp-Base/Cube6",
-            "RecycBase/Lamp-Base/lCube5/lCube7",
-            "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube14",
-            "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube15",
-            "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube16",
-            "RecycBase/PrsPanel/Cube215/Cube223",
-            "RecycBase/PrsPanel/Cube215/Cube225",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube229",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube230",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube231",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube232",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube233",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube234",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube235",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube236",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube237",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube238",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube239",
-            "RecycBase/PrsPanel/Cube215/Cube240",
-            "RecycBase/PrsPanel/Cube217",
-            "RecycBase/PrsPanel/Cube219",
-            "RecycBase/PrsPanel/Cube221",
-            "RecycBase/PrsPanel/Cube241"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "game:metalplate-copper",
-              "quantity": 2
-            }
-          ]
-        },
-        {
-          "addElements": [
-            "RecycBase/Cube3/Cube4",
-            "RecycBase/panelBase/Cube262/Cube266/Cube267",
-            "RecycBase/panelBase/Cube264/Cube265",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G2",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G3",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-off-G4",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R1",
-            "RecycBase/panelBase/PanelFace/Cube399/button-off-G1/button-on-R2",
-            "RecycBase/panelBase/PanelFace/Cube401/buttonY1",
-            "RecycBase/panelBase/PanelFace/Cube403",
-            "RecycBase/panelBase/PanelFace/Cube405/buttonY3",
-            "RecycBase/panelBase/PanelFace/Cube407/buttonY4",
-            "RecycBase/panelBase/PanelFace/Cube409",
-            "RecycBase/panelBase/PanelFace/Cube411/buttonY2",
-            "RecycBase/panelBase/PanelFace/Cube413",
-            "RecycBase/panelBase/PanelFace/Cube415",
-            "RecycBase/panelBase/PanelFace/Cube417",
-            "RecycBase/Cube5/Cube248/Cube129",
-            "RecycBase/Cube5/Cube248/Cube130",
-            "RecycBase/Cube5/Cube248/Cube131",
-            "RecycBase/Cube5/Cube248/Cube132",
-            "RecycBase/Cube5/Cube248/Cube133",
-            "RecycBase/Cube5/Cube248/Cube134",
-            "RecycBase/Cube5/Cube248/Cube135",
-            "RecycBase/Cube5/Cube248/Cube136",
-            "RecycBase/Cube5/Cube248/Cube137",
-            "RecycBase/Cube5/Cube248/Cube138",
-            "RecycBase/Cube5/Cube248/Cube139",
-            "RecycBase/Cube5/Cube248/Cube140",
-            "RecycBase/Cube5/Cube248/Cube2",
-            "RecycBase/Cube5/Cube248/Cube251",
-            "RecycBase/Cube5/Cube248/Cube252",
-            "RecycBase/Cube5/Cube248/Cube363/Cube364",
-            "RecycBase/Cube5/Cube248/Cube363/Cube365",
-            "RecycBase/Cube5/Cube248/Cube363/Cube366",
-            "RecycBase/Cube5/Cube248/Cube363/Cube367",
-            "RecycBase/Cube5/Cube248/Cube363/Cube368",
-            "RecycBase/Cube5/Cube248/Cube363/Cube369",
-            "RecycBase/Cube5/Cube248/Cube52",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube57",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube58",
-            "RecycBase/Cube5/Cube248/Cube53/Cube56/Cube59",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube63",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube64",
-            "RecycBase/Cube5/Cube248/Cube53/Cube62/Cube65",
-            "RecycBase/Cube5/Cube248/Cube54",
-            "RecycBase/Cube5/Cube248/Cube55",
-            "RecycBase/Cube5/Cube248/Cube60",
-            "RecycBase/Cube5/Cube248/Cube61/Cube70",
-            "RecycBase/Cube5/Cube248/Cube61/Cube71",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/Cube73",
-            "RecycBase/Cube5/Cube248/Cube61/Cube72/PumpResin/Cube75/Cube76",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/Cube78",
-            "RecycBase/Cube5/Cube248/Cube61/Cube77/PumpResin1/Cube80/Cube81",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/Cube83",
-            "RecycBase/Cube5/Cube248/Cube61/Cube82/PumpResin2/Cube85/Cube86",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/Cube88",
-            "RecycBase/Cube5/Cube248/Cube61/Cube87/PumpResin3/Cube90/Cube91",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/Cube93",
-            "RecycBase/Cube5/Cube248/Cube61/Cube92/PumpResin4/Cube95/Cube96",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/Cube97",
-            "RecycBase/Cube5/Cube248/Cube61/Cube94/PumpResin5/Cube98/Cube99",
-            "RecycBase/Cube5/Cube248/Cube66",
-            "RecycBase/Cube5/Cube248/Cube67",
-            "RecycBase/Cube5/Cube248/Cube68",
-            "RecycBase/Cube5/Cube248/Cube69",
-            "RecycBase/InvFrameCistBase/Cube38",
-            "RecycBase/InvFrameCistBase/Cube39/Cube40",
-            "RecycBase/InvFrameCistBase/Cube39/Cube41",
-            "RecycBase/InvFrameCistBase/Cube6/Cube7",
-            "RecycBase/InvFrameCistBase/InvFrameCist10/Cube24/Cube25",
-            "RecycBase/InvFrameCistBase/InvFrameCist11/Cube26/Cube27",
-            "RecycBase/InvFrameCistBase/InvFrameCist12/Cube28/Cube29",
-            "RecycBase/InvFrameCistBase/InvFrameCist13/Cube30/Cube31",
-            "RecycBase/InvFrameCistBase/InvFrameCist14/Cube32/Cube33",
-            "RecycBase/InvFrameCistBase/InvFrameCist15/Cube34/Cube35",
-            "RecycBase/InvFrameCistBase/InvFrameCist16/Cube36/Cube37",
-            "RecycBase/InvFrameCistBase/InvFrameCist2/Cube8/Cube9",
-            "RecycBase/InvFrameCistBase/InvFrameCist3/Cube10/Cube11",
-            "RecycBase/InvFrameCistBase/InvFrameCist4/Cube12/Cube13",
-            "RecycBase/InvFrameCistBase/InvFrameCist5/Cube14/Cube15",
-            "RecycBase/InvFrameCistBase/InvFrameCist6/Cube16/Cube17",
-            "RecycBase/InvFrameCistBase/InvFrameCist7/Cube18/Cube19",
-            "RecycBase/InvFrameCistBase/InvFrameCist8/Cube20/Cube21",
-            "RecycBase/InvFrameCistBase/InvFrameCist9/Cube22/Cube23",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube118",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube120",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube121",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube123/Cube124/Cube125/Cube127/Cube128",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube119/Cube122/Cube126",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube42",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube43",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube44",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube46",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube47",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube100",
-            "RecycBase/InvFrameCistBase/GrinderBase/Cube49/Cube50/Cube51/Cube74/Cube79/Cube84/Cube89",
-            "RecycBase/Lamp-Base/Cube141",
-            "RecycBase/Lamp-Base/Cube142",
-            "RecycBase/Lamp-Base/Cube143",
-            "RecycBase/Lamp-Base/Cube2",
-            "RecycBase/Lamp-Base/Cube6",
-            "RecycBase/Lamp-Base/lCube5/lCube7",
-            "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube14",
-            "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube15",
-            "RecycBase/Lamp-Base/lCube5/lCube8/lCube9/lCube10/lCube11/lCube12/lCube13/lCube16",
-            "RecycBase/PrsPanel/Cube215/Cube223",
-            "RecycBase/PrsPanel/Cube215/Cube225",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube229",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube230",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube231",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube232",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube233",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube234",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube235",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube236",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube237",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube238",
-            "RecycBase/PrsPanel/Cube215/Cube227/Cube239",
-            "RecycBase/PrsPanel/Cube215/Cube240",
-            "RecycBase/PrsPanel/Cube217",
-            "RecycBase/PrsPanel/Cube219",
-            "RecycBase/PrsPanel/Cube221",
-            "RecycBase/PrsPanel/Cube241"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "game:metalplate-copper",
-              "quantity": 2
-            }
-          ],
-          "formMachine": true
+            "code": "side",
+            "loadFromProperties": "abstract/horizontalorientation"
         }
-      ]
-    }
-  },
-  "entityBehaviors": [
-    { "name": "Animatable" },
-    { "name": "BEBehaviorEAquaAccum" },
-    { "name": "ElectricalProgressive" }
-  ],
-  "creativeinventory": {
-    "general": [ "*-formed-north" ],
-    "electricity": [ "*-formed-north" ]
-  },
-  "behaviors": [
-    { "name": "Container" },
-    {
-      "name": "HorizontalOrientable",
-      "properties": { "handleDrop": false }
-    },
-    { "name": "BlockEntityInteract" },
-    {
-      "name": "Multiblock",
-      "propertiesByType": {
+    ],
+    "shapebytype": {
         "*-north": {
-          "sizex": 2,
-          "sizey": 2,
-          "sizez": 2,
-          "cposition": { "x": 0, "y": 0, "z": 1 }
+            "base": "block/eaquaaccum/eaquaaccum",
+            "rotateY": 0
         },
         "*-east": {
-          "sizex": 2,
-          "sizey": 2,
-          "sizez": 2,
-          "cposition": { "x": 0, "y": 0, "z": 0 }
+            "base": "block/eaquaaccum/eaquaaccum",
+            "rotateY": 270
         },
         "*-south": {
-          "sizex": 2,
-          "sizey": 2,
-          "sizez": 2,
-          "cposition": { "x": 1, "y": 0, "z": 0 }
+            "base": "block/eaquaaccum/eaquaaccum",
+            "rotateY": 180
         },
         "*-west": {
-          "sizex": 2,
-          "sizey": 2,
-          "sizez": 2,
-          "cposition": { "x": 1, "y": 0, "z": 1 }
+            "base": "block/eaquaaccum/eaquaaccum",
+            "rotateY": 90
         }
-      }
-    }
-  ],
-  "blockmaterial": "Metal",
-  "variantgroups": [
-    {
-      "code": "state",
-      "states": [ "incomplete", "formed" ]
     },
-    {
-      "code": "side",
-      "loadFromProperties": "abstract/horizontalorientation"
+    "shapeInventoryByType": {
+        "*": {
+            "base": "block/eaquaaccum/eaquaaccum",
+            "rotateY": 0
+        }
+    },
+    "lightAbsorptionByType": {
+        "*-incomplete-*": 0,
+        "*-formed-*": 5
+    },
+    "sidesolidByType": {
+        "*-north": {
+            "all": false,
+            "up": true,
+            "down": true
+        }
+    },
+    "sideopaque": {
+        "all": false
+    },
+    "emitSideAo": {
+        "all": false
+    },
+    "sideAo": {
+        "all": true
+    },
+    "resistance": 3.5,
+    "sounds": {
+        "place": "game:block/anvil",
+        "walk": "game:walk/metal",
+        "hit": "game:block/anvil",
+        "break": "game:block/anvil"
+    },
+    "guiTransform": {
+        "translation": {
+            "x": -0.5,
+            "y": -0.1,
+            "z": 0.5
+        },
+        "rotation": {
+            "x": -22.6,
+            "y": -145,
+            "z": 0
+        },
+        "origin": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 0.0
+        },
+        "scale": 0.5
+    },
+    "groundTransform": {
+        "translation": {
+            "x": 0,
+            "y": 0.1,
+            "z": 0
+        },
+        "rotation": {
+            "x": 0,
+            "y": -45,
+            "z": 0
+        },
+        "origin": {
+            "x": 0.5,
+            "y": 0,
+            "z": 0.5
+        },
+        "scale": 1.6
+    },
+    "heldTpIdleAnimation": "holdbothhandslarge",
+    "heldRightReadyAnimation": "heldblockready",
+    "heldTpUseAnimation": "twohandplaceblock",
+    "tpHandTransform": {
+        "translation": {
+            "x": -0.6,
+            "y": -0.91,
+            "z": -0.8
+        },
+        "rotation": {
+            "x": -2,
+            "y": 25,
+            "z": -78
+        },
+        "scale": 0.4
     }
-  ],
-  "shapebytype": {
-    "*-north": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 0 },
-    "*-east": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 270 },
-    "*-south": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 180 },
-    "*-west": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 90 }
-  },
-  "shapeInventoryByType": {
-    "*": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 0 }
-  },
-  "lightAbsorptionByType": {
-    "*-incomplete-*": 0,
-    "*-formed-*": 5
-  },
-  "sidesolidByType": {
-    "*-north": {
-      "all": false,
-      "up": true,
-      "down": true
-    }
-  },
-  "sideopaque": {
-    "all": false
-  },
-  "emitSideAo": {
-    "all": false
-  },
-  "sideAo": {
-    "all": true
-  },
-  "resistance": 3.5,
-  "sounds": {
-    "place": "game:block/anvil",
-    "walk": "game:walk/metal",
-    "hit": "game:block/anvil",
-    "break": "game:block/anvil"
-  },
-  "guiTransform": {
-    "translation": { "x": -0.5, "y": -0.1, "z": 0.5 },
-    "rotation": { "x": -22.6, "y": -145, "z": 0 },
-    "origin": { "x": 1.0, "y": 1.0, "z": 0.0 },
-    "scale": 0.5
-  },
-  "groundTransform": {
-    "translation": { "x": 0, "y": 0.1, "z": 0 },
-    "rotation": { "x": 0, "y": -45, "z": 0 },
-    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
-    "scale": 1.6
-  },
-  "heldTpIdleAnimation": "holdbothhandslarge",
-  "heldRightReadyAnimation": "heldblockready",
-  "heldTpUseAnimation": "twohandplaceblock",
-  "tpHandTransform": {
-    "translation": { "x": -0.6, "y": -0.91, "z": -0.8 },
-    "rotation": { "x": -2, "y": 25, "z": -78 },
-    "scale": 0.4
-  }
 }

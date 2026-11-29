@@ -1,225 +1,261 @@
 {
-  "code": "termoplastini",
-  "class": "BlockTermoplastini",
-  "entityClass": "BlockEntityTermoplastini",
-
-  "behaviors": [
-    {
-      "name": "HorizontalOrientable",
-      "properties": {
-        "dropBlockFace": "south",
-        "handleDrop": false
-      }
+    "code": "termoplastini",
+    "class": "BlockTermoplastini",
+    "entityClass": "BlockEntityTermoplastini",
+    "entityBehaviors": [
+        {
+            "name": "MachineConstruct"
+        }
+    ],
+    "behaviors": [
+        {
+            "name": "MachineConstruct"
+        },
+        {
+            "name": "HorizontalOrientable",
+            "properties": {
+                "dropBlockFace": "south",
+                "handleDrop": false
+            }
+        },
+        {
+            "name": "Multiblock",
+            "propertiesByType": {
+                "*-north": {
+                    "sizex": 3,
+                    "sizey": 2,
+                    "sizez": 1,
+                    "cposition": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 0
+                    }
+                },
+                "*-east": {
+                    "sizex": 1,
+                    "sizey": 2,
+                    "sizez": 3,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    }
+                },
+                "*-south": {
+                    "sizex": 3,
+                    "sizey": 2,
+                    "sizez": 1,
+                    "cposition": {
+                        "x": 1,
+                        "y": 0,
+                        "z": 0
+                    }
+                },
+                "*-west": {
+                    "sizex": 1,
+                    "sizey": 2,
+                    "sizez": 3,
+                    "cposition": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 1
+                    }
+                }
+            }
+        }
+    ],
+    "creativeinventory": {
+        "general": [
+            "*-formed-south"
+        ],
+        "electricity": [
+            "*-formed-south"
+        ]
     },
-    {
-      "name": "Multiblock",
-      "propertiesByType": {
+    "variantgroups": [
+        {
+            "code": "state",
+            "states": [
+                "incomplete",
+                "formed"
+            ]
+        },
+        {
+            "code": "side",
+            "loadFromProperties": "abstract/horizontalorientation"
+        }
+    ],
+    "shapebytype": {
         "*-north": {
-          "sizex": 3,
-          "sizey": 2,
-          "sizez": 1,
-          "cposition": { "x": 1, "y": 0, "z": 0 }
+            "base": "block/termoplastini/termoplastini",
+            "rotateY": 0
         },
         "*-east": {
-          "sizex": 1,
-          "sizey": 2,
-          "sizez": 3,
-          "cposition": { "x": 0, "y": 0, "z": 1 }
+            "base": "block/termoplastini/termoplastini",
+            "rotateY": 270
         },
         "*-south": {
-          "sizex": 3,
-          "sizey": 2,
-          "sizez": 1,
-          "cposition": { "x": 1, "y": 0, "z": 0 }
+            "base": "block/termoplastini/termoplastini",
+            "rotateY": 180
         },
         "*-west": {
-          "sizex": 1,
-          "sizey": 2,
-          "sizez": 3,
-          "cposition": { "x": 0, "y": 0, "z": 1 }
+            "base": "block/termoplastini/termoplastini",
+            "rotateY": 90
         }
-      }
-    }
-  ],
-
-  "creativeinventory": {
-    "general": [ "*-formed-south" ],
-    "electricity": [ "*-formed-south" ]
-  },
-
-  "variantgroups": [
-    {
-      "code": "state",
-      "states": [ "incomplete", "formed" ]
     },
-    {
-      "code": "side",
-      "loadFromProperties": "abstract/horizontalorientation"
-    }
-  ],
-
-  "shapebytype": {
-    "*-north": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 0
+    "shapeInventory": {
+        "base": "block/termoplastini/termoplastini",
+        "rotateY": 180
     },
-    "*-east": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 270
-    },
-    "*-south": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 180
-    },
-    "*-west": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 90
-    }
-  },
-
-  "shapeInventory": {
-    "base": "block/termoplastini/termoplastini",
-    "rotateY": 180
-  },
-
-  "attributes": {
-    "handbook": {
-      "groupBy": [ "termoplastini-*" ],
-      "extraSections": [
-        {
-          "title": "electricalprogressivebasics:block-handbooktitle-termoplastini",
-          "text": "electricalprogressivebasics:block-handbooktext-termoplastini"
-        }
-      ]
-    },
-    "construction": {
-      "brokenDropsRatio": 1,
-      "levels": [
-        {
-          "addElements": [
-            "Cube301",
-            "Cube302",
-            "Cube313",
-            "Cube316",
-            "FrameMain3/Cube303",
-            "FrameMain3/Cube304",
-            "FrameMain3/Cube305",
-            "FrameMain3/Cube306",
-            "FrameMain3/Cube307",
-            "FrameMain3/Cube308",
-            "FrameMain3/Cube309",
-            "FrameMain3/Cube310",
-            "FrameMain3/Cube311",
-            "FrameMain3/Cube312",
-            "TermalGenSegment"
-          ],
-          "actionLangCode": "game:rollers-construct"
+    "attributes": {
+        "handbook": {
+            "groupBy": [
+                "termoplastini-*"
+            ],
+            "extraSections": [
+                {
+                    "title": "electricalprogressivebasics:block-handbooktitle-termoplastini",
+                    "text": "electricalprogressivebasics:block-handbooktext-termoplastini"
+                }
+            ]
         },
-        {
-          "addElements": [
-            "CoilBase/Cube320",
-            "CoilBase/Cube322",
-            "CoilBase/Cube323",
-            "CoilBase10/Cube363",
-            "CoilBase10/Cube365",
-            "CoilBase10/Cube366",
-            "CoilBase11/Cube368",
-            "CoilBase11/Cube370",
-            "CoilBase11/Cube371",
-            "CoilBase12/Cube373",
-            "CoilBase12/Cube375",
-            "CoilBase12/Cube376",
-            "CoilBase2/Cube324",
-            "CoilBase2/Cube326",
-            "CoilBase2/Cube327",
-            "CoilBase3/Cube328",
-            "CoilBase3/Cube330",
-            "CoilBase3/Cube331",
-            "CoilBase4/Cube333",
-            "CoilBase4/Cube335",
-            "CoilBase4/Cube336",
-            "CoilBase5/Cube338",
-            "CoilBase5/Cube340",
-            "CoilBase5/Cube341",
-            "CoilBase6/Cube343",
-            "CoilBase6/Cube345",
-            "CoilBase6/Cube346",
-            "CoilBase7/Cube348",
-            "CoilBase7/Cube350",
-            "CoilBase7/Cube351",
-            "CoilBase8/Cube353",
-            "CoilBase8/Cube355",
-            "CoilBase8/Cube356",
-            "CoilBase9/Cube358",
-            "CoilBase9/Cube360",
-            "CoilBase9/Cube361",
-            "Cube314"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            {
-              "type": "item",
-              "code": "game:metalplate-lead",
-              "quantity": 1
-            },
-            {
-              "type": "item",
-              "code": "game:metalplate-copper",
-              "quantity": 2
-            },
-            {
-              "type": "block",
-              "code": "electricalprogressivebasics:ecable-32v-copper-single-part",
-              "quantity": 2
-            }
-          ],
-          "formMachine": true
+        "construction": {
+            "brokenDropsRatio": 1,
+            "levels": [
+                {
+                    "addElements": [
+                        "Cube301",
+                        "Cube302",
+                        "Cube313",
+                        "Cube316",
+                        "FrameMain3/Cube303",
+                        "FrameMain3/Cube304",
+                        "FrameMain3/Cube305",
+                        "FrameMain3/Cube306",
+                        "FrameMain3/Cube307",
+                        "FrameMain3/Cube308",
+                        "FrameMain3/Cube309",
+                        "FrameMain3/Cube310",
+                        "FrameMain3/Cube311",
+                        "FrameMain3/Cube312",
+                        "TermalGenSegment"
+                    ],
+                    "actionLangCode": "game:rollers-construct"
+                },
+                {
+                    "addElements": [
+                        "CoilBase/Cube320",
+                        "CoilBase/Cube322",
+                        "CoilBase/Cube323",
+                        "CoilBase10/Cube363",
+                        "CoilBase10/Cube365",
+                        "CoilBase10/Cube366",
+                        "CoilBase11/Cube368",
+                        "CoilBase11/Cube370",
+                        "CoilBase11/Cube371",
+                        "CoilBase12/Cube373",
+                        "CoilBase12/Cube375",
+                        "CoilBase12/Cube376",
+                        "CoilBase2/Cube324",
+                        "CoilBase2/Cube326",
+                        "CoilBase2/Cube327",
+                        "CoilBase3/Cube328",
+                        "CoilBase3/Cube330",
+                        "CoilBase3/Cube331",
+                        "CoilBase4/Cube333",
+                        "CoilBase4/Cube335",
+                        "CoilBase4/Cube336",
+                        "CoilBase5/Cube338",
+                        "CoilBase5/Cube340",
+                        "CoilBase5/Cube341",
+                        "CoilBase6/Cube343",
+                        "CoilBase6/Cube345",
+                        "CoilBase6/Cube346",
+                        "CoilBase7/Cube348",
+                        "CoilBase7/Cube350",
+                        "CoilBase7/Cube351",
+                        "CoilBase8/Cube353",
+                        "CoilBase8/Cube355",
+                        "CoilBase8/Cube356",
+                        "CoilBase9/Cube358",
+                        "CoilBase9/Cube360",
+                        "CoilBase9/Cube361",
+                        "Cube314"
+                    ],
+                    "actionLangCode": "game:rollers-construct",
+                    "requireStacks": [
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-lead",
+                            "quantity": 1
+                        },
+                        {
+                            "type": "item",
+                            "code": "game:metalplate-copper",
+                            "quantity": 2
+                        },
+                        {
+                            "type": "block",
+                            "code": "electricalprogressivebasics:ecable-32v-copper-single-part",
+                            "quantity": 2
+                        }
+                    ],
+                    "formMachine": true
+                }
+            ]
         }
-      ]
-    }
-  },
-
-  "blockmaterial": "Stone",
-  "emitSideAo": {
-    "all": false
-  },
-  "sideAo": {
-    "all": true
-  },
-  "sidesolid": {
-    "all": true
-  },
-  "sideopaque": {
-    "all": false
-  },
-  "resistance": 3.5,
-  "lightAbsorptionByType": {
-    "*-incomplete-*": 0,
-    "*-formed-*": 0
-  },
-
-  "sounds": {
-    "walk": "game:walk/stone"
-  },
-
-  "heldTpIdleAnimation": "holdbothhandslarge",
-  "heldTpUseAnimation": "twohandplaceblock",
-
-  "guiTransform": {
-    "translation": { "x": 0, "y": 5, "z": 0 },
-    "scale": 0.67
-  },
-
-  "tpHandTransform": {
-    "translation": { "x": -2.1, "y": -1.8, "z": -1 },
-    "rotation": { "x": -70, "y": -161, "z": 96 }
-  },
-
-  "collisionSelectionBoxes": [
-    {
-      "x1": 0, "y1": 0, "z1": 0,
-      "x2": 1.0, "y2": 1.0, "z2": 1.0
-    }
-  ]
+    },
+    "blockmaterial": "Stone",
+    "emitSideAo": {
+        "all": false
+    },
+    "sideAo": {
+        "all": true
+    },
+    "sidesolid": {
+        "all": true
+    },
+    "sideopaque": {
+        "all": false
+    },
+    "resistance": 3.5,
+    "lightAbsorptionByType": {
+        "*-incomplete-*": 0,
+        "*-formed-*": 0
+    },
+    "sounds": {
+        "walk": "game:walk/stone"
+    },
+    "heldTpIdleAnimation": "holdbothhandslarge",
+    "heldTpUseAnimation": "twohandplaceblock",
+    "guiTransform": {
+        "translation": {
+            "x": 0,
+            "y": 5,
+            "z": 0
+        },
+        "scale": 0.67
+    },
+    "tpHandTransform": {
+        "translation": {
+            "x": -2.1,
+            "y": -1.8,
+            "z": -1
+        },
+        "rotation": {
+            "x": -70,
+            "y": -161,
+            "z": 96
+        }
+    },
+    "collisionSelectionBoxes": [
+        {
+            "x1": 0,
+            "y1": 0,
+            "z1": 0,
+            "x2": 1.0,
+            "y2": 1.0,
+            "z2": 1.0
+        }
+    ]
 }
-
