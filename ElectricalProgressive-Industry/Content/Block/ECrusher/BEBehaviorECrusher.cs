@@ -66,11 +66,10 @@ public class BEBehaviorECrusher : BlockEntityBehavior, IElectricConsumer
 
                 var entityStack = entity.Inventory[0]?.Itemstack;
 
-                // со стаком что - то не так?
+                // Лом и другие блоки без attributes тоже должны молоться, если на них есть рецепт.
                 if (entityStack is null ||
                     entityStack.StackSize == 0 ||
-                    entityStack.Collectible == null ||
-                    entityStack.Collectible.Attributes == null)
+                    entityStack.Collectible == null)
                     return false;
 
                 var hasRecipe = BlockEntityECrusher.FindMatchingRecipe(ref entity.CurrentRecipe, ref entity.CurrentRecipeName, entity.inventory);

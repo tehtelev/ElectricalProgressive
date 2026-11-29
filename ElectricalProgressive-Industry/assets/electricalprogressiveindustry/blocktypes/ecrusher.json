@@ -183,6 +183,11 @@
                             "type": "item",
                             "code": "game:metalplate-iron",
                             "quantity": 5
+                        },
+                        {
+                            "type": "block",
+                            "code": "electricalprogressivebasics:emotor-tier3-stator",
+                            "quantity": 1
                         }
                     ]
                 },
@@ -529,8 +534,13 @@
                     "requireStacks": [
                         {
                             "type": "item",
-                            "code": "game:metalplate-copper",
-                            "quantity": 2
+                            "code": "game:rod-steel",
+                            "quantity": 4
+                        },
+                        {
+                            "type": "item",
+                            "code": "electricalprogressivebasics:eschematic",
+                            "quantity": 1
                         }
                     ],
                     "formMachine": true

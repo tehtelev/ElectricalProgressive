@@ -497,13 +497,14 @@ public class HandbookPatch
             };
             components.Add(arrow);
 
-            // Отображаем выходы с шансами
+            // Отображаем выходы с шансами. Взвешенный рецепт даёт ровно один выход.
+            var outputJoin = recipe is CrusherRecipe crusherRecipe && crusherRecipe.PickWeighted ? " / " : "+ ";
             var firstOutput = true;
             foreach (var output in recipe.Outputs)
             {
                 if (!firstOutput)
                 {
-                    var plus = new RichTextComponent(capi, "+ ",
+                    var plus = new RichTextComponent(capi, outputJoin,
                         CairoFont.WhiteMediumText().WithWeight(FontWeight.Bold))
                     {
                         VerticalAlign = EnumVerticalAlign.Middle

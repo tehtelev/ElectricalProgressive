@@ -1186,5 +1186,71 @@
       { "type": "item", "code": "game:nugget-nativesilver", "stackSize": 10 },
       { "type": "item", "code": "game:nugget-galena", "stackSize": 3, "chance": 0.35 }
     ]
+  },
+  {
+    "code": "crush_quartz",
+    "energyOperation": 4000,
+    "ingredients": [{ "type": "item", "code": "game:ore-quartz", "quantity": 1 }],
+    "outputs": [
+      { "type": "item", "code": "game:crushed-quartz", "stackSize": 1 }
+    ]
+  },
+  {
+    "code": "crush_clearquartz",
+    "energyOperation": 4000,
+    "ingredients": [{ "type": "item", "code": "game:clearquartz", "quantity": 1 }],
+    "outputs": [
+      { "type": "item", "code": "game:crushed-quartz", "stackSize": 1 }
+    ]
+  },
+  {
+    "code": "crush_bauxite",
+    "energyOperation": 4000,
+    "ingredients": [{ "type": "item", "code": "game:stone-bauxite", "quantity": 1 }],
+    "outputs": [
+      { "type": "item", "code": "game:crushed-bauxite", "stackSize": 1 }
+    ]
+  },
+  {
+    "code": "crush_olivine",
+    "energyOperation": 5500,
+    "ingredients": [{ "type": "item", "code": "game:ore-olivine", "quantity": 1 }],
+    "outputs": [
+      { "type": "item", "code": "game:crushed-olivine", "stackSize": 1 }
+    ]
+  },
+  {
+    "code": "crush_peridotite",
+    "energyOperation": 5000,
+    "ingredients": [{ "type": "item", "code": "game:stone-peridotite", "quantity": 1 }],
+    "outputs": [
+      { "type": "item", "code": "game:crushed-peridotite", "stackSize": 1 }
+    ]
+  },
+  {
+    "code": "crush_nugget_ilmenite",
+    "energyOperation": 3500,
+    "ingredients": [{ "type": "item", "code": "game:nugget-ilmenite", "quantity": 3 }],
+    "outputs": [
+      { "type": "item", "code": "game:crushed-ilmenite", "stackSize": 1 }
+    ]
+  },
+  {
+    "code": "crush_metal_scraps",
+    "energyOperation": 2500,
+    "pickWeighted": true,
+    "ingredients": [{ "type": "block", "code": "game:metal-scraps", "quantity": 1 }],
+    "outputs": [
+      { "type": "item", "code": "game:metalbit-copper", "stackSize": 6, "chance": 0.34 },
+      { "type": "item", "code": "game:metalbit-tin", "stackSize": 5, "chance": 0.16 },
+      { "type": "item", "code": "game:metalbit-lead", "stackSize": 5, "chance": 0.12 },
+      { "type": "item", "code": "game:metalbit-bismuth", "stackSize": 4, "chance": 0.10 },
+      { "type": "item", "code": "game:metalbit-zinc", "stackSize": 4, "chance": 0.10 },
+      { "type": "item", "code": "game:metalbit-tinbronze", "stackSize": 3, "chance": 0.08 },
+      { "type": "item", "code": "game:metalbit-iron", "stackSize": 3, "chance": 0.06 },
+      { "type": "item", "code": "game:metalbit-silver", "stackSize": 2, "chance": 0.02 },
+      { "type": "item", "code": "game:metalbit-gold", "stackSize": 1, "chance": 0.01 },
+      { "type": "item", "code": "game:metalbit-cupronickel", "stackSize": 2, "chance": 0.01 }
+    ]
   }
 ]

@@ -189,6 +189,7 @@ namespace ElectricalProgressive.Content.Block.ECrusher
 
                 _soundCrusher = new AssetLocation("electricalprogressiveindustry:sounds/ecrusher/crusher.ogg");
 
+                this.RegisterGameTickListener(CrushFxTick, 80);
                 this.RegisterGameTickListener(new Action<float>(this.CheckAnimationFrame), 50);
                 EnsureAnimatorReady();
                 UpdateMeshes();
@@ -369,50 +370,68 @@ namespace ElectricalProgressive.Content.Block.ECrusher
             }
 
             var meshData = GenMesh(inventory[slotid]);
-            if (meshData != null)
-            {
-                TranslateMesh(meshData, slotid);
-                _meshes[slotid] = meshData;
-            }
-            else
-            {
-                _meshes[slotid] = null;
-            }
+            _meshes[slotid] = meshData == null ? null : BuildShaftPile(meshData, stack);
         }
 
-        public void TranslateMesh(MeshData? meshData, int slotId)
+        // Верх цилиндров GrinderGearAxis* в покое, north, в блоках.
+        private const float ShaftTopY = 1.48f;
+        private const float ShaftCenterX = 1.26f;
+        private static readonly float[] ShaftZ = { -0.40f, -0.15f, 0.10f, 0.35f };
+
+        // Те же 12 точек, что у наземного хранилища для самородков (messy12Position).
+        private static readonly float[] MessyX = { 0.6875f, 0.33f, 0.375f, 0.625f, 0.875f, 0.125f, 0.5f, 0.4375f, 0.8125f, 0.125f, 0.125f, 0.75f };
+        private static readonly float[] MessyZ = { 0.4375f, 0.625f, 0.375f, 0.6875f, 0.5625f, 0.4375f, 0.1875f, 0.8125f, 0.125f, 0.8125f, 0.1875f, 0.875f };
+        private const float BedX0 = 0.88f;
+        private const float BedX1 = 1.68f;
+        private const float BedZ0 = -0.46f;
+        private const float BedZ1 = 0.42f;
+
+        // Ступицы GearAxis2 и GearAxis3. Крошка с кончика зуба, радиус ~0.34.
+        private const float GearRadius = 0.34f;
+        private static readonly float[] LowerGearX = { 1.191f, 1.191f };
+        private static readonly float[] LowerGearY = { 0.906f, 1.063f };
+        private static readonly float[] LowerGearZ = { 0.425f, 0.425f };
+        private static readonly float[] LowerGearSpin = { -1f, 1f };
+
+        /// <summary>
+        /// Куча на валах: те же места и случайный поворот, что у самородков на земле.
+        /// </summary>
+        private MeshData BuildShaftPile(MeshData proto, ItemStack stack)
         {
-            if (meshData == null || slotId != 0)
-                return;
+            var shown = Math.Clamp(stack.StackSize, 1, MessyX.Length);
+            var layFlat = stack.Class == EnumItemClass.Item;
+            var origin = new Vec3f(0.5f, 0f, 0.5f);
+            var rnd = new Random(0);
+            MeshData? pile = null;
 
-            var stack = this.inventory[slotId].Itemstack;
-            var origin = new Vec3f(0.5f, 0, 0.5f);
-    
-            var orientationRotate = Block.Shape.rotateY;
-
-            if (stack.Class == EnumItemClass.Item)
+            for (var i = 0; i < shown; i++)
             {
-                var scaleX = MyMiniLib.GetAttributeFloat(stack.Item, "scaleX", 0.6F);
-                var scaleY = MyMiniLib.GetAttributeFloat(stack.Item, "scaleY", 0.6F);
-                var scaleZ = MyMiniLib.GetAttributeFloat(stack.Item, "scaleZ", 0.6F);
-                var translateX = MyMiniLib.GetAttributeFloat(stack.Item, "translateX", 0F);
-                var translateY = MyMiniLib.GetAttributeFloat(stack.Item, "translateY", 0.2F);
-                var translateZ = MyMiniLib.GetAttributeFloat(stack.Item, "translateZ", 0F);
-                var rotateX = MyMiniLib.GetAttributeFloat(stack.Item, "rotateX", 0F);
-                var rotateY = MyMiniLib.GetAttributeFloat(stack.Item, "rotateY", 0F);
-                var rotateZ = MyMiniLib.GetAttributeFloat(stack.Item, "rotateZ", 0F);
+                var piece = proto.Clone();
+                var yawTurns = (float)rnd.NextDouble();
+                var scaleJitter = 0.9f + (float)rnd.NextDouble() * 0.2f;
+                var tiltX = ((float)rnd.NextDouble() * 2f - 1f) * 28f;
+                var tiltZ = ((float)rnd.NextDouble() * 2f - 1f) * 28f;
 
-                meshData.Scale(origin, scaleX, scaleY, scaleZ);
-                meshData.Translate(translateX, translateY + 0.3f, translateZ);
-                meshData.Rotate(origin, rotateX * GameMath.DEG2RAD, rotateY * GameMath.DEG2RAD, rotateZ * GameMath.DEG2RAD);
+                var x = BedX0 + MessyX[i] * (BedX1 - BedX0);
+                var z = BedZ0 + MessyZ[i] * (BedZ1 - BedZ0);
+                var y = ShaftTopY + (i >= 6 ? 0.045f : (i % 3) * 0.012f);
+
+                var scale = (layFlat ? 0.32f : 0.48f) * scaleJitter;
+                piece.Scale(origin, scale, scale, scale);
+                if (layFlat)
+                    piece.Rotate(origin, 0f, 0f, 90f * GameMath.DEG2RAD);
+
+                piece.Rotate(origin, tiltX * GameMath.DEG2RAD, yawTurns * GameMath.TWOPI, tiltZ * GameMath.DEG2RAD);
+                piece.Translate(x - 0.5f, y, z - 0.5f);
+
+                if (pile == null)
+                    pile = piece;
+                else
+                    pile.AddMeshData(piece);
             }
-            else
-            {
-                meshData.Scale(origin, 0.7f, 0.7f, 0.7f);
-                meshData.Translate(0.5f, 0.3f, 0.5f);
-            }
-    
-            meshData.Rotate(origin, 0, orientationRotate * GameMath.DEG2RAD, 0);
+
+            pile!.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0f, GetRotation() * GameMath.DEG2RAD, 0f);
+            return pile;
         }
 
         public MeshData? GenMesh(ItemSlot slot)
@@ -466,8 +485,13 @@ namespace ElectricalProgressive.Content.Block.ECrusher
             for (var i = 0; i < this.inventory.Count; i++)
                 UpdateMesh(i);
 
-            if (InventoryVisual.Changed(ref _inventoryVisualKey, inventory))
+            // Размер кучи на валах зависит от количества, не только от кода предмета.
+            var visual = InventoryVisual.Key(inventory) + "#" + (inventory[0].Itemstack?.StackSize ?? 0);
+            if (_inventoryVisualKey != visual)
+            {
+                _inventoryVisualKey = visual;
                 MarkDirty(true);
+            }
         }
 
         #region Логика рецептов
@@ -550,44 +574,40 @@ namespace ElectricalProgressive.Content.Block.ECrusher
 
             try
             {
-                // Обработка основного выхода (индекс 0)
-                if (CurrentRecipe.Outputs.Length > 0)
+                // Список из одних шансов тоже всегда кладёт один выход в основной слот.
+                if (CurrentRecipe.PickWeighted || !HasGuaranteedOutput(CurrentRecipe))
+                {
+                    GiveWeightedOutput();
+                }
+                else
                 {
                     var mainOutput = CurrentRecipe.Outputs[0];
                     if (Api.World.Rand.NextDouble() <= mainOutput.Chance)
                     {
                         var outputItem = mainOutput.ResolvedItemstack?.Clone();
                         if (outputItem != null)
-                        {
                             TryMergeOrSpawn(outputItem, OutputSlotMain);
+                    }
+
+                    if (CurrentRecipe.Outputs.Length > 1)
+                    {
+                        var bonusOutput = CurrentRecipe.Outputs[1];
+                        if (Api.World.Rand.NextDouble() <= bonusOutput.Chance)
+                        {
+                            var bonusItem = bonusOutput.ResolvedItemstack?.Clone();
+                            if (bonusItem != null)
+                                TryMergeOrSpawn(bonusItem, OutputSlotBonus);
                         }
                     }
-                }
 
-                // Обработка бонусного выхода (индекс 1)
-                if (CurrentRecipe.Outputs.Length > 1)
-                {
-                    var bonusOutput = CurrentRecipe.Outputs[1];
-                    if (Api.World.Rand.NextDouble() <= bonusOutput.Chance)
+                    for (int i = 2; i < CurrentRecipe.Outputs.Length; i++)
                     {
-                        var bonusItem = bonusOutput.ResolvedItemstack?.Clone();
-                        if (bonusItem != null)
+                        var output = CurrentRecipe.Outputs[i];
+                        if (Api.World.Rand.NextDouble() <= output.Chance)
                         {
-                            TryMergeOrSpawn(bonusItem, OutputSlotBonus);
-                        }
-                    }
-                }
-
-                // Дополнительные выходы (если есть больше 2)
-                for (int i = 2; i < CurrentRecipe.Outputs.Length; i++)
-                {
-                    var output = CurrentRecipe.Outputs[i];
-                    if (Api.World.Rand.NextDouble() <= output.Chance)
-                    {
-                        var outputItem = output.ResolvedItemstack?.Clone();
-                        if (outputItem != null)
-                        {
-                            Api.World.SpawnItemEntity(outputItem, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
+                            var outputItem = output.ResolvedItemstack?.Clone();
+                            if (outputItem != null)
+                                Api.World.SpawnItemEntity(outputItem, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
                         }
                     }
                 }
@@ -623,6 +643,56 @@ namespace ElectricalProgressive.Content.Block.ECrusher
             {
                 Api.Logger.Error($"Crafting error in ECrusher at {Pos}: {ex}");
             }
+        }
+
+        private static bool HasGuaranteedOutput(CrusherRecipe recipe)
+        {
+            foreach (var output in recipe.Outputs)
+            {
+                if (output is { Chance: >= 1f, ResolvedItemstack: not null })
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>
+        /// Один выход из списка. Разные металлы занимают основной слот, затем бонусный.
+        /// </summary>
+        private void GiveWeightedOutput()
+        {
+            double total = 0;
+            foreach (var output in CurrentRecipe.Outputs)
+            {
+                if (output?.ResolvedItemstack != null && output.Chance > 0)
+                    total += output.Chance;
+            }
+
+            if (total <= 0)
+                return;
+
+            var roll = Api.World.Rand.NextDouble() * total;
+            double cursor = 0;
+            RecipeOutput chosen = null!;
+            foreach (var output in CurrentRecipe.Outputs)
+            {
+                if (output?.ResolvedItemstack == null || output.Chance <= 0)
+                    continue;
+
+                chosen = output;
+                cursor += output.Chance;
+                if (roll < cursor)
+                    break;
+            }
+
+            if (chosen?.ResolvedItemstack == null)
+                return;
+
+            var stack = chosen.ResolvedItemstack.Clone();
+            if (OutputSlotMain.Empty || OutputSlotMain.Itemstack.Equals(Api.World, stack, GlobalConstants.IgnoredStackAttributes))
+                TryMergeOrSpawn(stack, OutputSlotMain);
+            else
+                TryMergeOrSpawn(stack, OutputSlotBonus);
         }
 
         private void TryMergeOrSpawn(ItemStack stack, ItemSlot targetSlot)
@@ -703,6 +773,156 @@ namespace ElectricalProgressive.Content.Block.ECrusher
         #endregion
 
         #region Визуальные эффекты
+
+        /// <summary>
+        /// Пыль и крошка с валов, пока идёт переработка.
+        /// </summary>
+        private void CrushFxTick(float dt)
+        {
+            if (Api?.Side != EnumAppSide.Client || !StructureComplete || !_wasCraftingLastTick)
+                return;
+
+            var stack = InputSlot?.Itemstack;
+            if (stack?.Collectible == null || InputSlot.Empty)
+                return;
+
+            for (var i = 0; i < ShaftZ.Length; i++)
+            {
+                SpawnCrushGrit(
+                    stack,
+                    ShaftCenterX - 0.32f, ShaftTopY, ShaftZ[i] - 0.05f,
+                    ShaftCenterX + 0.32f, ShaftTopY + 0.08f, ShaftZ[i] + 0.05f,
+                    2, 4);
+            }
+
+            SpawnCrushDust(
+                stack,
+                ShaftCenterX - 0.36f, ShaftTopY + 0.02f, ShaftZ[0] - 0.04f,
+                ShaftCenterX + 0.36f, ShaftTopY + 0.16f, ShaftZ[ShaftZ.Length - 1] + 0.04f,
+                2, 4);
+
+            for (var i = 0; i < LowerGearX.Length; i++)
+                SpawnGearSwirl(stack, LowerGearX[i], LowerGearY[i], LowerGearZ[i], LowerGearSpin[i]);
+        }
+
+        /// <summary>
+        /// То же облако, что над валами, с обода шестерни.
+        /// </summary>
+        private void SpawnGearSwirl(ItemStack stack, float cx, float cy, float cz, float spinSign)
+        {
+            const int count = 3;
+            float phase = (Api.World.ElapsedMilliseconds % 2500) / 2500f * GameMath.TWOPI;
+
+            for (var k = 0; k < count; k++)
+            {
+                float ang = phase * spinSign + k * (GameMath.TWOPI / count);
+                float rad = GearRadius + ((k % 5) - 2) * 0.012f;
+                float lx = cx + GameMath.Cos(ang) * rad;
+                float lz = cz + GameMath.Sin(ang) * rad;
+                float ly = cy + ((k % 3) - 1) * 0.012f;
+
+                SpawnCrushDust(
+                    stack,
+                    lx - 0.04f, ly, lz - 0.04f,
+                    lx + 0.04f, ly + 0.08f, lz + 0.04f,
+                    1, 1);
+            }
+        }
+
+        private void SpawnCrushDust(ItemStack stack, float x0, float y0, float z0, float x1, float y1, float z1, int minQty, int maxQty)
+        {
+            GetWorldSpawnBox(x0, y0, z0, x1, y1, z1, out var dustMin, out var dustSize);
+            var dust = new SimpleParticleProperties(
+                minQuantity: minQty,
+                maxQuantity: maxQty,
+                color: ColorUtil.WhiteArgb,
+                minPos: dustMin,
+                maxPos: dustMin.AddCopy(dustSize.X, dustSize.Y, dustSize.Z),
+                minVelocity: new Vec3f(-0.2f, 0.08f, -0.2f),
+                maxVelocity: new Vec3f(0.2f, 0.4f, 0.2f),
+                lifeLength: 0.7f,
+                gravityEffect: 0.12f,
+                minSize: 0.16f,
+                maxSize: 0.36f,
+                model: EnumParticleModel.Quad
+            );
+            dust.AddPos = dustSize;
+            dust.OpacityEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -180f);
+            dust.SizeEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, 0.35f);
+            dust.WindAffected = false;
+            dust.WithTerrainCollision = false;
+            ApplyStackColor(dust, stack);
+            Api.World.SpawnParticles(dust);
+        }
+
+        private void SpawnCrushGrit(ItemStack stack, float x0, float y0, float z0, float x1, float y1, float z1, int minQty, int maxQty)
+        {
+            GetWorldSpawnBox(x0, y0, z0, x1, y1, z1, out var gritMin, out var gritSize);
+            var grit = new SimpleParticleProperties(
+                minQuantity: minQty,
+                maxQuantity: maxQty,
+                color: ColorUtil.WhiteArgb,
+                minPos: gritMin,
+                maxPos: gritMin.AddCopy(gritSize.X, gritSize.Y, gritSize.Z),
+                minVelocity: new Vec3f(-0.55f, 0.2f, -0.55f),
+                maxVelocity: new Vec3f(0.55f, 1.05f, 0.55f),
+                lifeLength: 0.45f,
+                gravityEffect: 0.8f,
+                minSize: 0.03f,
+                maxSize: 0.07f,
+                model: EnumParticleModel.Cube
+            );
+            grit.AddPos = gritSize;
+            grit.WindAffected = false;
+            grit.WithTerrainCollision = false;
+            ApplyStackColor(grit, stack);
+            Api.World.SpawnParticles(grit);
+        }
+
+        private void GetWorldSpawnBox(
+            float x0, float y0, float z0,
+            float x1, float y1, float z1,
+            out Vec3d worldMin,
+            out Vec3d size)
+        {
+            var a = GetRotatedOffset(x0, y0, z0);
+            var b = GetRotatedOffset(x1, y1, z1);
+            double minX = Math.Min(a.X, b.X);
+            double minY = Math.Min(a.Y, b.Y);
+            double minZ = Math.Min(a.Z, b.Z);
+            double maxX = Math.Max(a.X, b.X);
+            double maxY = Math.Max(a.Y, b.Y);
+            double maxZ = Math.Max(a.Z, b.Z);
+            worldMin = Pos.ToVec3d().Add(minX, minY, minZ);
+            size = new Vec3d(maxX - minX, maxY - minY, maxZ - minZ);
+        }
+
+        private static void ApplyStackColor(SimpleParticleProperties props, ItemStack stack)
+        {
+            if (stack.Class == EnumItemClass.Item)
+                props.ColorByItem = stack.Item;
+            else if (stack.Block != null)
+                props.ColorByBlock = stack.Block;
+        }
+
+        /// <summary>
+        /// Локальная точка north вокруг центра блока, тем же yaw, что у аниматора валов.
+        /// </summary>
+        private Vec3d GetRotatedOffset(float lx, float ly, float lz)
+        {
+            float ox = lx - 0.5f;
+            float oz = lz - 0.5f;
+            float deg = GetRotation();
+            if (deg == 0)
+                return new Vec3d(lx, ly, lz);
+
+            float rad = deg * GameMath.DEG2RAD;
+            float cos = GameMath.Cos(rad);
+            float sin = GameMath.Sin(rad);
+            float rx = ox * cos + oz * sin;
+            float rz = -ox * sin + oz * cos;
+            return new Vec3d(0.5f + rx, ly, 0.5f + rz);
+        }
 
         private void StartAnimation()
         {
