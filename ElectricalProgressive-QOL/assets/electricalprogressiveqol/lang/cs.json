@@ -104,6 +104,6 @@
   "block-eindfurnace-*": "Indukční pec",
   "block-eindfurnace-burned-*": "Indukční pec (spálená)",
   "block-handbooktitle-eindfurnace": "Použití",
-  "block-handbooktext-eindfurnace": "Indukční pec taví kov ve vypáleném kelímku. Multiblok 2×2×2, 128 V, 400 W, až 1600 °C. Staví se z knihy plánů. Sestavení: 6 železných plátů, 8 měděných cívek, pak rotor a deska. Do kelímku patří ingoty, kousky nebo nuggety. Tavenina se lije do forem.",
+  "block-handbooktext-eindfurnace": "Indukční pec taví kov ve vypáleném kelímku. Multiblok 2×2×2, 128 V, 400 W, až 1600 °C. Staví se z knihy plánů. Sestavení: 6 železných plátů a 2 zlaté tyče, pak plát a 2 tyče z meteoritického železa, pak 8 měděných cívek a deska. Do kelímku patří ingoty, kousky nebo nuggety. Tavenina se lije do forem.",
   "eindfurnace-title-gui": "Indukční pec"
 }

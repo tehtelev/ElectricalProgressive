@@ -35,7 +35,6 @@
             "Cube3",
             "Cube4",
             "Cube5/Cube6",
-            "Cube5/Cube8",
             "Cube5/Cube9",
             "Cube5/Cube223/Cube225",
             "Cube5/Cube226/Cube228",
@@ -59,7 +58,27 @@
           ],
           "actionLangCode": "game:rollers-construct",
           "requireStacks": [
-            { "type": "item", "code": "game:metalplate-iron", "quantity": 6 }
+            { "type": "item", "code": "game:metalplate-iron", "quantity": 6 },
+            { "type": "item", "code": "game:rod-gold", "quantity": 2 }
+          ]
+        },
+        {
+          "shape": "block/eindfurnace/eindfurnace",
+          "addElements": [
+            "Cube5/Cube8",
+            "Axis/Cube10/Cube26/heating-element-A1/heating-element-A2/heating-element-A3",
+            "Axis/Cube10/Cube26/heating-element-A4/heating-element-A5/heating-element-A6",
+            "Axis2/Cube100/Cube134/heating-element-B1/heating-element-B2/heating-element-B3",
+            "Axis2/Cube100/Cube134/heating-element-B4/heating-element-B5/heating-element-B6",
+            "Axis3/Cube141/Cube175/heating-element-C1/heating-element-C2/heating-element-C3",
+            "Axis3/Cube141/Cube175/heating-element-C4/heating-element-C5/heating-element-C6",
+            "Axis4/Cube182/Cube216/heating-element-D1/heating-element-D2/heating-element-D3",
+            "Axis4/Cube182/Cube216/heating-element-D4/heating-element-D5/heating-element-D6"
+          ],
+          "actionLangCode": "game:rollers-construct",
+          "requireStacks": [
+            { "type": "item", "code": "game:metalplate-meteoriciron", "quantity": 1 },
+            { "type": "item", "code": "game:rod-meteoriciron", "quantity": 2 }
           ]
         },
         {
@@ -140,8 +159,6 @@
             "Axis/Cube10/Cube18/sideCoil-A3",
             "Axis/Cube10/Cube18/sideCoil-A2",
             "Axis/Cube10/Cube18/sideCoil-A1",
-            "Axis/Cube10/Cube26/heating-element-A4/heating-element-A5/heating-element-A6",
-            "Axis/Cube10/Cube26/heating-element-A1/heating-element-A2/heating-element-A3",
             "Axis2/Cube100/Cube101/sideCoil-B15",
             "Axis2/Cube100/Cube101/sideCoil-B14",
             "Axis2/Cube100/Cube101/sideCoil-B13",
@@ -157,8 +174,6 @@
             "Axis2/Cube100/Cube101/sideCoil-B3",
             "Axis2/Cube100/Cube101/sideCoil-B2",
             "Axis2/Cube100/Cube101/sideCoil-B1",
-            "Axis2/Cube100/Cube134/heating-element-B1/heating-element-B2/heating-element-B3",
-            "Axis2/Cube100/Cube134/heating-element-B4/heating-element-B5/heating-element-B6",
             "Axis3/Cube141/Cube142/sideCoil-C15",
             "Axis3/Cube141/Cube142/sideCoil-C14",
             "Axis3/Cube141/Cube142/sideCoil-C13",
@@ -174,8 +189,6 @@
             "Axis3/Cube141/Cube142/sideCoil-C3",
             "Axis3/Cube141/Cube142/sideCoil-C2",
             "Axis3/Cube141/Cube142/sideCoil-C1",
-            "Axis3/Cube141/Cube175/heating-element-C1/heating-element-C2/heating-element-C3",
-            "Axis3/Cube141/Cube175/heating-element-C4/heating-element-C5/heating-element-C6",
             "Axis4/Cube182/Cube183/sideCoil-D15",
             "Axis4/Cube182/Cube183/sideCoil-D14",
             "Axis4/Cube182/Cube183/sideCoil-D13",
@@ -191,17 +204,6 @@
             "Axis4/Cube182/Cube183/sideCoil-D3",
             "Axis4/Cube182/Cube183/sideCoil-D2",
             "Axis4/Cube182/Cube183/sideCoil-D1",
-            "Axis4/Cube182/Cube216/heating-element-D1/heating-element-D2/heating-element-D3",
-            "Axis4/Cube182/Cube216/heating-element-D4/heating-element-D5/heating-element-D6"
-          ],
-          "actionLangCode": "game:rollers-construct",
-          "requireStacks": [
-            { "type": "item", "code": "electricalprogressivebasics:coil", "quantity": 8 }
-          ]
-        },
-        {
-          "shape": "block/eindfurnace/eindfurnace",
-          "addElements": [
             "Axis/Cube10/Cube18/Cube232/Cube233/Cube234/Cube235/Cube236/Cube237",
             "Axis/Cube10/Cube18/Cube232/Cube233/Cube234/Cube235/Cube236/Cube238",
             "Axis/Cube10/Cube18/Cube232/Cube233/Cube234/Cube235/Cube236/Cube239/button-off-G1",
@@ -240,7 +242,7 @@
           ],
           "actionLangCode": "game:rollers-construct",
           "requireStacks": [
-            { "type": "item", "code": "electricalprogressivebasics:engineshaft", "quantity": 1 },
+            { "type": "item", "code": "electricalprogressivebasics:coil", "quantity": 8 },
             { "type": "item", "code": "electricalprogressivebasics:eschematic", "quantity": 1 }
           ],
           "formMachine": true

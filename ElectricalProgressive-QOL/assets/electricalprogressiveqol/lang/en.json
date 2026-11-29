@@ -105,6 +105,6 @@
   "block-eindfurnace-*": "Induction Furnace",
   "block-eindfurnace-burned-*": "Induction Furnace (burned)",
   "block-handbooktitle-eindfurnace": "Usage",
-  "block-handbooktext-eindfurnace": "Induction furnace. Melts metal in a fired crucible. Multiblock 2×2×2, 128 V, 400 W, up to 1600 °C. Placed from the construction book. Assembly: 6 iron plates, 8 copper coils, then a rotor and a circuit board. Put ingots, bits, or nuggets in the crucible. Pour the melt into molds.",
+  "block-handbooktext-eindfurnace": "Induction furnace. Melts metal in a fired crucible. Multiblock 2×2×2, 128 V, 400 W, up to 1600 °C. Placed from the construction book. Assembly: 6 iron plates and 2 gold rods, then a meteoric iron plate and 2 meteoric iron rods, then 8 copper coils and a circuit board. Put ingots, bits, or nuggets in the crucible. Pour the melt into molds.",
   "eindfurnace-title-gui": "Induction Furnace"
 }

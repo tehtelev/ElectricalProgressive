@@ -104,6 +104,6 @@
   "block-eindfurnace-*": "Four à induction",
   "block-eindfurnace-burned-*": "Four à induction (brûlé)",
   "block-handbooktitle-eindfurnace": "Utilisation",
-  "block-handbooktext-eindfurnace": "Four à induction. Fait fondre le métal dans un creuset cuit. Multibloc 2×2×2, 128 V, 400 W, jusqu'à 1600 °C. Posé depuis le livre de plans. Assemblage : 6 plaques de fer, 8 bobines de cuivre, puis rotor et circuit. Lingots, morceaux ou pépites dans le creuset. La fonte se verse dans les moules.",
+  "block-handbooktext-eindfurnace": "Four à induction. Fait fondre le métal dans un creuset cuit. Multibloc 2×2×2, 128 V, 400 W, jusqu'à 1600 °C. Posé depuis le livre de plans. Assemblage : 6 plaques de fer et 2 tiges d'or, puis une plaque et 2 tiges de fer météorique, puis 8 bobines de cuivre et un circuit. Lingots, morceaux ou pépites dans le creuset. La fonte se verse dans les moules.",
   "eindfurnace-title-gui": "Four à induction"
 }
