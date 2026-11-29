@@ -24,12 +24,26 @@ WHY LEAF-LEVEL EXACT PATHS (not vanilla's frontier "name/*"):
   stay hidden. Every newly-added element is an ancestor of a newly-added leaf,
   so this reconstructs each stage's element set exactly, with no over-show.
 
-Usage:
+USAGE:
     python generateConstructionStages.py --json <shape1> <shape2> ... <shapeFull>
         -> per-stage JSON array for blocktype construction.levels.
 
     python generateConstructionStages.py <shape1> <shape2> ... <shapeFull>
         -> combined { "addElements": [...], "removeElements": [...] } (cumulative, exact leaf paths)
+
+LIMITATION — single-shape progressive build:
+  This script diffs by STRUCTURE only (element tree shape). It detects:
+    - New children in a later stage (structural addition)
+    - Removed children (structural removal)
+  It does NOT detect property-only changes (texture, rotation, position).
+  If shapes differ ONLY by properties (same tree structure), addElements will be empty.
+  For such cases, use MULTI-SHAPE approach instead (each stage = separate shape file).
+
+SINGLE-SHAPE vs MULTI-SHAPE decision:
+  - Use single-shape (this script) when stages add/remove geometry (new children).
+    Example: ehammer — base has 5 leaves, base2 adds 225 more.
+  - Use multi-shape when stages differ only by properties or when the game's
+    SelectiveElements matching cannot reconstruct the stage from a single shape.
 """
 import json
 import sys
@@ -113,6 +127,21 @@ def main():
         })
         prev_paths = paths
         prev_leaves = cur_leaves
+    
+    # Safety check: warn if any intermediate stage has suspiciously few addElements
+    # relative to the final shape. This catches cases where shapes differ only by
+    # properties (texture/rotation) and structural diff returns 0 — meaning single-
+    # shape progressive build is NOT appropriate for this block.
+    if stages:
+        final_count = len(stages[-1]['addElements']) + (len(prev_leaves) - len(stages[-1].get('removeElements', [])))
+        for i, s in enumerate(stages):
+            ae_count = len(s['addElements'])
+            # If stage is intermediate (not first or last) and has very few addElements
+            if 0 < i < len(stages) - 1 and ae_count < final_count * 0.05:
+                print(f"WARNING: stage {i} ({args[i]}) has only {ae_count} addElements "
+                      f"(final shape has ~{final_count} total). "
+                      f"This may mean the shapes differ only by properties, not structure. "
+                      f"Consider using multi-shape approach instead.", file=sys.stderr)
     print(json.dumps(stages, ensure_ascii=False, indent=2))
 
 

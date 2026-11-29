@@ -364,31 +364,15 @@
     },
     "*-east": {
       "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
+      "rotateY": 270
     },
     "*-south": {
       "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
+      "rotateY": 180
     },
     "*-west": {
       "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
-    },
-    "*-incomplete-north": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
-    },
-    "*-incomplete-east": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
-    },
-    "*-incomplete-south": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
-    },
-    "*-incomplete-west": {
-      "base": "block/efruitpress/efruitpress",
-      "rotateY": 0
+      "rotateY": 90
     }
   },
   "shapeInventoryByType": {
@@ -399,7 +383,7 @@
   },
   "lightAbsorptionByType": {
     "*-incomplete-*": 0,
-    "*-formed-*": 120
+    "*-formed-*": 1
   },
   "sidesolidByType": {
     "*-incomplete-*": {
