@@ -38,6 +38,7 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
     private string _stateVariant = "state";
     private string _incompleteState = "incomplete";
     private string _formedState = "formed";
+    private string[]? _alsoFormed;
     private string? _blueprintShape;
 
     private byte _fillR = 75, _fillG = 135, _fillB = 190, _fillA = 255;
@@ -60,8 +61,8 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
             if (!Blockentity.Block.Variant.ContainsKey(_stateVariant))
                 return _rcc != null && IsConstructionComplete;
             var state = Blockentity.Block.Variant[_stateVariant];
-            // lit — тот же собранный генератор, только со светом. Иначе ExchangeBlock гасит IsFormed.
-            return state == _formedState || state == "lit";
+            // lit и alsoFormed — тот же собранный блок после ExchangeBlock (свет, работа, сгорание).
+            return state == _formedState || state == "lit" || IsAlsoFormed(state);
         }
     }
 
@@ -73,6 +74,20 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
                 return !IsConstructionComplete;
             return Blockentity.Block.Variant[_stateVariant] == _incompleteState;
         }
+    }
+
+    private bool IsAlsoFormed(string state)
+    {
+        if (_alsoFormed == null)
+            return false;
+
+        for (var i = 0; i < _alsoFormed.Length; i++)
+        {
+            if (_alsoFormed[i] == state)
+                return true;
+        }
+
+        return false;
     }
 
     public bool IsConstructionComplete =>
@@ -98,6 +113,8 @@ public class BEBehaviorMachineConstruct : BlockEntityBehavior
         _stateVariant = conf["stateVariant"].AsString("state");
         _incompleteState = conf["incompleteState"].AsString("incomplete");
         _formedState = conf["formedState"].AsString("formed");
+        if (conf.KeyExists("alsoFormed"))
+            _alsoFormed = conf["alsoFormed"].AsArray<string>(null!);
         if (conf.KeyExists("blueprintShape"))
             _blueprintShape = conf["blueprintShape"].AsString(null);
 

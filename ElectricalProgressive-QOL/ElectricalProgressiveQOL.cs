@@ -9,6 +9,7 @@ using ElectricalProgressive.Content.Block.EHorn;
 using ElectricalProgressive.Content.Block.ELamp;
 using ElectricalProgressive.Content.Block.EOven;
 using ElectricalProgressive.Content.Block.ESFonar;
+using ElectricalProgressive.Content.Block.EInductionFurnace;
 using ElectricalProgressive.Content.Block.EStove;
 using ElectricalProgressive.Patch;
 using HarmonyLib;
@@ -89,6 +90,10 @@ public class ElectricalProgressiveQOL : ModSystem
         api.RegisterBlockClass("BlockEStove", typeof(BlockEStove));
         api.RegisterBlockEntityClass("BlockEntityEStove", typeof(BlockEntityEStove));
         api.RegisterBlockEntityBehaviorClass("BEBehaviorEStove", typeof(BEBehaviorEStove));
+
+        api.RegisterBlockClass("BlockEInductionFurnace", typeof(BlockEInductionFurnace));
+        api.RegisterBlockEntityClass("BlockEntityEInductionFurnace", typeof(BlockEntityEInductionFurnace));
+        api.RegisterBlockEntityBehaviorClass("BEBehaviorEInductionFurnace", typeof(BEBehaviorEInductionFurnace));
 
         api.RegisterBlockClass("BlockEFreezer", typeof(BlockEFreezer));
         api.RegisterBlockEntityClass("BlockEntityEFreezer", typeof(BlockEntityEFreezer));

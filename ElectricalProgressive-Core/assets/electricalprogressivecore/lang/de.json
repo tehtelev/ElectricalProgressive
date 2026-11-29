@@ -5,7 +5,7 @@
   "construction-hint": "Rechtsklick mit Materialien in der Hand: zusammenbauen (siehe Blockhinweise)",
 
   "construction-handbook-assembly": "Zusammenbau",
-  "construction-handbook-assembly-hint": "Baupläne werden nicht hergestellt. Ein blauer Blueprint wird mit dem Bauplanbuch platziert, danach Rechtsklick auf den Geist mit Materialien in der Hand. Beim Abbau der Maschine werden nur die verbrauchten Materialien zurückgegeben.",
+  "construction-handbook-assembly-hint": "Ein blauer Blueprint wird mit dem Bauplanbuch platziert, danach Rechtsklick auf den Geist mit Materialien in der Hand. Beim Abbau der Maschine werden nur die verbrauchten Materialien zurückgegeben.",
   "construction-handbook-place-with-book": "Blueprint platzieren (Rechtsklick mit dem Buch)",
   "construction-handbook-step": "Schritt {0}",
   "construction-progress": "Zusammenbau: {0}/{1}",

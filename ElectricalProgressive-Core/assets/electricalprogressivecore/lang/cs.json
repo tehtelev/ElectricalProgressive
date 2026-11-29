@@ -5,7 +5,7 @@
   "construction-hint": "Pravé tlačítko s materiálem v ruce — sestavit (nápovědy na bloku)",
 
   "construction-handbook-assembly": "Sestavení",
-  "construction-handbook-assembly-hint": "Schémata se nevyrábějí. Modrý blueprint se pokládá knihou schémat, poté pravým tlačítkem na ducha s materiálem v ruce. Při rozbití stroje se vrátí pouze spotřebovaný materiál.",
+  "construction-handbook-assembly-hint": "Modrý blueprint se pokládá knihou schémat, poté pravým tlačítkem na ducha s materiálem v ruce. Při rozbití stroje se vrátí pouze spotřebovaný materiál.",
   "construction-handbook-place-with-book": "umístit blueprint (pravé tlačítko s knihou)",
   "construction-handbook-step": "Krok {0}",
   "construction-progress": "Sestavení: {0}/{1}",

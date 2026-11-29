@@ -23,6 +23,7 @@ public class GuiDialogConstructionBook : GuiDialog
     private const double LabelHMax = LabelLineH * 2;
     // Size vs min(icon box). Inventory uses ~0.53; isometric mesh is larger than `size`.
     private const double IconFit = 0.72;
+    // Выше подложки книги. Сквозь окно сверху не рисуем: см. HiddenByFrontDialog.
     private const double IconZ = 450;
 
     private readonly ItemSlot _slot;
@@ -219,6 +220,12 @@ public class GuiDialogConstructionBook : GuiDialog
             if (w < 8 || h < 8)
                 continue;
 
+            var cx = x + w * 0.5;
+            var cy = y + h * 0.5;
+            // Толстая модель на большом GUI scale всё ещё может вылезти за ZSize.
+            if (HiddenByFrontDialog(cx, cy))
+                continue;
+
             var scissor = IconScissorBounds(x, y, w, h);
             capi.Render.PushScissor(scissor, true);
             try
@@ -226,8 +233,8 @@ public class GuiDialogConstructionBook : GuiDialog
                 var size = (float)(Math.Min(w, h) * FitFor(_entries[i].Block));
                 capi.Render.RenderItemstackToGui(
                     _entries[i].Dummy,
-                    x + w * 0.5,
-                    y + h * 0.5,
+                    cx,
+                    cy,
                     IconZ,
                     size,
                     ColorUtil.WhiteArgb,
@@ -260,6 +267,49 @@ public class GuiDialogConstructionBook : GuiDialog
         bounds.absInnerWidth = w;
         bounds.absInnerHeight = h;
         return bounds;
+    }
+
+    /// <summary>
+    /// OpenedGuis: более поздний DrawOrder стоит раньше в списке и рисуется поверх.
+    /// HUD не считаем: курсор (HudMouseTools) всегда открыт и его composer на весь экран.
+    /// </summary>
+    private bool HiddenByFrontDialog(double sx, double sy)
+    {
+        foreach (var dlg in capi.Gui.OpenedGuis)
+        {
+            if (ReferenceEquals(dlg, this))
+                return false;
+
+            if (dlg == null || !dlg.IsOpened() || dlg.DialogType == EnumDialogType.HUD || dlg.DrawOrder <= DrawOrder)
+                continue;
+
+            if (DialogContains(dlg, sx, sy))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static bool DialogContains(GuiDialog dlg, double sx, double sy)
+    {
+        try
+        {
+            foreach (var composer in dlg.Composers.Values)
+            {
+                var bounds = composer?.Bounds;
+                if (bounds == null || bounds.OuterWidth <= 2 || bounds.OuterHeight <= 2)
+                    continue;
+
+                if (bounds.PointInside(sx, sy))
+                    return true;
+            }
+        }
+        catch
+        {
+            // composer bounds ещё не посчитаны
+        }
+
+        return false;
     }
 }
 

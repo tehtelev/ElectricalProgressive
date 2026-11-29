@@ -34,6 +34,7 @@ public static class HandbookConstructionPatch
             return;
 
         _capi = capi;
+        HandbookIconDeferred.EnsurePatched(capi);
         var original = AccessTools.Method(
             typeof(CollectibleBehaviorHandbookTextAndExtraInfo),
             "GetHandbookInfo",

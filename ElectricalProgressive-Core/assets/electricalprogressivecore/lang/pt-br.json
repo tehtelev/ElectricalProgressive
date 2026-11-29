@@ -5,7 +5,7 @@
   "construction-hint": "Clique direito com materiais na mão para montar (veja as dicas do bloco)",
 
   "construction-handbook-assembly": "Montagem",
-  "construction-handbook-assembly-hint": "Esquemas não são fabricados. Coloque um blueprint azul com o livro de esquemas e depois clique com o botão direito no fantasma segurando materiais. Ao quebrar a máquina, apenas os materiais gastos são devolvidos.",
+  "construction-handbook-assembly-hint": "Coloque um blueprint azul com o livro de esquemas e depois clique com o botão direito no fantasma segurando materiais. Ao quebrar a máquina, apenas os materiais gastos são devolvidos.",
   "construction-handbook-place-with-book": "colocar blueprint (clique direito com o livro)",
   "construction-handbook-step": "Etapa {0}",
   "construction-progress": "Montagem: {0}/{1}",

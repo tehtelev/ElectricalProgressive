@@ -5,7 +5,7 @@
   "construction-hint": "Clic droit avec des matériaux en main pour assembler (voir les indications du bloc)",
 
   "construction-handbook-assembly": "Assemblage",
-  "construction-handbook-assembly-hint": "Les plans ne se fabriquent pas. Placez un blueprint bleu avec le livre de plans, puis faites un clic droit sur le fantôme avec des matériaux en main. En cassant la machine, seuls les matériaux dépensés sont rendus.",
+  "construction-handbook-assembly-hint": "Placez un blueprint bleu avec le livre de plans, puis faites un clic droit sur le fantôme avec des matériaux en main. En cassant la machine, seuls les matériaux dépensés sont rendus.",
   "construction-handbook-place-with-book": "placer le blueprint (clic droit avec le livre)",
   "construction-handbook-step": "Étape {0}",
   "construction-progress": "Assemblage : {0}/{1}",

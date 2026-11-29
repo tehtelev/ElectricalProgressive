@@ -2,7 +2,7 @@
   "block-estove-*": "Kuchenka elektryczna",
   "block-estove-burned-south": "Kuchenka elektryczna (spalona)",
   "block-handbooktitle-estove": "Użycie",
-  "block-handbooktext-estove": "Kuchenka elektryczna może całkowicie zastąpić zwykłe ognisko.<br>Obsługuje automatyczne załadunek i rozładunek za pomocą rynien.<br><br>Maksymalna temperatura grzania: 1350 °C.",
+  "block-handbooktext-estove": "Kuchenka elektryczna może całkowicie zastąpić zwykłe ognisko.<br>Obsługuje automatyczne załadunek i rozładunek za pomocą rynien.<br><br>Maksymalna temperatura grzania: 900 °C.",
   "BlockEStove": "Kuchenka elektryczna",
   "block-eoven-*": "Piekarnik elektryczny",
   "block-eoven-burned-north": "Piekarnik elektryczny (spalony)",
@@ -100,5 +100,10 @@
   "efruitpress-liquid": "Płyn: {0:0.##}/{1} l",
   "efruitpress-warn-incompatible": "Ostrzeżenie: niekompatybilny płyn w zbiorniku",
   "efruitpress-unit-liters": "l",
-  "efruitpress-empty": "Pusto"
+  "efruitpress-empty": "Pusto",
+  "block-eindfurnace-*": "Piec indukcyjny",
+  "block-eindfurnace-burned-*": "Piec indukcyjny (spalony)",
+  "block-handbooktitle-eindfurnace": "Użycie",
+  "block-handbooktext-eindfurnace": "Piec indukcyjny topi metal w wypalonym tyglu. Multiblok 2×2×2, 128 V, 400 W, do 1600 °C. Stawiany z księgi planów. Montaż: 6 żelaznych płyt, 8 miedzianych cewek, potem wirnik i płytka. Do tygla wkłada się sztabki, kawałki albo samorodki. Stop leje się do form.",
+  "eindfurnace-title-gui": "Piec indukcyjny"
 }
