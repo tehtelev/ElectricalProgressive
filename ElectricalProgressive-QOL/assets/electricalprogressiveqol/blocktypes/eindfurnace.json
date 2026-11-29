@@ -252,6 +252,9 @@
   },
   "behaviors": [
     {
+      "name": "MachineConstruct"
+    },
+    {
       "name": "HorizontalOrientable",
       "properties": { "handleDrop": false }
     },
@@ -267,6 +270,7 @@
     }
   ],
   "entityBehaviors": [
+    {"name": "MachineConstruct"},
     { "name": "BEBehaviorEInductionFurnace" },
     { "name": "Animatable" },
     { "name": "ElectricalProgressive" }
