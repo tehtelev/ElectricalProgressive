@@ -382,46 +382,26 @@
   ],
 
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/erecycler/erecycler",
       "rotateY": 0
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/erecycler/erecycler",
       "rotateY": 270
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/erecycler/erecycler",
       "rotateY": 180
     },
-    "*-incomplete-west": {
-      "base": "block/erecycler/erecycler",
-      "rotateY": 90
-    },
-    "*-formed-north": {
-      "base": "block/erecycler/erecycler",
-      "rotateY": 0
-    },
-    "*-formed-east": {
-      "base": "block/erecycler/erecycler",
-      "rotateY": 270
-    },
-    "*-formed-south": {
-      "base": "block/erecycler/erecycler",
-      "rotateY": 180
-    },
-    "*-formed-west": {
+    "*-west": {
       "base": "block/erecycler/erecycler",
       "rotateY": 90
     }
   },
 
   "shapeInventoryByType": {
-    "*-incomplete-*": {
-      "base": "block/erecycler/erecycler",
-      "rotateY": 0
-    },
-    "*-formed-*": {
+    "*": {
       "base": "block/erecycler/erecycler",
       "rotateY": 0
     }

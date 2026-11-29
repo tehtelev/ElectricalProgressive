@@ -383,18 +383,10 @@
     }
   ],
   "shapebytype": {
-    "*-incomplete-north": { "base": "block/eacidaccum/eacidaccum", "rotateY": 0 },
-    "*-incomplete-east": { "base": "block/eacidaccum/eacidaccum", "rotateY": 270 },
-    "*-incomplete-south": { "base": "block/eacidaccum/eacidaccum", "rotateY": 180 },
-    "*-incomplete-west": { "base": "block/eacidaccum/eacidaccum", "rotateY": 90 },
-    "*-formed-north": { "base": "block/eacidaccum/eacidaccum", "rotateY": 0 },
-    "*-formed-east": { "base": "block/eacidaccum/eacidaccum", "rotateY": 270 },
-    "*-formed-south": { "base": "block/eacidaccum/eacidaccum", "rotateY": 180 },
-    "*-formed-west": { "base": "block/eacidaccum/eacidaccum", "rotateY": 90 },
-    "*-burned-north": { "base": "block/eacidaccum/eacidaccum", "rotateY": 0 },
-    "*-burned-east": { "base": "block/eacidaccum/eacidaccum", "rotateY": 270 },
-    "*-burned-south": { "base": "block/eacidaccum/eacidaccum", "rotateY": 180 },
-    "*-burned-west": { "base": "block/eacidaccum/eacidaccum", "rotateY": 90 }
+    "*-north": { "base": "block/eacidaccum/eacidaccum", "rotateY": 0 },
+    "*-east": { "base": "block/eacidaccum/eacidaccum", "rotateY": 270 },
+    "*-south": { "base": "block/eacidaccum/eacidaccum", "rotateY": 180 },
+    "*-west": { "base": "block/eacidaccum/eacidaccum", "rotateY": 90 }
   },
   "shapeInventoryByType": {
     "*": { "base": "block/eacidaccum/eacidaccum", "rotateY": 0 }

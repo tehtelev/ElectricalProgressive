@@ -589,46 +589,26 @@
   ],
 
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/ecrusher/ecrusher",
       "rotateY": 0
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/ecrusher/ecrusher",
       "rotateY": 270
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/ecrusher/ecrusher",
       "rotateY": 180
     },
-    "*-incomplete-west": {
-      "base": "block/ecrusher/ecrusher",
-      "rotateY": 90
-    },
-    "*-formed-north": {
-      "base": "block/ecrusher/ecrusher",
-      "rotateY": 0
-    },
-    "*-formed-east": {
-      "base": "block/ecrusher/ecrusher",
-      "rotateY": 270
-    },
-    "*-formed-south": {
-      "base": "block/ecrusher/ecrusher",
-      "rotateY": 180
-    },
-    "*-formed-west": {
+    "*-west": {
       "base": "block/ecrusher/ecrusher",
       "rotateY": 90
     }
   },
 
   "shapeInventoryByType": {
-    "*-incomplete-*": {
-      "base": "block/ecrusher/ecrusher",
-      "rotateY": 0
-    },
-    "*-formed-*": {
+    "*": {
       "base": "block/ecrusher/ecrusher",
       "rotateY": 0
     }

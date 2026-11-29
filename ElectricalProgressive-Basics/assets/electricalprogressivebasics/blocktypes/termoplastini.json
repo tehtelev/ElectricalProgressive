@@ -59,35 +59,19 @@
   ],
 
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/termoplastini/termoplastini",
       "rotateY": 0
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/termoplastini/termoplastini",
       "rotateY": 270
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/termoplastini/termoplastini",
       "rotateY": 180
     },
-    "*-incomplete-west": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 90
-    },
-    "*-formed-north": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 0
-    },
-    "*-formed-east": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 270
-    },
-    "*-formed-south": {
-      "base": "block/termoplastini/termoplastini",
-      "rotateY": 180
-    },
-    "*-formed-west": {
+    "*-west": {
       "base": "block/termoplastini/termoplastini",
       "rotateY": 90
     }

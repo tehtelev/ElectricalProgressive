@@ -991,45 +991,25 @@
     }
   ],
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/edistiller/edistiller",
       "rotateY": 0
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/edistiller/edistiller",
       "rotateY": 270
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/edistiller/edistiller",
       "rotateY": 180
     },
-    "*-incomplete-west": {
-      "base": "block/edistiller/edistiller",
-      "rotateY": 90
-    },
-    "*-formed-north": {
-      "base": "block/edistiller/edistiller",
-      "rotateY": 0
-    },
-    "*-formed-east": {
-      "base": "block/edistiller/edistiller",
-      "rotateY": 270
-    },
-    "*-formed-south": {
-      "base": "block/edistiller/edistiller",
-      "rotateY": 180
-    },
-    "*-formed-west": {
+    "*-west": {
       "base": "block/edistiller/edistiller",
       "rotateY": 90
     }
   },
   "shapeInventoryByType": {
-    "*-incomplete-*": {
-      "base": "block/edistiller/edistiller",
-      "rotateY": 0
-    },
-    "*-formed-*": {
+    "*": {
       "base": "block/edistiller/edistiller",
       "rotateY": 0
     }

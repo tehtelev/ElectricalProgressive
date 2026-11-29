@@ -1348,53 +1348,29 @@
         }
     ],
     "shapebytype": {
-        "*-incomplete-north": {
+        "*-north": {
             "base": "block/ehammer/ehammer",
             "rotateY": 0,
             "offsetX": -1
         },
-        "*-incomplete-east": {
+        "*-east": {
             "base": "block/ehammer/ehammer",
             "rotateY": 270,
             "offsetZ": -1
         },
-        "*-incomplete-south": {
+        "*-south": {
             "base": "block/ehammer/ehammer",
             "rotateY": 180,
             "offsetX": 1
         },
-        "*-incomplete-west": {
-            "base": "block/ehammer/ehammer",
-            "rotateY": 90,
-            "offsetZ": 1
-        },
-        "*-formed-north": {
-            "base": "block/ehammer/ehammer",
-            "rotateY": 0,
-            "offsetX": -1
-        },
-        "*-formed-east": {
-            "base": "block/ehammer/ehammer",
-            "rotateY": 270,
-            "offsetZ": -1
-        },
-        "*-formed-south": {
-            "base": "block/ehammer/ehammer",
-            "rotateY": 180,
-            "offsetX": 1
-        },
-        "*-formed-west": {
+        "*-west": {
             "base": "block/ehammer/ehammer",
             "rotateY": 90,
             "offsetZ": 1
         }
     },
     "shapeInventoryByType": {
-        "*-incomplete-*": {
-            "base": "block/ehammer/ehammer",
-            "rotateY": 0
-        },
-        "*-formed-*": {
+        "*": {
             "base": "block/ehammer/ehammer",
             "rotateY": 0
         }

@@ -571,14 +571,10 @@
     }
   ],
   "shapebytype": {
-    "*-incomplete-north": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 0 },
-    "*-incomplete-east": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 270 },
-    "*-incomplete-south": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 180 },
-    "*-incomplete-west": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 90 },
-    "*-formed-north": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 0 },
-    "*-formed-east": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 270 },
-    "*-formed-south": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 180 },
-    "*-formed-west": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 90 }
+    "*-north": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 0 },
+    "*-east": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 270 },
+    "*-south": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 180 },
+    "*-west": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 90 }
   },
   "shapeInventoryByType": {
     "*": { "base": "block/eaquaaccum/eaquaaccum", "rotateY": 0 }

@@ -396,42 +396,22 @@
   ],
 
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/eblastfurnace/eblastfurnace",
       "rotateY": 0,
       "offsetX": -1
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/eblastfurnace/eblastfurnace",
       "rotateY": 270,
       "offsetZ": -1
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/eblastfurnace/eblastfurnace",
       "rotateY": 180,
       "offsetX": 1
     },
-    "*-incomplete-west": {
-      "base": "block/eblastfurnace/eblastfurnace",
-      "rotateY": 90,
-      "offsetZ": 1
-    },
-    "*-formed-north": {
-      "base": "block/eblastfurnace/eblastfurnace",
-      "rotateY": 0,
-      "offsetX": -1
-    },
-    "*-formed-east": {
-      "base": "block/eblastfurnace/eblastfurnace",
-      "rotateY": 270,
-      "offsetZ": -1
-    },
-    "*-formed-south": {
-      "base": "block/eblastfurnace/eblastfurnace",
-      "rotateY": 180,
-      "offsetX": 1
-    },
-    "*-formed-west": {
+    "*-west": {
       "base": "block/eblastfurnace/eblastfurnace",
       "rotateY": 90,
       "offsetZ": 1
@@ -439,11 +419,7 @@
   },
 
   "shapeInventoryByType": {
-    "*-incomplete-*": {
-      "base": "block/eblastfurnace/eblastfurnace",
-      "rotateY": 0
-    },
-    "*-formed-*": {
+    "*": {
       "base": "block/eblastfurnace/eblastfurnace",
       "rotateY": 0
     }

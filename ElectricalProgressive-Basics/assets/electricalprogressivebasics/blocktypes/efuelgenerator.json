@@ -446,51 +446,19 @@
   },
 
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/fuelgenerator/fuelgenerator",
       "rotateY": 0
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/fuelgenerator/fuelgenerator",
       "rotateY": 270
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/fuelgenerator/fuelgenerator",
       "rotateY": 180
     },
-    "*-incomplete-west": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 90
-    },
-    "*-formed-north": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 0
-    },
-    "*-formed-east": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 270
-    },
-    "*-formed-south": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 180
-    },
-    "*-formed-west": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 90
-    },
-    "*-lit-north": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 0
-    },
-    "*-lit-east": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 270
-    },
-    "*-lit-south": {
-      "base": "block/fuelgenerator/fuelgenerator",
-      "rotateY": 180
-    },
-    "*-lit-west": {
+    "*-west": {
       "base": "block/fuelgenerator/fuelgenerator",
       "rotateY": 90
     }

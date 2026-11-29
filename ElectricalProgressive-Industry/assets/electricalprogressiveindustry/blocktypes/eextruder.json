@@ -799,49 +799,25 @@
     }
   ],
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/eextruder/eextruder",
       "rotateY": 0,
       "offsetX": -1,
       "offsetZ": 1
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/eextruder/eextruder",
       "rotateY": 270,
       "offsetX": -1,
       "offsetZ": -1
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/eextruder/eextruder",
       "rotateY": 180,
       "offsetX": 1,
       "offsetZ": -1
     },
-    "*-incomplete-west": {
-      "base": "block/eextruder/eextruder",
-      "rotateY": 90,
-      "offsetX": 1,
-      "offsetZ": 1
-    },
-    "*-formed-north": {
-      "base": "block/eextruder/eextruder",
-      "rotateY": 0,
-      "offsetX": -1,
-      "offsetZ": 1
-    },
-    "*-formed-east": {
-      "base": "block/eextruder/eextruder",
-      "rotateY": 270,
-      "offsetX": -1,
-      "offsetZ": -1
-    },
-    "*-formed-south": {
-      "base": "block/eextruder/eextruder",
-      "rotateY": 180,
-      "offsetX": 1,
-      "offsetZ": -1
-    },
-    "*-formed-west": {
+    "*-west": {
       "base": "block/eextruder/eextruder",
       "rotateY": 90,
       "offsetX": 1,
@@ -849,11 +825,7 @@
     }
   },
   "shapeInventoryByType": {
-    "*-incomplete-*": {
-      "base": "block/eextruder/eextruder",
-      "rotateY": 0
-    },
-    "*-formed-*": {
+    "*": {
       "base": "block/eextruder/eextruder",
       "rotateY": 0
     }

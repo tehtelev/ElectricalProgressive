@@ -385,35 +385,19 @@
   ],
 
   "shapebytype": {
-    "*-incomplete-north": {
+    "*-north": {
       "base": "block/termogenerator/termogenerator",
       "rotateY": 0
     },
-    "*-incomplete-east": {
+    "*-east": {
       "base": "block/termogenerator/termogenerator",
       "rotateY": 270
     },
-    "*-incomplete-south": {
+    "*-south": {
       "base": "block/termogenerator/termogenerator",
       "rotateY": 180
     },
-    "*-incomplete-west": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 90
-    },
-    "*-formed-north": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 0
-    },
-    "*-formed-east": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 270
-    },
-    "*-formed-south": {
-      "base": "block/termogenerator/termogenerator",
-      "rotateY": 180
-    },
-    "*-formed-west": {
+    "*-west": {
       "base": "block/termogenerator/termogenerator",
       "rotateY": 90
     }
