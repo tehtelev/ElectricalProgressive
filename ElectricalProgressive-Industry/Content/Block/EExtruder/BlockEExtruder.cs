@@ -154,18 +154,7 @@ public class BlockEExtruder : Vintagestory.API.Common.Block, IMultiBlockInteract
         BlockSelection blockSel, EnumItemUseCancelReason cancelReason, Vec3i offset) => true;
 
     public ItemStack MBOnPickBlock(IWorldAccessor world, BlockPos pos, Vec3i offset)
-    {
-        var controllerPos = MachineConstructAccess.GetControllerPos(pos, offset);
-        foreach (var bh in BlockBehaviors)
-        {
-            var h = EnumHandling.PassThrough;
-            var stack = bh.OnPickBlock(world, controllerPos, ref h);
-            if (h != EnumHandling.PassThrough && stack != null)
-                return stack;
-        }
-
-        return OnPickBlock(world, controllerPos);
-    }
+        => MachineConstructAccess.IterateBlockBehaviors(this, world, pos, offset) ?? OnPickBlock(world, MachineConstructAccess.GetControllerPos(pos, offset));
 
     public WorldInteraction[] MBGetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection blockSel,
         IPlayer forPlayer, Vec3i offset)

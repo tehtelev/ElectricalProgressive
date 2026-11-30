@@ -21,18 +21,6 @@ public class BlockEInductionFurnace : BlockEBase, IMultiBlockInteract
         return true;
     }
 
-    public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos)
-    {
-        var newState = Variant["state"] == "burned" ? "burned" : "disabled";
-        var blockCode = CodeWithVariants(new()
-        {
-            { "state", newState },
-            { "side", "north" }
-        });
-
-        return new ItemStack(world.BlockAccessor.GetBlock(blockCode));
-    }
-
     public override void OnLoaded(ICoreAPI api)
     {
         base.OnLoaded(api);
@@ -121,18 +109,7 @@ public class BlockEInductionFurnace : BlockEBase, IMultiBlockInteract
     public bool MBOnBlockInteractCancel(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, EnumItemUseCancelReason cancelReason, Vec3i offset) => true;
 
     public ItemStack MBOnPickBlock(IWorldAccessor world, BlockPos pos, Vec3i offset)
-    {
-        var controllerPos = MachineConstructAccess.GetControllerPos(pos, offset);
-        foreach (var bh in BlockBehaviors)
-        {
-            var handling = EnumHandling.PassThrough;
-            var stack = bh.OnPickBlock(world, controllerPos, ref handling);
-            if (handling != EnumHandling.PassThrough)
-                return stack;
-        }
-
-        return OnPickBlock(world, controllerPos);
-    }
+        => MachineConstructAccess.IterateBlockBehaviors(this, world, pos, offset) ?? OnPickBlock(world, MachineConstructAccess.GetControllerPos(pos, offset));
 
     public WorldInteraction[] MBGetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection blockSel, IPlayer forPlayer, Vec3i offset)
     {
