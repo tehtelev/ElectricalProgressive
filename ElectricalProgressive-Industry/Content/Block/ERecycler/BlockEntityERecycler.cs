@@ -22,7 +22,9 @@ public class BlockEntityERecycler : BlockEntityGenericTypedContainer
     private static Shape? _resultingShape;
     public override string InventoryClassName => "erecycler";
     public RecyclerRecipe CurrentRecipe;
-    private readonly int _maxConsumption;
+    private int _maxConsumption;
+    private float _powerDisplay;
+    private bool _animatorReady;
     private ICoreClientAPI _capi;
     private bool _wasCraftingLastTick;
 
@@ -139,6 +141,8 @@ public class BlockEntityERecycler : BlockEntityGenericTypedContainer
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
+        // В конструкторе Block ещё пустой, иначе шкала считает не те ватты.
+        _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 100);
 
         this._inventory.LateInitialize(
             InventoryClassName + "-" + this.Pos.X.ToString() + "/" + this.Pos.Y.ToString() + "/" + this.Pos.Z.ToString(), api);
@@ -152,10 +156,102 @@ public class BlockEntityERecycler : BlockEntityGenericTypedContainer
             {
                 PrepareAnimUtil(api, InventoryClassName);
                 AnimUtil.InitializeAnimator(InventoryClassName, _mesh, _resultingShape, new Vec3f(0, GetRotation(), 0f));
+                _animatorReady = AnimUtil.animator != null;
             }
 
             _recyclerSound = new AssetLocation("electricalprogressiveindustry:sounds/erecycler/erecycler.ogg");
+            RegisterGameTickListener(UpdatePowerIndicator, 50);
         }
+    }
+
+    private void EnsureAnimatorReady()
+    {
+        if (Api?.Side != EnumAppSide.Client || AnimUtil == null)
+            return;
+
+        if (_animatorReady && AnimUtil.animator != null)
+            return;
+
+        PrepareAnimUtil(Api, InventoryClassName);
+        AnimUtil.InitializeAnimator(InventoryClassName, _mesh, _resultingShape, new Vec3f(0, GetRotation(), 0f));
+        _animatorReady = AnimUtil.animator != null;
+    }
+
+    /// <summary>
+    /// Ползунок Cube240. 0 Вт — низ шкалы, maxConsumption — верх. Как у конденсера.
+    /// </summary>
+    private void UpdatePowerIndicator(float dt)
+    {
+        if (!StructureComplete)
+            return;
+
+        EnsureAnimatorReady();
+        if (AnimUtil?.animator == null)
+            return;
+
+        if (!AnimUtil.activeAnimationsByAnimCode.ContainsKey("power"))
+        {
+            AnimUtil.StartAnimation(new AnimationMetaData
+            {
+                Animation = "power",
+                Code = "power",
+                AnimationSpeed = 0.0001f,
+                EaseInSpeed = 1000f,
+                EaseOutSpeed = 1000f,
+                Weight = 1f,
+                BlendMode = EnumAnimationBlendMode.Add
+            });
+            // Иначе чанк оставляет статичный Cube240 в середине шкалы.
+            MarkDirty(true);
+        }
+
+        var watts = GetBehavior<BEBehaviorERecycler>()?.PowerSetting ?? 0;
+        var ratio = _maxConsumption > 0
+            ? GameMath.Clamp(watts / (float)_maxConsumption, 0f, 1f)
+            : 0f;
+
+        var k = GameMath.Clamp(dt * 8f, 0.05f, 1f);
+        _powerDisplay += (ratio - _powerDisplay) * k;
+        SetAnimFrame("power", _powerDisplay);
+    }
+
+    private void SetAnimFrame(string code, float t)
+    {
+        var anims = AnimUtil?.animator?.Animations;
+        if (anims == null)
+            return;
+
+        foreach (var anim in anims)
+        {
+            var animCode = anim?.Animation?.Code ?? anim?.Animation?.Name;
+            if (!string.Equals(animCode, code, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var frames = anim.Animation.QuantityFrames;
+            anim.CurrentFrame = t >= 0.999f
+                ? Math.Max(frames - 1, 1)
+                : GameMath.Clamp(t, 0f, 1f) * Math.Max(frames - 1, 1);
+            break;
+        }
+    }
+
+    public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
+    {
+        var construct = GetBehavior<MachineConstruct>();
+        if (construct is { IsRenderingBlueprint: true })
+            return base.OnTesselation(mesher, tesselator);
+
+        if (StructureComplete)
+            EnsureAnimatorReady();
+
+        base.OnTesselation(mesher, tesselator);
+
+        // Аниматор рисует всю модель. Статичный меш держит Cube240 в середине шкалы.
+        var anims = AnimUtil?.activeAnimationsByAnimCode;
+        if (anims != null && (anims.ContainsKey("power") || anims.ContainsKey("work-on")))
+            return true;
+
+        return false;
     }
 
     private void PrepareAnimUtil(ICoreAPI api, string cacheDictKey)
@@ -343,7 +439,9 @@ public class BlockEntityERecycler : BlockEntityGenericTypedContainer
             }
 
             StartAnimation();
-            
+            if (Api.Side == EnumAppSide.Client)
+                SpawnShaftWrap();
+
             // Обновляем прогресс из накопленной энергии
             if (CurrentRecipe != null && CurrentRecipe.EnergyOperation > 0)
             {
@@ -445,6 +543,119 @@ public class BlockEntityERecycler : BlockEntityGenericTypedContainer
         {
             Api?.Logger.Error($"Ошибка в обработке крафта: {ex}");
         }
+    }
+
+    /// <summary>
+    /// Крошка на зубцах GrinderGearAxis / GrinderGearAxis2, как у соковыжималки.
+    /// Оси вдоль X, поза north, сумма from родителей /16.
+    /// </summary>
+    private const float GearAxisX0 = 11f / 16f;
+    private const float GearAxisX1 = 24f / 16f;
+    private const float GearAxis1Y = 23f / 16f;
+    private const float GearAxis1Z = 7.9f / 16f;
+    private const float GearAxis2Y = 26f / 16f;
+    private const float GearAxis2Z = 6.9f / 16f;
+    private const float GearRadius = 2.8f / 16f;
+
+    private static readonly SimpleParticleProperties GearWrapParticles = new()
+    {
+        MinVelocity = new Vec3f(0, 0, 0),
+        AddVelocity = new Vec3f(0.01f, 0.01f, 0.01f),
+        addLifeLength = 0.04f,
+        LifeLength = 0.16f,
+        MinQuantity = 0.55f,
+        GravityEffect = 0f,
+        SelfPropelled = true,
+        MinSize = 0.16f,
+        MaxSize = 0.28f,
+        WindAffected = false,
+        WithTerrainCollision = false
+    };
+
+    private void SpawnShaftWrap()
+    {
+        if (Api?.Side != EnumAppSide.Client || _capi == null)
+            return;
+
+        var stack = InputSlot?.Itemstack;
+        if (stack?.Collectible == null || InputSlot.Empty)
+            return;
+
+        SpawnGearWrap(stack, GearAxis1Y, GearAxis1Z, -1f);
+        SpawnGearWrap(stack, GearAxis2Y, GearAxis2Z, 1f);
+    }
+
+    private void SpawnGearWrap(ItemStack stack, float yC, float zC, float spinSign)
+    {
+        var rand = Api.World.Rand;
+        var count = 16 + (RecipeProgress > 0.35f ? 6 : 0);
+        var qty = 0.85f + RecipeProgress * 0.55f;
+        var spin = 0.16f * spinSign;
+        const float xMin = 11.6f / 16f;
+        const float xMax = 23.4f / 16f;
+        const float zMax = 8.4f / 16f;
+
+        for (var i = 0; i < count; i++)
+        {
+            var t = (float)rand.NextDouble();
+            var ang = (float)(rand.NextDouble() * GameMath.TWOPI);
+            var r = GearRadius * (0.9f + 0.08f * (float)rand.NextDouble());
+            var sin = GameMath.Sin(ang);
+            var cos = GameMath.Cos(ang);
+            var lx = GameMath.Clamp(GearAxisX0 + t * (GearAxisX1 - GearAxisX0), xMin, xMax);
+            var ly = yC + sin * r;
+            var lz = Math.Min(zC + cos * r, zMax);
+            var local = RotateLocal(lx, ly, lz);
+
+            GearWrapParticles.MinPos = Pos.ToVec3d().Add(local.X, local.Y, local.Z);
+            GearWrapParticles.AddPos = new Vec3d(0.008, 0.008, 0.008);
+            GearWrapParticles.MinQuantity = qty;
+
+            var vy = -spin * cos - 0.06f * sin;
+            var vz = spin * sin - 0.06f * cos;
+            GearWrapParticles.MinVelocity = RotateVel(0, vy, vz);
+            GearWrapParticles.AddVelocity = new Vec3f(0.012f, 0.012f, 0.012f);
+
+            TintShaftParticles(GearWrapParticles, stack);
+            Api.World.SpawnParticles(GearWrapParticles);
+        }
+    }
+
+    private void TintShaftParticles(SimpleParticleProperties props, ItemStack stack)
+    {
+        var color = 0;
+        if (stack.Class == EnumItemClass.Item && stack.Item != null)
+            color = stack.Item.GetRandomColor(_capi, stack);
+        else if (stack.Block != null)
+            color = stack.Block.GetRandomColor(_capi, stack);
+
+        props.Color = color == 0 ? ColorUtil.WhiteArgb : color;
+    }
+
+    private Vec3d RotateLocal(float lx, float ly, float lz)
+    {
+        var deg = GetRotation();
+        if (Math.Abs(deg) < 0.01f)
+            return new Vec3d(lx, ly, lz);
+
+        var rad = deg * GameMath.DEG2RAD;
+        var ox = lx - 0.5f;
+        var oz = lz - 0.5f;
+        var cos = GameMath.Cos(rad);
+        var sin = GameMath.Sin(rad);
+        return new Vec3d(0.5f + ox * cos + oz * sin, ly, 0.5f + -ox * sin + oz * cos);
+    }
+
+    private Vec3f RotateVel(float vx, float vy, float vz)
+    {
+        var deg = GetRotation();
+        if (Math.Abs(deg) < 0.01f)
+            return new Vec3f(vx, vy, vz);
+
+        var rad = deg * GameMath.DEG2RAD;
+        var cos = GameMath.Cos(rad);
+        var sin = GameMath.Sin(rad);
+        return new Vec3f(vx * cos + vz * sin, vy, -vx * sin + vz * cos);
     }
 
     private void StartAnimation()

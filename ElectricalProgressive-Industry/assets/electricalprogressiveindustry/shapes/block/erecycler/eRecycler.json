@@ -6404,7 +6404,6 @@
 					"elements": {
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"Cube86": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
@@ -6429,8 +6428,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 2.0, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6445,8 +6443,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6461,8 +6458,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 3.0, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6477,8 +6473,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6493,8 +6488,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 5.0, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6509,8 +6503,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 2.0, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6525,8 +6518,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 5.3, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6541,8 +6533,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 2.0, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6557,8 +6548,7 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 3.6, "offsetZ": 0.0 }
+						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
 				{
@@ -6574,9 +6564,29 @@
 						"button-off-G4": { "offsetX": 0.0, "offsetY": -0.1, "offsetZ": 0.0 },
 						"Cube50": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"Cube100": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"GrinderGearAxis": { "rotationX": -360.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"GrinderGearAxis2": { "rotationX": 360.0, "rotationY": 0.0, "rotationZ": 0.0 }
+					}
+				}
+			]
+		},
+		{
+			"name": "power",
+			"code": "power",
+			"quantityframes": 11,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Hold",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Cube240": { "offsetX": 0.0, "offsetY": -5.4, "offsetZ": 0.0 }
+					}
+				},
+				{
+					"frame": 10,
+					"elements": {
+						"Cube240": { "offsetX": 0.0, "offsetY": 5.4, "offsetZ": 0.0 }
 					}
 				}
 			]
