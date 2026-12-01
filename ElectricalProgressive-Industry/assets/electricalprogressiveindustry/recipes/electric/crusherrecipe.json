@@ -1252,5 +1252,203 @@
       { "type": "item", "code": "game:metalbit-gold", "stackSize": 1, "chance": 0.01 },
       { "type": "item", "code": "game:metalbit-cupronickel", "stackSize": 2, "chance": 0.01 }
     ]
+  },
+  {
+    "code": "grind_grain_spelt",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:grain-spelt", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:flour-spelt", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_grain_rice",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:grain-rice", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:flour-rice", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_grain_flax",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:grain-flax", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:flour-flax", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_grain_rye",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:grain-rye", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:flour-rye", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_grain_amaranth",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:grain-amaranth", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:flour-amaranth", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_grain_sunflower",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:grain-sunflower", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:flour-sunflower", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_cassava",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:rawcassava-dried", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:flour-cassava", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_charcoal",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:charcoal", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-charcoal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_bone",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:bone", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_bone_tiny",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:bone-tiny", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_bone_fish",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:bone-fish", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_antler_09",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-09", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 4 }]
+  },
+  {
+    "code": "grind_antler_08",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-08", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 3 }]
+  },
+  {
+    "code": "grind_antler_07",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-07", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 2 }]
+  },
+  {
+    "code": "grind_antler_06",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-06", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 2 }]
+  },
+  {
+    "code": "grind_antler_05",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-05", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 2 }]
+  },
+  {
+    "code": "grind_antler_04",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-04", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_antler_03",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-03", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_antler_02",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-02", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_antler_01",
+    "energyOperation": 1200,
+    "ingredients": [{ "type": "item", "code": "game:antler-*-01", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:bonemeal", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_flint",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:calcined-flint", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-flint", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_sylvite",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:ore-sylvite", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-sylvite", "stackSize": 2 }]
+  },
+  {
+    "code": "grind_borax",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:ore-borax", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-borax", "stackSize": 2 }]
+  },
+  {
+    "code": "grind_sulfur",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:ore-sulfur", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-sulfur", "stackSize": 2 }]
+  },
+  {
+    "code": "grind_halite",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:stone-halite", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:salt", "stackSize": 2 }]
+  },
+  {
+    "code": "grind_crushed_iron",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:crushed-iron", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-iron-oxide", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_crushed_lapis",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:crushed-lapislazuli", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-lapislazuli", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_crushed_alum",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:crushed-alum", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-alum", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_crushed_cinnabar",
+    "energyOperation": 2000,
+    "ingredients": [{ "type": "item", "code": "game:crushed-cinnabar", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:powder-cinnabar", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_limestone",
+    "energyOperation": 2500,
+    "ingredients": [{ "type": "item", "code": "game:stone-limestone", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:lime", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_chalk",
+    "energyOperation": 2500,
+    "ingredients": [{ "type": "item", "code": "game:stone-chalk", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:lime", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_marble",
+    "energyOperation": 2500,
+    "ingredients": [{ "type": "item", "code": "game:stone-*marble", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:lime", "stackSize": 1 }]
+  },
+  {
+    "code": "grind_seashell",
+    "energyOperation": 2500,
+    "ingredients": [{ "type": "block", "code": "game:seashell-*", "quantity": 1 }],
+    "outputs": [{ "type": "item", "code": "game:lime", "stackSize": 2 }]
   }
 ]
