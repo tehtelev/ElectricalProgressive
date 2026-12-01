@@ -43,25 +43,28 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
 
 
     // === НАСТРОЙКИ КОНДЕНСАЦИИ ===
-    private readonly int _maxConsumption;
+    private int _maxConsumption = 80;
     private ICoreClientAPI _capi;
     private bool _wasCondensingLastTick;
+    private float _powerDisplay;
     public float PumpProgress { get; private set; }
 
     // НАКОПЛЕНИЕ ДРОБНОЙ ЧАСТИ ВОДЫ
     private float _pendingWaterFraction = 0f;
 
-    // === КЛИМАТИЧЕСКИЕ ДАННЫЕ ===
-    private float _currentRainfall = 0.5f;
-    private long _lastClimateCheck = 0;
-    private const int CLIMATE_CHECK_INTERVAL_MS = 30000;
+    // Текущая сила осадков (дождь и снег), 0 в ясную погоду.
+    private float _currentRainfall;
+    private long _lastClimateCheck;
+    private const int CLIMATE_CHECK_INTERVAL_MS = 2000;
+    private WeatherSystemBase? _weather;
+    private readonly Vec3d _weatherPos = new();
 
     // === КОНСТАНТЫ КОНДЕНСАЦИИ ===
     private const float BASE_EFFICIENCY = 0.00333f; // литров на 1 Дж (150 Вт * 1с = 0.5 л)
 
     // === ЗВУК ===
     private ILoadedSound _pumpSound;
-    private AssetLocation _pumpSoundLocation = new AssetLocation("sounds/machine/pump.ogg");
+    private AssetLocation _pumpSoundLocation = new AssetLocation("electricalprogressiveindustry:sounds/eaquaaccum/condenser.ogg");
 
     // === АНИМАЦИЯ ===
     private BlockEntityAnimationUtil AnimUtil => GetBehavior<BEBehaviorAnimatable>()?.animUtil;
@@ -122,7 +125,6 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
 
     public BlockEntityEAquaAccum()
     {
-        _maxConsumption = MyMiniLib.GetAttributeInt(this.Block, "maxConsumption", 150);
         this._inventory = new InventoryEAquaAccum();
         this._inventory.SlotModified += OnSlotModified;
     }
@@ -130,6 +132,9 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
     public override void Initialize(ICoreAPI api)
     {
         base.Initialize(api);
+        // В конструкторе Block ещё пустой, GetAttributeInt отдавал запасные 150.
+        // Шкала тогда доходила только до серой половины при реальных 80 Вт.
+        _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 80);
 
         this._inventory.LateInitialize("ewaterpump-" + Pos, api);
         (_inventory as InventoryEAquaAccum)?.SetBlockPos(Pos);
@@ -240,28 +245,66 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
 
         long now = Api.World.ElapsedMilliseconds;
         if (now - _lastClimateCheck < CLIMATE_CHECK_INTERVAL_MS) return;
+        _lastClimateCheck = now;
 
         try
         {
-            var climate = Api.World.BlockAccessor.GetClimateAt(Pos, EnumGetClimateMode.WorldGenValues);
-            
-            if (climate != null)
-            {
-                _currentRainfall = GameMath.Clamp(climate.Rainfall, 0.1f, 1.0f);
-            }
+            _weather ??= Api.ModLoader.GetModSystem<WeatherSystemBase>();
+            if (_weather == null)
+                return;
+
+            // Сила погоды в этой точке: дождь и снег приходят одним числом.
+            _weatherPos.Set(Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5);
+            var precip = (float)_weather.GetPrecipitation(_weatherPos);
+            _currentRainfall = GameMath.Clamp(precip, 0f, 1f);
         }
-        catch 
+        catch
         {
-            _currentRainfall = 0.5f;
+            // Система погоды ещё не готова — оставляем прошлое значение.
         }
-        
-        _lastClimateCheck = now;
+    }
+
+    private float TickShare()
+    {
+        int speed = Math.Max(1, global::ElectricalProgressive.ElectricalProgressive.speedOfElectricity);
+        return Math.Min(1f, 0.1f * speed);
     }
 
     private float GetCurrentRainfallFactor()
     {
-        // Возвращает фактор осадков от 0.3 до 1.0
-        return 0.3f + (_currentRainfall * 0.7f);
+        // Ясная погода на полном потреблении даёт 0.1 л/с. В бурю множитель 1.
+        const float minClearLitres = 0.1f;
+        float fullStorm = BASE_EFFICIENCY * _maxConsumption * TickShare();
+        float clear = fullStorm > 0.0001f
+            ? GameMath.Clamp(minClearLitres / fullStorm, 0f, 1f)
+            : 1f;
+        return clear + _currentRainfall * (1f - clear);
+    }
+
+    public float CurrentPrecipitation => _currentRainfall;
+
+    public int MaxConsumption => _maxConsumption;
+
+    /// <summary>
+    /// Литры в секунду с учётом погоды, отдачи и потолка тика сети.
+    /// </summary>
+    public float GetCurrentCondensationRate()
+    {
+        var watts = PowerBehavior?.PowerSetting ?? 0;
+        if (watts <= 0 || _maxConsumption <= 0)
+            return 0f;
+
+        float nominal = BASE_EFFICIENCY * GetCurrentRainfallFactor() * GetCurrentEfficiencyFactor() * watts;
+        return nominal * TickShare();
+    }
+
+    public static string PrecipitationLangKey(float precip)
+    {
+        if (precip < 0.05f) return "electricalprogressiveindustry:eaquaaccum-weather-clear";
+        if (precip < 0.3f) return "electricalprogressiveindustry:eaquaaccum-weather-light";
+        if (precip < 0.6f) return "electricalprogressiveindustry:eaquaaccum-weather-moderate";
+        if (precip < 0.85f) return "electricalprogressiveindustry:eaquaaccum-weather-heavy";
+        return "electricalprogressiveindustry:eaquaaccum-weather-storm";
     }
 
     private float GetCurrentEfficiencyFactor()
@@ -496,7 +539,7 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
             ShouldLoop = true,
             Position = this.Pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
             DisposeOnFinish = false,
-            Volume = 0.3f,
+            Volume = 0.6f,
             Range = 16f
         });
 
@@ -567,6 +610,67 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
         }
 
         _wasCondensingLastTick = isCondensingNow;
+
+        if (Api.Side == EnumAppSide.Client)
+            UpdatePowerIndicator(dt);
+    }
+
+    /// <summary>
+    /// Ползунок Cube240 на правой шкале бочки. 0 Вт — низ, maxConsumption — верх.
+    /// </summary>
+    private void UpdatePowerIndicator(float dt)
+    {
+        if (!IsFormed)
+            return;
+
+        EnsureAnimatorReady();
+        if (AnimUtil?.animator == null)
+            return;
+
+        if (!AnimUtil.activeAnimationsByAnimCode.ContainsKey("power"))
+        {
+            AnimUtil.StartAnimation(new AnimationMetaData
+            {
+                Animation = "power",
+                Code = "power",
+                AnimationSpeed = 0.0001f,
+                EaseInSpeed = 1000f,
+                EaseOutSpeed = 1000f,
+                Weight = 1f,
+                BlendMode = EnumAnimationBlendMode.Add
+            });
+            // Иначе чанк оставляет статичный Cube240 в середине шкалы.
+            MarkDirty(true);
+        }
+
+        var watts = PowerBehavior?.PowerSetting ?? 0;
+        var ratio = _maxConsumption > 0
+            ? GameMath.Clamp(watts / (float)_maxConsumption, 0f, 1f)
+            : 0f;
+
+        var k = GameMath.Clamp(dt * 8f, 0.05f, 1f);
+        _powerDisplay += (ratio - _powerDisplay) * k;
+        SetAnimFrame("power", _powerDisplay);
+    }
+
+    private void SetAnimFrame(string code, float t)
+    {
+        var anims = AnimUtil?.animator?.Animations;
+        if (anims == null)
+            return;
+
+        foreach (var anim in anims)
+        {
+            var animCode = anim?.Animation?.Code ?? anim?.Animation?.Name;
+            if (!string.Equals(animCode, code, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var frames = anim.Animation.QuantityFrames;
+            anim.CurrentFrame = t >= 0.999f
+                ? Math.Max(frames - 1, 1)
+                : GameMath.Clamp(t, 0f, 1f) * Math.Max(frames - 1, 1);
+            break;
+        }
     }
 
     public override bool OnPlayerRightClick(IPlayer byPlayer, BlockSelection blockSel)
@@ -633,13 +737,14 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
 
         base.OnTesselation(mesher, tesselator);
 
-        if (AnimUtil?.activeAnimationsByAnimCode == null ||
-            !AnimUtil.activeAnimationsByAnimCode.ContainsKey("work-on"))
-        {
-            return false;
-        }
+        // Аниматор рисует всю модель. Статичный меш держит Cube240 в позе сборки
+        // (середина шкалы). Пока клип power жив, базовый меш не добавляем —
+        // иначе при отключении тока рядом с падающей стрелкой появляется вторая.
+        var anims = AnimUtil?.activeAnimationsByAnimCode;
+        if (anims != null && (anims.ContainsKey("power") || anims.ContainsKey("work-on")))
+            return true;
 
-        return true;
+        return false;
     }
 
     public override void GetBlockInfo(IPlayer forPlayer, StringBuilder dsc)
@@ -654,43 +759,38 @@ public class BlockEntityEAquaAccum : BlockEntityGenericTypedContainer
         switch (status)
         {
             case CondensationStatus.Condensing:
-                dsc.AppendLine(Lang.Get("Status: Condensing water"));
+                dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-status-condensing"));
                 break;
             case CondensationStatus.NoPower:
-                dsc.AppendLine(Lang.Get("Status: No power"));
+                dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-status-nopower"));
                 break;
             case CondensationStatus.TankFull:
-                dsc.AppendLine(Lang.Get("Status: Tank full"));
+                dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-status-full"));
                 break;
         }
 
-        dsc.AppendLine(Lang.Get("Water: {0:0.##}/{1} L", LiquidAmount, LiquidCapacity));
+        dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-water",
+            LiquidAmount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture),
+            LiquidCapacity.ToString("0", System.Globalization.CultureInfo.InvariantCulture)));
 
         if (PowerBehavior != null)
         {
-            dsc.AppendLine(Lang.Get("Power: {0}/{1} W", PowerBehavior.PowerSetting, _maxConsumption));
+            dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-power", PowerBehavior.PowerSetting, _maxConsumption));
 
             if (status == CondensationStatus.Condensing)
             {
-                float rainfallFactor = GetCurrentRainfallFactor();
-                float efficiencyFactor = GetCurrentEfficiencyFactor();
-                float currentRate = BASE_EFFICIENCY * rainfallFactor * efficiencyFactor * PowerBehavior.PowerSetting;
-                dsc.AppendLine(Lang.Get("Condensation rate: {0:0.##} L/s", currentRate));
-                
-                string rainfallText = _currentRainfall switch
-                {
-                    < 0.2f => "Very dry (desert)",
-                    < 0.4f => "Dry",
-                    < 0.6f => "Moderate",
-                    < 0.8f => "Wet",
-                    _ => "Very wet (rainforest)"
-                };
-                dsc.AppendLine(Lang.Get("Rainfall: {0} ({1:0}%)", rainfallText, _currentRainfall * 100));
+                float currentRate = GetCurrentCondensationRate();
+                dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-rate",
+                    currentRate.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)));
+                dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-weather",
+                    Lang.Get(PrecipitationLangKey(_currentRainfall)),
+                    (_currentRainfall * 100f).ToString("0", System.Globalization.CultureInfo.InvariantCulture)));
 
-                if (LiquidAmount < LiquidCapacity)
+                if (currentRate > 0.0001f && LiquidAmount < LiquidCapacity)
                 {
                     float timeToFill = (LiquidCapacity - LiquidAmount) / currentRate;
-                    dsc.AppendLine(Lang.Get("Time to fill: {0:0.#}s", timeToFill));
+                    dsc.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-fill",
+                        timeToFill.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture)));
                 }
             }
         }

@@ -64,30 +64,11 @@ public class GuiDialogEAquaAccum : GuiDialogBlockEntity
         
         var powerBehavior = _beWaterPump.PowerBehavior;
         if (powerBehavior != null)
-        {
             _powerSetting = powerBehavior.PowerSetting;
-            
-            var field = powerBehavior.GetType().GetField("_maxConsumption", 
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            if (field != null)
-            {
-                _maxConsumption = (int)field.GetValue(powerBehavior);
-            }
-        }
-        
-        var rainfallField = _beWaterPump.GetType().GetField("_currentRainfall",
-            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (rainfallField != null)
-        {
-            _rainfall = (float)rainfallField.GetValue(_beWaterPump);
-        }
-        
-        var method = _beWaterPump.GetType().GetMethod("GetCurrentCondensationRate",
-            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-        if (method != null)
-        {
-            _condensationRate = (float)method.Invoke(_beWaterPump, null);
-        }
+
+        _maxConsumption = _beWaterPump.MaxConsumption;
+        _rainfall = _beWaterPump.CurrentPrecipitation;
+        _condensationRate = _beWaterPump.GetCurrentCondensationRate();
     }
 
     public void OnInventorySlotModified(int slotid)
@@ -101,12 +82,12 @@ public class GuiDialogEAquaAccum : GuiDialogBlockEntity
         if (itemSlot != null && itemSlot.Inventory == this.Inventory)
             this._capi.Input.TriggerOnMouseLeaveSlot(itemSlot);
 
-        var waterLevelBounds = ElementBounds.Fixed(250, 40, 40, 150);
-        var statusBounds = ElementBounds.Fixed(10, 40, 200, 155);
+        var waterLevelBounds = ElementBounds.Fixed(300, 40, 40, 150);
+        var statusBounds = ElementBounds.Fixed(10, 40, 270, 155);
         var bounds4 = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
         bounds4.BothSizing = ElementSizing.FitToChildren;
         
-        bounds4.WithChildren(ElementBounds.Fixed(0, 0, 300, 200));
+        bounds4.WithChildren(ElementBounds.Fixed(0, 0, 360, 210));
 
         var bounds5 = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.RightMiddle)
             .WithFixedAlignmentOffset(-GuiStyle.DialogToScreenPadding, 0.0);
@@ -120,7 +101,7 @@ public class GuiDialogEAquaAccum : GuiDialogBlockEntity
             .AddDialogTitleBar(this.DialogTitle, new Action(this.OnTitleBarClose))
             .BeginChildElements(bounds4)
             .AddDynamicCustomDraw(statusBounds, new DrawDelegateWithBounds(this.OnStatusBackgroundDraw), "statusBackground")
-            .AddDynamicText("", outputFont, ElementBounds.Fixed(15, 45, 190, 145), "statusText")
+            .AddDynamicText("", outputFont, ElementBounds.Fixed(18, 48, 260, 145), "statusText")
             .AddInset(waterLevelBounds.ForkBoundingParent(2, 2, 2, 2), 2)
             .AddDynamicCustomDraw(waterLevelBounds, new DrawDelegateWithBounds(this.OnWaterDraw), "waterDrawer")
             .EndChildElements()
@@ -146,24 +127,19 @@ public class GuiDialogEAquaAccum : GuiDialogBlockEntity
     
     private string GetFormattedStatusText()
     {
-        string statusText = GetStatusText(_status);
-        string powerText = $"Power: {_powerSetting}/{_maxConsumption} W";
-        
-        System.Text.StringBuilder sb = new System.Text.StringBuilder();
-        sb.AppendLine(statusText);
-        sb.AppendLine(powerText);
-        
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine(GetStatusText(_status));
+        sb.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-power", _powerSetting, _maxConsumption));
+
         if (_status == BlockEntityEAquaAccum.CondensationStatus.Condensing)
         {
-            string rateText = $"Rate: {_condensationRate:0.##} L/s";
-            string rainfallText = GetRainfallText(_rainfall);
-            string rainfallValueText = $"Rainfall: {rainfallText} ({_rainfall * 100:0}%)";
-            sb.AppendLine(rateText);
-            sb.AppendLine(rainfallValueText);
+            sb.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-rate", Num(_condensationRate, "0.00")));
+            sb.AppendLine(Lang.Get("electricalprogressiveindustry:eaquaaccum-weather",
+                Lang.Get(BlockEntityEAquaAccum.PrecipitationLangKey(_rainfall)),
+                Num(_rainfall * 100f, "0")));
         }
-        
-        string tankText = $"Tank: {_waterAmount:0.##}/{_capacity} L";
-        sb.Append(tankText);
+
+        sb.Append(Lang.Get("electricalprogressiveindustry:eaquaaccum-tank", Num(_waterAmount, "0.00"), Num(_capacity, "0")));
         
         return sb.ToString();
     }
@@ -194,12 +170,7 @@ public class GuiDialogEAquaAccum : GuiDialogBlockEntity
         
         long currentTime = _capi.ElapsedMilliseconds;
         
-        if ((currentTime - _lastUpdateTime >= UPDATE_INTERVAL_MS || _needsTextUpdate) && _status != BlockEntityEAquaAccum.CondensationStatus.Condensing)
-        {
-            UpdateStatusText();
-            _lastUpdateTime = currentTime;
-        }
-        else if (_needsTextUpdate)
+        if (currentTime - _lastUpdateTime >= UPDATE_INTERVAL_MS || _needsTextUpdate)
         {
             UpdateStatusText();
             _lastUpdateTime = currentTime;
@@ -212,30 +183,21 @@ public class GuiDialogEAquaAccum : GuiDialogBlockEntity
         }
     }
     
-    private string GetRainfallText(float rainfall)
-    {
-        return rainfall switch
-        {
-            < 0.2f => "Very dry",
-            < 0.4f => "Dry",
-            < 0.6f => "Moderate",
-            < 0.8f => "Wet",
-            _ => "Very wet"
-        };
-    }
+    private static string Num(float value, string format)
+        => value.ToString(format, System.Globalization.CultureInfo.InvariantCulture);
 
     private string GetStatusText(BlockEntityEAquaAccum.CondensationStatus status)
     {
         switch (status)
         {
             case BlockEntityEAquaAccum.CondensationStatus.Condensing:
-                return "► Condensing water...";
+                return Lang.Get("electricalprogressiveindustry:eaquaaccum-status-condensing");
             case BlockEntityEAquaAccum.CondensationStatus.NoPower:
-                return "⚠ No power";
+                return Lang.Get("electricalprogressiveindustry:eaquaaccum-status-nopower");
             case BlockEntityEAquaAccum.CondensationStatus.TankFull:
-                return "■ Tank full";
+                return Lang.Get("electricalprogressiveindustry:eaquaaccum-status-full");
             default:
-                return "○ Idle";
+                return Lang.Get("electricalprogressiveindustry:eaquaaccum-status-idle");
         }
     }
 
