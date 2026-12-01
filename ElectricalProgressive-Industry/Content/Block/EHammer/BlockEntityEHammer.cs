@@ -1461,8 +1461,8 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             return true;
         }
 
-        // Двигать нечего. Следующий слиток или пластину не засыпаем пачкой:
-        // выше 6 слоёв клетка не существует, и лишние воксели раньше пропадали.
+        // Двигать нечего, а рецепту ещё нужен металл. Следующий слиток
+        // кладём формой на свободные клетки сетки, чтобы он был виден.
         if (!_work.HasEmptyRequired(recipe))
             return false;
 
@@ -1471,10 +1471,28 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             if (!InputIsWorkMetal())
                 return false;
 
-            var added = HammerSmithing.VoxelCount(InputSlot.Itemstack);
+            var source = InputSlot.Itemstack;
+            var before = _work.WorkLeft(recipe);
             ConsumeOneIngot();
-            _work.IngotReserve = added;
+            var unfit = _work.PlaceSupply(
+                Api,
+                HammerSmithing.WorkMetal(source),
+                HammerSmithing.IsPlate(source),
+                source.Collectible as ItemIronBloom);
+            _work.IngotReserve = unfit;
+            var after = _work.WorkLeft(recipe);
+            if (after > before)
+                _work.InitialWork += after - before;
             _workTemperature = Math.Max(_workTemperature, GetInputTemperature());
+
+            if (unfit == 0)
+            {
+                if (_work.Matches(recipe))
+                    FinishWorkpiece(recipe);
+                else
+                    PublishSmithingProgress(recipe);
+                return true;
+            }
         }
 
         if (!_work.PlaceOneRequired(recipe))

@@ -168,4 +168,85 @@ public static class HammerSmithing
 
         return output.Domain + ":" + path;
     }
+
+    /// <summary>
+    /// Энергия ковки и кусочки, которые вернутся в конце.
+    /// Нагрев до 900° сюда не входит: он зависит от температуры заготовки.
+    /// </summary>
+    public static void CraftCost(ICoreAPI api, SmithingRecipe recipe, ItemStack input, out int energy, out int bits)
+    {
+        energy = 0;
+        bits = 0;
+        if (api == null || recipe?.Voxels == null || input?.Collectible == null)
+            return;
+
+        var metal = WorkMetal(input);
+        var work = new HammerWorkpiece();
+        work.Begin(api, metal, recipe, IsPlate(input), input.Collectible as ItemIronBloom);
+
+        var ymax = HammerWorkpiece.AnvilHeight(recipe);
+        var xLim = Math.Min(16, recipe.Voxels.GetLength(0));
+        var zLim = Math.Min(16, recipe.Voxels.GetLength(2));
+        var slag = 0;
+        var metalCount = 0;
+        var metalInPlace = 0;
+        var required = 0;
+
+        for (var x = 0; x < 16; x++)
+        {
+            for (var y = 0; y < 6; y++)
+            {
+                for (var z = 0; z < 16; z++)
+                {
+                    var mat = work.Voxels[x, y, z];
+                    if (mat == (byte)EnumVoxelMaterial.Slag)
+                        slag++;
+                    if (mat == (byte)EnumVoxelMaterial.Metal)
+                        metalCount++;
+
+                    var inRecipe = x < xLim && z < zLim && y < ymax && recipe.Voxels[x, y, z];
+                    if (!inRecipe)
+                        continue;
+
+                    required++;
+                    if (mat == (byte)EnumVoxelMaterial.Metal)
+                        metalInPlace++;
+                }
+            }
+        }
+
+        var spare = metalCount - metalInPlace;
+        var needed = Math.Max(0, required - metalCount);
+        // Постановка заготовки уже тратит один удар. Если она сразу совпала,
+        // следующий заход только забирает изделие и тоже стоит удар.
+        var ticks = work.Matches(recipe) ? 2 : 1 + slag + spare + needed;
+        energy = ticks * BlockEntityEHammer.EnergyPerHit;
+
+        var perPiece = VoxelCount(input);
+        var extraPieces = needed == 0 ? 0 : (needed + perPiece - 1) / perPiece;
+        var leftover = metalCount + extraPieces * perPiece - required;
+        if (leftover < 0)
+            leftover = 0;
+
+        bits = leftover * BitsPerIngot / VoxelsPerIngot;
+    }
+
+    /// <summary>
+    /// Кусочки того же металла. У пузырчатой стали это кусочки стали.
+    /// </summary>
+    public static ItemStack? MakeBits(IWorldAccessor world, ItemStack source, int count)
+    {
+        if (world == null || source?.Collectible == null || count <= 0)
+            return null;
+
+        var metal = WorkMetal(source);
+        if (metal.Equals("blistersteel", StringComparison.OrdinalIgnoreCase))
+            metal = "steel";
+
+        var item = world.GetItem(new AssetLocation("game:metalbit-" + metal));
+        if (item == null || item.IsMissing)
+            return null;
+
+        return new ItemStack(item, count);
+    }
 }

@@ -1,4 +1,5 @@
 using Cairo;
+using ElectricalProgressive.Content.Block.EHammer;
 using ElectricalProgressive.RecipeSystem;
 using ElectricalProgressive.RecipeSystem.Recipe;
 using HarmonyLib;
@@ -105,7 +106,15 @@ public class HandbookPatch
 
             if (machine.Value != default)
             {
-                if (machine.Value.recipes != null)
+                if (machine.Key == "ehammer-")
+                {
+                    AddMachineInfo(components, capi, machine.Value.code,
+                        GetCachedTranslation("electricalprogressive:produced-in"),
+                        openDetailPageFor,
+                        ref haveText);
+                    AddHammerSmithingRows(components, capi, null, openDetailPageFor);
+                }
+                else if (machine.Value.recipes != null)
                 {
                     AddMachineInfo(components, capi, machine.Value.code,
                         GetCachedTranslation("electricalprogressive:produced-in"),
@@ -118,7 +127,8 @@ public class HandbookPatch
             {
                 foreach (var m in ElectricalProgressiveRecipeManager.machines)
                 {
-                    if (m.Value.recipes == null)
+                    // Старые энергетические рецепты молота не показывают ковку.
+                    if (m.Key == "ehammer-" || m.Value.recipes == null)
                         continue;
 
                     var relevantRecipes = m.Value.recipes
@@ -134,7 +144,249 @@ public class HandbookPatch
                         AddRecipes(components, capi, relevantRecipes, openDetailPageFor);
                     }
                 }
+
+                AddHammerSmithingForItem(components, capi, stack, openDetailPageFor, ref haveText);
             }
+        }
+
+        private sealed class HammerHandbookRow
+        {
+            public string Key;
+            public int Energy;
+            public int Bits;
+            public ItemStack[] Inputs;
+            public ItemStack[] Outputs;
+            public ItemStack[] BitsBack;
+        }
+
+        private static List<HammerHandbookRow> _hammerRows;
+
+        /// <summary>
+        /// Строки справочника автомолота: изделия наковальни, а не старый
+        /// рецепт «2 слитка → пластина». Металлы одного изделия листаются вместе.
+        /// </summary>
+        private static List<HammerHandbookRow> HammerHandbookRows(ICoreClientAPI capi)
+        {
+            if (_hammerRows != null)
+                return _hammerRows;
+
+            var all = capi.GetSmithingRecipes();
+            if (all == null)
+                return [];
+
+            var groups = new Dictionary<string, (int energy, int bits, List<(ItemStack input, ItemStack output, ItemStack? bits)> list)>();
+            foreach (var recipe in all)
+            {
+                if (!HammerHandbookUses(recipe))
+                    continue;
+
+                var output = recipe.Output?.ResolvedItemstack;
+                var input = recipe.Ingredient?.ResolvedItemStack;
+                if (output?.Collectible?.Code == null || input?.Collectible?.Code == null)
+                    continue;
+                if (output.Collectible.IsMissing || input.Collectible.IsMissing)
+                    continue;
+
+                var product = HammerSmithing.ProductKey(recipe);
+                if (string.IsNullOrEmpty(product))
+                    continue;
+
+                HammerSmithing.CraftCost(capi, recipe, input, out var energy, out var bits);
+                var inputCount = HammerInputCount(recipe);
+                var key = product + "#" + output.StackSize + "#" + inputCount + "#" + energy + "#" + bits;
+                var inStack = input.Clone();
+                inStack.StackSize = inputCount;
+                var outStack = output.Clone();
+
+                if (!groups.TryGetValue(key, out var group))
+                {
+                    group = (energy, bits, []);
+                    groups[key] = group;
+                }
+
+                var list = group.list;
+
+                if (list.Any(p =>
+                        p.input.Collectible.Code.Equals(inStack.Collectible.Code) &&
+                        p.output.Collectible.Code.Equals(outStack.Collectible.Code) &&
+                        p.output.StackSize == outStack.StackSize))
+                    continue;
+
+                var bitStack = bits > 0 ? HammerSmithing.MakeBits(capi.World, inStack, bits) : null;
+                list.Add((inStack, outStack, bitStack));
+            }
+
+            if (groups.Count == 0)
+                return [];
+
+            var rows = new List<HammerHandbookRow>(groups.Count);
+            foreach (var pair in groups)
+            {
+                var ordered = pair.Value.list
+                    .OrderBy(p => p.input.Collectible.Code.ToString(), StringComparer.Ordinal)
+                    .ToList();
+                var bitStacks = ordered.Select(p => p.bits).Where(b => b != null).ToArray();
+                rows.Add(new HammerHandbookRow
+                {
+                    Key = "ehammer-" + pair.Key,
+                    Energy = pair.Value.energy,
+                    Bits = pair.Value.bits,
+                    Inputs = ordered.Select(p => p.input).ToArray(),
+                    Outputs = ordered.Select(p => p.output).ToArray(),
+                    BitsBack = bitStacks.Length == ordered.Count ? bitStacks : null
+                });
+            }
+
+            rows.Sort((a, b) => string.Compare(
+                a.Outputs[0].GetName(),
+                b.Outputs[0].GetName(),
+                StringComparison.CurrentCultureIgnoreCase));
+            _hammerRows = rows;
+            return rows;
+        }
+
+        private static bool HammerHandbookUses(SmithingRecipe recipe)
+        {
+            var path = recipe?.Ingredient?.Code?.Path
+                       ?? recipe?.Ingredient?.ResolvedItemStack?.Collectible?.Code?.Path;
+            if (string.IsNullOrEmpty(path))
+                return false;
+
+            return path.StartsWith("ingot", StringComparison.OrdinalIgnoreCase) ||
+                   path.Equals("ironbloom", StringComparison.OrdinalIgnoreCase) ||
+                   path.StartsWith("ironbloom-", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static int HammerInputCount(SmithingRecipe recipe)
+        {
+            var path = recipe.Ingredient?.Code?.Path
+                       ?? recipe.Ingredient?.ResolvedItemStack?.Collectible?.Code?.Path;
+            if (string.IsNullOrEmpty(path) ||
+                !path.StartsWith("ingot", StringComparison.OrdinalIgnoreCase))
+                return 1;
+
+            var voxels = HammerSmithing.CountRecipeVoxels(recipe);
+            if (voxels <= 0)
+                return 1;
+
+            return Math.Max(1,
+                (voxels + HammerSmithing.VoxelsPerIngot - 1) / HammerSmithing.VoxelsPerIngot);
+        }
+
+        private static bool HammerRowContains(HammerHandbookRow row, ItemStack stack)
+        {
+            var code = stack?.Collectible?.Code;
+            if (code == null)
+                return false;
+
+            foreach (var input in row.Inputs)
+            {
+                if (input?.Collectible?.Code != null && input.Collectible.Code.Equals(code))
+                    return true;
+            }
+
+            foreach (var output in row.Outputs)
+            {
+                if (output?.Collectible?.Code != null && output.Collectible.Code.Equals(code))
+                    return true;
+            }
+
+            if (row.BitsBack != null)
+            {
+                foreach (var bit in row.BitsBack)
+                {
+                    if (bit?.Collectible?.Code != null && bit.Collectible.Code.Equals(code))
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void AddHammerSmithingForItem(
+            List<RichTextComponentBase> components,
+            ICoreClientAPI capi,
+            ItemStack stack,
+            ActionConsumable<string> openDetailPageFor,
+            ref bool haveText)
+        {
+            var matched = HammerHandbookRows(capi)
+                .Where(row => HammerRowContains(row, stack))
+                .ToList();
+            if (matched.Count == 0)
+                return;
+
+            AddMachineInfo(components, capi, "electricalprogressiveindustry:ehammer-incomplete-north",
+                GetCachedTranslation("electricalprogressive:produced-in"),
+                openDetailPageFor,
+                ref haveText);
+            AddHammerSmithingRows(components, capi, matched, openDetailPageFor);
+        }
+
+        private static void AddHammerSmithingRows(
+            List<RichTextComponentBase> components,
+            ICoreClientAPI capi,
+            List<HammerHandbookRow> rows,
+            ActionConsumable<string> openDetailPageFor)
+        {
+            rows ??= HammerHandbookRows(capi);
+            foreach (var row in rows)
+            {
+                if (row.Inputs == null || row.Outputs == null ||
+                    row.Inputs.Length == 0 || row.Inputs.Length != row.Outputs.Length)
+                    continue;
+
+                components.Add(new ClearFloatTextComponent(capi, RecipeSpacing));
+                AddStackRun(components, capi, row.Inputs, row.Key, openDetailPageFor);
+
+                components.Add(new RichTextComponent(capi, "→ ",
+                    CairoFont.WhiteMediumText().WithWeight(FontWeight.Bold))
+                {
+                    VerticalAlign = EnumVerticalAlign.Middle
+                });
+
+                AddStackRun(components, capi, row.Outputs, row.Key, openDetailPageFor);
+
+                if (row.Bits > 0 && row.BitsBack != null && row.BitsBack.Length == row.Outputs.Length)
+                {
+                    components.Add(new RichTextComponent(capi, "+ ",
+                        CairoFont.WhiteMediumText().WithWeight(FontWeight.Bold))
+                    {
+                        VerticalAlign = EnumVerticalAlign.Middle
+                    });
+                    AddStackRun(components, capi, row.BitsBack, row.Key, openDetailPageFor);
+                }
+
+                components.Add(new RichTextComponent(capi,
+                    $"\n{GetCachedTranslation("electricalprogressive:energy-required")}: {row.Energy} {GetCachedTranslation("electricalprogressive:energy-unit")}",
+                    CairoFont.WhiteSmallText()));
+            }
+        }
+
+        private static void AddStackRun(
+            List<RichTextComponentBase> components,
+            ICoreClientAPI capi,
+            ItemStack[] stacks,
+            string groupKey,
+            ActionConsumable<string> openDetailPageFor)
+        {
+            if (stacks.Length == 1)
+            {
+                components.Add(CreateItemStackComponent(capi, stacks[0], openDetailPageFor));
+                return;
+            }
+
+            components.Add(new SyncedSlideshowItemstackTextComponent(
+                capi,
+                stacks,
+                ItemSize,
+                EnumFloat.Inline,
+                cs => openDetailPageFor(GuiHandbookItemStackPage.PageCodeForStack(cs)),
+                groupKey)
+            {
+                ShowStackSize = true,
+                VerticalAlign = EnumVerticalAlign.Middle
+            });
         }
 
         private static string GetCachedTranslation(string key)

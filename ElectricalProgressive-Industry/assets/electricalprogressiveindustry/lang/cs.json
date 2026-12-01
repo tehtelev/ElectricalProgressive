@@ -90,6 +90,7 @@
   "electricalprogressive:produced-in": "Zpracováno v:",
   "electricalprogressive:energy-required": "Potřebná energie",
   "electricalprogressive:energy-unit": "J",
+  "electricalprogressive:bits-returned": "Vrácené kousky",
   "electricalprogressive:recipe-chance": "~{0}%",
   "electricalprogressive:chance": "šance",
   "block-ecloche-*": "Zahradní klobouk",

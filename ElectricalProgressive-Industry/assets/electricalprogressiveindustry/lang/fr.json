@@ -90,6 +90,7 @@
   "electricalprogressive:produced-in": "Traité dans :",
   "electricalprogressive:energy-required": "Énergie requise",
   "electricalprogressive:energy-unit": "J",
+  "electricalprogressive:bits-returned": "Morceaux rendus",
   "electricalprogressive:recipe-chance": "~{0}%",
   "electricalprogressive:chance": "chance",
   "block-ecloche-*": "Cloche de jardin",

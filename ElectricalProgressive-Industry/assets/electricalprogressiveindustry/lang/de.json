@@ -91,6 +91,7 @@
   "electricalprogressive:produced-in": "Verarbeitet in:",
   "electricalprogressive:energy-required": "Benötigte Energie",
   "electricalprogressive:energy-unit": "J",
+  "electricalprogressive:bits-returned": "Zurückgegebene Stücke",
   "electricalprogressive:recipe-chance": "~{0}%",
   "electricalprogressive:chance": "Chance",
   "block-ecloche-*": "Gartenglocke",

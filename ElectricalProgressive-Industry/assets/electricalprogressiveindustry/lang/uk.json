@@ -91,6 +91,7 @@
   "electricalprogressive:produced-in": "Обробляється в:",
   "electricalprogressive:energy-required": "Потрібно енергії",
   "electricalprogressive:energy-unit": "Дж",
+  "electricalprogressive:bits-returned": "Повернеться шматочків",
   "electricalprogressive:recipe-chance": "~{0}%",
   "electricalprogressive:chance": "шанс",
   "block-ecloche-*": "Садовий клоше",

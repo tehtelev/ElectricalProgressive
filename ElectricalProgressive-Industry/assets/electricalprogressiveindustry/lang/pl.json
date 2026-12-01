@@ -90,6 +90,7 @@
   "electricalprogressive:produced-in": "Przetwarzane w:",
   "electricalprogressive:energy-required": "Wymagana energia",
   "electricalprogressive:energy-unit": "J",
+  "electricalprogressive:bits-returned": "Zwrócone kawałki",
   "electricalprogressive:recipe-chance": "~{0}%",
   "electricalprogressive:chance": "szansa",
   "block-ecloche-*": "Ogrodowy klosz",

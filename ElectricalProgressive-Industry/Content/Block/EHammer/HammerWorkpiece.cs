@@ -109,6 +109,65 @@ public sealed class HammerWorkpiece
     }
 
     /// <summary>
+    /// Кладёт следующий слиток в тот же след, что и первый.
+    /// Занятая клетка поднимает воксель вверх по своему столбцу, не в сторону.
+    /// Выше шестого слоя не пишет. Возвращает, сколько вокселей не влезло.
+    /// </summary>
+    public int PlaceSupply(ICoreAPI api, string metal, bool fromPlate, ItemIronBloom? bloom)
+    {
+        var stamp = new byte[16, 6, 16];
+        var stamped = bloom != null && HammerSmithing.TryCreateIronBloomVoxels(bloom, ref stamp);
+        if (!stamped)
+        {
+            if (fromPlate)
+                ItemMetalPlate.CreateVoxels(ref stamp);
+            else
+                ItemIngot.CreateVoxelsFromIngot(api, ref stamp,
+                    metal.Equals("blistersteel", StringComparison.OrdinalIgnoreCase));
+        }
+
+        var left = 0;
+        for (var x = 0; x < 16; x++)
+        {
+            for (var z = 0; z < 16; z++)
+            {
+                for (var y = 0; y < 6; y++)
+                {
+                    if (!Occupies(stamp[x, y, z]))
+                        continue;
+
+                    var slot = LowestEmpty(x, z);
+                    if (slot < 0)
+                    {
+                        left++;
+                        continue;
+                    }
+
+                    Voxels[x, slot, z] = stamp[x, y, z];
+                }
+            }
+        }
+
+        return left;
+    }
+
+    private int LowestEmpty(int x, int z)
+    {
+        for (var y = 0; y < 6; y++)
+        {
+            if (Voxels[x, y, z] == (byte)EnumVoxelMaterial.Empty)
+                return y;
+        }
+
+        return -1;
+    }
+
+    private static bool Occupies(byte voxel)
+    {
+        return voxel == (byte)EnumVoxelMaterial.Metal || voxel == (byte)EnumVoxelMaterial.Slag;
+    }
+
+    /// <summary>
     /// Высота ковки на наковальне. Выше шести слоёв воксель не кладётся.
     /// </summary>
     public static int AnvilHeight(SmithingRecipe recipe)

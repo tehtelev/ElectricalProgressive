@@ -90,6 +90,7 @@
   "electricalprogressive:produced-in": "Processado em:",
   "electricalprogressive:energy-required": "Energia necessária",
   "electricalprogressive:energy-unit": "J",
+  "electricalprogressive:bits-returned": "Pedaços devolvidos",
   "electricalprogressive:recipe-chance": "~{0}%",
   "electricalprogressive:chance": "chance",
   "block-ecloche-*": "Sino de jardim",

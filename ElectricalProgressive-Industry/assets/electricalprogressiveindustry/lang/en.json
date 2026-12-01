@@ -196,6 +196,7 @@
   "electricalprogressive:produced-in": "Processed in:",
   "electricalprogressive:energy-required": "Energy required",
   "electricalprogressive:energy-unit": "J",
+  "electricalprogressive:bits-returned": "Bits returned",
   "electricalprogressive:recipe-chance": "~{0}%",
   "electricalprogressive:chance": "chance"
 }
