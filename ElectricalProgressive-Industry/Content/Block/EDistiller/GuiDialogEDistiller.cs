@@ -14,6 +14,9 @@ public class GuiDialogEDistiller : GuiDialogBlockEntity
     private readonly BlockEntityEDistiller _be;
     private long _lastRedrawMs;
     private long _lastTextMs;
+    private ElementBounds _mashBounds;
+    private ElementBounds _waterBounds;
+    private ElementBounds _productBounds;
 
     public GuiDialogEDistiller(
         string dialogTitle,
@@ -40,20 +43,25 @@ public class GuiDialogEDistiller : GuiDialogBlockEntity
     private void SetupDialog()
     {
         var top = GuiStyle.TitleBarHeight + 4;
-        var mashBounds = ElementBounds.Fixed(8, top, 44, 150);
-        var waterBounds = ElementBounds.Fixed(64, top, 44, 150);
-        var productBounds = ElementBounds.Fixed(120, top, 44, 150);
-        var infoBg = ElementBounds.Fixed(180, top, 250, 174);
-        var infoText = ElementBounds.Fixed(186, top + 4, 238, 166);
+        // Шкалы ближе. Подпись шире бака и стоит по его центру.
+        _mashBounds = ElementBounds.Fixed(16, top, 44, 150);
+        _waterBounds = ElementBounds.Fixed(100, top, 44, 150);
+        _productBounds = ElementBounds.Fixed(198, top, 44, 150);
+        var mashBounds = _mashBounds;
+        var waterBounds = _waterBounds;
+        var productBounds = _productBounds;
+        var infoBg = ElementBounds.Fixed(272, top, 250, 174);
+        var infoText = ElementBounds.Fixed(278, top + 4, 238, 166);
 
         var bg = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
         bg.BothSizing = ElementSizing.FitToChildren;
-        bg.WithChildren(ElementBounds.Fixed(0, 0, 440, 210));
+        bg.WithChildren(ElementBounds.Fixed(0, 0, 528, 228));
 
         var dialog = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.RightMiddle)
             .WithFixedAlignmentOffset(-GuiStyle.DialogToScreenPadding, 0);
 
         var font = CairoFont.WhiteDetailText();
+        var labelFont = CairoFont.WhiteDetailText().WithFontSize(12).WithOrientation(EnumTextOrientation.Center);
 
         ClearComposers();
         SingleComposer = _capi.Gui
@@ -63,19 +71,77 @@ public class GuiDialogEDistiller : GuiDialogBlockEntity
             .BeginChildElements(bg)
             .AddInset(mashBounds.ForkBoundingParent(2, 2, 2, 2), 2)
             .AddDynamicCustomDraw(mashBounds, (ctx, s, b) => DrawTank(ctx, b, _be.MashSlot, _be.MashLitres, _be.MashCapacity), "mashDrawer")
-            .AddStaticText(T("edistiller-mash"), font, ElementBounds.Fixed(4, top + 154, 52, 16))
+            .AddDynamicText(LiquidCaption(_be.MashSlot), labelFont, ElementBounds.Fixed(2, top + 154, 74, 32), "mashName")
             .AddInset(waterBounds.ForkBoundingParent(2, 2, 2, 2), 2)
             .AddDynamicCustomDraw(waterBounds, (ctx, s, b) => DrawTank(ctx, b, _be.WaterSlot, _be.WaterLitres, _be.WaterCapacity), "waterDrawer")
-            .AddStaticText(T("edistiller-water"), font, ElementBounds.Fixed(56, top + 154, 60, 16))
+            .AddDynamicText(LiquidCaption(_be.WaterSlot), labelFont, ElementBounds.Fixed(78, top + 154, 90, 32), "waterName")
             .AddInset(productBounds.ForkBoundingParent(2, 2, 2, 2), 2)
             .AddDynamicCustomDraw(productBounds, (ctx, s, b) => DrawTank(ctx, b, _be.ProductSlot, _be.ProductLitres, _be.ProductCapacity), "productDrawer")
-            .AddStaticText(T("edistiller-product"), font, ElementBounds.Fixed(112, top + 154, 64, 16))
+            .AddDynamicText(LiquidCaption(_be.ProductSlot), labelFont, ElementBounds.Fixed(172, top + 154, 96, 32), "productName")
             .AddDynamicCustomDraw(infoBg, OnInfoBackground, "infoBg")
             .AddDynamicText(_be.GetGuiText(), font, infoText, "statusText")
             .EndChildElements()
             .Compose();
 
         _lastRedrawMs = _capi.ElapsedMilliseconds;
+    }
+
+    public override void OnMouseDown(MouseEvent args)
+    {
+        if (!args.Handled && TryTakeWithBucket(args))
+        {
+            args.Handled = true;
+            return;
+        }
+
+        base.OnMouseDown(args);
+    }
+
+    private bool TryTakeWithBucket(MouseEvent args)
+    {
+        if (args.Button != EnumMouseButton.Left && args.Button != EnumMouseButton.Right)
+            return false;
+
+        var tank = HitTank(args.X, args.Y);
+        if (tank < 0 || BlockEntityPosition == null)
+            return false;
+
+        var player = _capi.World.Player;
+        var hand = player.InventoryManager.MouseItemSlot;
+        if (!HoldsLiquidContainer(hand))
+            hand = player.InventoryManager.ActiveHotbarSlot;
+        if (!HoldsLiquidContainer(hand))
+            return false;
+
+        var onePortion = player.Entity.Controls.ShiftKey ? (byte)1 : (byte)0;
+        _capi.Network.SendBlockEntityPacket(BlockEntityPosition, BlockEntityEDistiller.PacketTakeLiquid,
+            new[] { (byte)tank, onePortion });
+        return true;
+    }
+
+    private static bool HoldsLiquidContainer(ItemSlot slot)
+    {
+        var collectible = slot?.Itemstack?.Collectible;
+        return collectible is ILiquidSink or ILiquidSource;
+    }
+
+    private int HitTank(int x, int y)
+    {
+        if (Inside(_mashBounds, x, y))
+            return InventoryEDistiller.MashSlotId;
+        if (Inside(_waterBounds, x, y))
+            return InventoryEDistiller.WaterSlotId;
+        if (Inside(_productBounds, x, y))
+            return InventoryEDistiller.ProductSlotId;
+        return -1;
+    }
+
+    private static bool Inside(ElementBounds bounds, int x, int y)
+    {
+        if (bounds == null)
+            return false;
+        return x >= bounds.absX && x <= bounds.absX + bounds.OuterWidth
+            && y >= bounds.absY && y <= bounds.absY + bounds.OuterHeight;
     }
 
     public void Update()
@@ -87,6 +153,9 @@ public class GuiDialogEDistiller : GuiDialogBlockEntity
         if (now - _lastTextMs > 250)
         {
             SingleComposer.GetDynamicText("statusText")?.SetNewText(_be.GetGuiText());
+            SingleComposer.GetDynamicText("mashName")?.SetNewText(LiquidCaption(_be.MashSlot));
+            SingleComposer.GetDynamicText("waterName")?.SetNewText(LiquidCaption(_be.WaterSlot));
+            SingleComposer.GetDynamicText("productName")?.SetNewText(LiquidCaption(_be.ProductSlot));
             _lastTextMs = now;
         }
 
@@ -98,6 +167,9 @@ public class GuiDialogEDistiller : GuiDialogBlockEntity
             _lastRedrawMs = now;
         }
     }
+
+    private static string LiquidCaption(ItemSlot slot)
+        => slot == null || slot.Empty ? T("edistiller-empty") : slot.Itemstack.GetName();
 
     private static void OnInfoBackground(Context ctx, ImageSurface surface, ElementBounds bounds)
     {

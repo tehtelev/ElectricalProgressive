@@ -14,7 +14,7 @@ public class BEBehaviorEDistiller : BlockEntityBehavior, IElectricConsumer
     public float AvgConsumeCoeff { get; set; }
     public bool IsBurned => Block.Code.GetName().Contains("burned");
 
-    private readonly int _maxConsumption;
+    private int _maxConsumption = 100;
     private float _accumulatedEnergy;
     private float _lastEnergyTime;
     private float _recipeProgress;
@@ -23,6 +23,11 @@ public class BEBehaviorEDistiller : BlockEntityBehavior, IElectricConsumer
 
     public BEBehaviorEDistiller(BlockEntity blockEntity) : base(blockEntity)
     {
+    }
+
+    public override void Initialize(ICoreAPI api, JsonObject properties)
+    {
+        base.Initialize(api, properties);
         _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 100);
     }
 
@@ -50,7 +55,7 @@ public class BEBehaviorEDistiller : BlockEntityBehavior, IElectricConsumer
                                 PowerSetting + "/" + _maxConsumption + " " +
                                 Lang.Get("electricalprogressivebasics:W"));
         stringBuilder.AppendLine(Lang.Get("electricalprogressiveindustry:edistiller-temp-value",
-            entity.MashTemperature.ToString("0"), entity.TargetTemperature.ToString("0")));
+            entity.MashTemperature.ToString("0"), entity.BoilTempMax.ToString("0")));
         stringBuilder.AppendLine(Lang.Get("electricalprogressiveindustry:edistiller-mash") + ": " +
                                  entity.MashLitres.ToString("0.#") + "/" + entity.MashCapacity.ToString("0") + " L");
         stringBuilder.AppendLine(Lang.Get("electricalprogressiveindustry:edistiller-water") + ": " +
@@ -90,7 +95,13 @@ public class BEBehaviorEDistiller : BlockEntityBehavior, IElectricConsumer
         if (deltaTime > 0.1f)
             deltaTime = 0.1f;
 
-        _accumulatedEnergy += amount * deltaTime;
+        // Ниже 60 °C множитель 0 — ватты греют, но в перегонку не идут.
+        // Между 60 и 80 скорость растёт вместе с температурой.
+        var factor = entity.DistillSpeedFactor;
+        if (factor <= 0f)
+            return;
+
+        _accumulatedEnergy += amount * deltaTime * factor;
         if (_accumulatedEnergy < 1f)
             return;
 

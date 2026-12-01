@@ -1,6 +1,6 @@
 {
 	"editor": {
-		"collapsedPaths": ",Root/lampbase,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear,Root/connector,Root/RecycBase/PrsPanel/Cube215,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear4,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear3,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear2,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear8,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear7,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear6,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear5",
+		"collapsedPaths": ",Root/lampbase,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear4,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear3,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear2,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear8,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear7,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear6,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear5,Root/RecycBase/panelBase/PanelFace,Root/RecycBase/PrsPanel/Cube215,Root/RecycBase/InvFrameCistBase/tankBrace,Root/RecycBase/hatFlange/hatFlange_s0,Root/RecycBase/hatFlange/hatFlange_s1,Root/RecycBase/panelBase/Cube262,Root/RecycBase/InvFrameCistBase/InvFrameCist16,Root/RecycBase/InvFrameCistBase/InvFrameCist14,Root/RecycBase/InvFrameCistBase/InvFrameCist15,Root/RecycBase/InvFrameCistBase/InvFrameCist12,Root/RecycBase/InvFrameCistBase/InvFrameCist13,Root/RecycBase/InvFrameCistBase/InvFrameCist9,Root/RecycBase/InvFrameCistBase/InvFrameCist10,Root/RecycBase/InvFrameCistBase/InvFrameCist11,Root/RecycBase/InvFrameCistBase/InvFrameCist7,Root/RecycBase/InvFrameCistBase/InvFrameCist8,Root/RecycBase/InvFrameCistBase/InvFrameCist5,Root/RecycBase/InvFrameCistBase/GrinderBase/GrinderGear,Root/connector,Root/RecycBase/InvFrameCistBase/InvFrameCist6,Root/RecycBase/Cube5/Cube248,Root/RecycBase/InvFrameCistBase/InvFrameCist3,Root/RecycBase/InvFrameCistBase/InvFrameCist4,Root/RecycBase/InvFrameCistBase/InvFrameCist2",
 		"allAngles": false,
 		"entityTextureMode": false
 	},
@@ -5977,34 +5977,6 @@
 							}
 						}
 					]
-				},
-				{
-					"name": "gaugeBody",
-					"from": [ 20.4, 31.3, 14.6 ],
-					"to": [ 22.6, 33.4, 15.3 ],
-					"rotationOrigin": [ 21.5, 32.35, 14.95 ],
-					"faces": {
-						"north": { "texture": "#brass", "uv": [ 0.0, 0.0, 2.2, 2.1 ] },
-						"east": { "texture": "#brass", "uv": [ 0.0, 0.0, 0.7, 2.1 ] },
-						"south": { "texture": "#brass", "uv": [ 0.0, 0.0, 2.2, 2.1 ] },
-						"west": { "texture": "#brass", "uv": [ 0.0, 0.0, 0.7, 2.1 ] },
-						"up": { "texture": "#brass", "uv": [ 0.0, 0.0, 2.2, 0.7 ] },
-						"down": { "texture": "#brass", "uv": [ 0.0, 0.0, 2.2, 0.7 ] }
-					}
-				},
-				{
-					"name": "needle",
-					"from": [ 21.4, 32.15, 15.2 ],
-					"to": [ 21.6, 33.05, 15.38 ],
-					"rotationOrigin": [ 21.5, 32.6, 15.29 ],
-					"faces": {
-						"north": { "texture": "#copper-hot3", "uv": [ 0.0, 0.0, 0.2, 0.9 ] },
-						"east": { "texture": "#copper-hot3", "uv": [ 0.0, 0.0, 0.18, 0.9 ] },
-						"south": { "texture": "#copper-hot3", "uv": [ 0.0, 0.0, 0.2, 0.9 ] },
-						"west": { "texture": "#copper-hot3", "uv": [ 0.0, 0.0, 0.18, 0.9 ] },
-						"up": { "texture": "#copper-hot3", "uv": [ 0.0, 0.0, 0.2, 0.18 ] },
-						"down": { "texture": "#copper-hot3", "uv": [ 0.0, 0.0, 0.2, 0.18 ] }
-					}
 				},
 				{
 					"name": "hatNipple",
@@ -20347,7 +20319,6 @@
 					"frame": 0,
 					"elements": {
 						"stirrer": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
-						"needle": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0, "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -12.0 },
 						"PumpResin": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"PumpResin2": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"PumpResin4": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
@@ -20356,7 +20327,6 @@
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"motorGear": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 },
 						"drip": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"PrsPanel": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 0.0 }
 					}
 				},
@@ -20379,8 +20349,7 @@
 						"PumpResin4": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"PumpResin1": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"PumpResin3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 }
+						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 }
 					}
 				},
 				{
@@ -20392,7 +20361,6 @@
 				{
 					"frame": 15,
 					"elements": {
-						"needle": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 18.0 },
 						"PumpResin": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"PumpResin2": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"PumpResin4": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
@@ -20409,8 +20377,7 @@
 						"PumpResin4": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"PumpResin1": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"PumpResin3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 }
+						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 }
 					}
 				},
 				{
@@ -20421,15 +20388,13 @@
 						"PumpResin4": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"PumpResin1": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"PumpResin3": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
-						"PumpResin5": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 5.3, "offsetZ": 0.0 }
+						"PumpResin5": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 }
 					}
 				},
 				{
 					"frame": 29,
 					"elements": {
 						"stirrer": { "rotationX": 0.0, "rotationY": 360.0, "rotationZ": 0.0 },
-						"needle": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": -12.0 },
 						"PumpResin": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"PumpResin2": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
 						"PumpResin4": { "offsetX": 0.0, "offsetY": 4.0, "offsetZ": 0.0 },
@@ -20437,8 +20402,28 @@
 						"PumpResin3": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"PumpResin5": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
 						"motorGear": { "rotationX": 0.0, "rotationY": 0.0, "rotationZ": 360.0 },
-						"drip": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 },
-						"Cube240": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 }
+						"drip": { "offsetX": 0.0, "offsetY": 0.0, "offsetZ": 0.0 }
+					}
+				}
+			]
+		},
+		{
+			"name": "power",
+			"code": "power",
+			"quantityframes": 11,
+			"onActivityStopped": "EaseOut",
+			"onAnimationEnd": "Hold",
+			"keyframes": [
+				{
+					"frame": 0,
+					"elements": {
+						"Cube240": { "offsetX": 0.0, "offsetY": -4.5, "offsetZ": 0.0 }
+					}
+				},
+				{
+					"frame": 10,
+					"elements": {
+						"Cube240": { "offsetX": 0.0, "offsetY": 5.4, "offsetZ": 0.0 }
 					}
 				}
 			]

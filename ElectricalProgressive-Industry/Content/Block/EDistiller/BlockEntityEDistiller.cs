@@ -31,14 +31,22 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
     private ILoadedSound? _ambientSound;
     private AssetLocation? _workSound;
     private bool _wasWorking;
-    private readonly int _maxConsumption;
+    private int _maxConsumption;
+    private float _powerDisplay;
+    private bool _animatorReady;
     private Facing _facing = Facing.None;
+
+    // Верхний буртик конденсатора, condTopCollar. Координаты модели / 16, родитель RecycBase сдвинут на Z -16.
+    private const float SteamX = 31.25f / 16f;
+    private const float SteamY = 24.3f / 16f;
+    private const float SteamZ = -4.6f / 16f;
+
+    private static readonly SimpleParticleProperties SteamParticles = CreateSteam();
 
     public DistillJob? CurrentJob;
     public float RecipeProgress;
     public int AccumulatedEnergy;
     public float MashTemperature;
-    public float TargetTemperature = 80f;
 
     public override string InventoryClassName => "edistiller";
     public override string DialogTitle => Lang.Get("game:edistiller-title-gui");
@@ -53,11 +61,49 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
     public float ProductCapacity => Attr("productCapacityLitres", 50f);
     public float WaterPerMashLitre => Attr("waterPerMashLitre", 0.25f);
     public float EnergyPerMashLitre => Attr("energyPerMashLitre", 4000f);
-    public float BoilTempMin => Attr("boilTempMin", 70f);
-    public float BoilTempMax => Attr("boilTempMax", 100f);
+    public float BoilTempMin => Attr("boilTempMin", 60f);
+    public float BoilTempMax => Attr("boilTempMax", 80f);
     public int CurrentEnergyCost => CurrentJob?.Energy ?? 0;
     public int MaxConsumption => _maxConsumption;
-    public bool IsHotEnough => MashTemperature + 0.5f >= TargetTemperature;
+
+    /// <summary>Доля пришедших ватт. 0 — холод к улице, 1 — упор в BoilTempMax.</summary>
+    public float PowerFraction
+    {
+        get
+        {
+            var beh = GetBehavior<BEBehaviorEDistiller>();
+            if (beh == null || _maxConsumption <= 0)
+                return 0f;
+            return GameMath.Clamp(beh.PowerSetting / (float)_maxConsumption, 0f, 1f);
+        }
+    }
+
+    /// <summary>Куда сейчас идёт нагрев. Падает вместе с мощностью.</summary>
+    public float TargetTemperature
+    {
+        get
+        {
+            var ambient = GetAmbientTemperature();
+            var full = BoilTempMax;
+            if (ambient >= full)
+                return ambient;
+            return ambient + (full - ambient) * PowerFraction;
+        }
+    }
+
+    /// <summary>0 на 60 °C и ниже, 1 на 80 °C. Ниже порога перегонка стоит.</summary>
+    public float DistillSpeedFactor
+    {
+        get
+        {
+            var span = BoilTempMax - BoilTempMin;
+            if (span <= 0.01f)
+                return MashTemperature > BoilTempMin ? 1f : 0f;
+            return GameMath.Clamp((MashTemperature - BoilTempMin) / span, 0f, 1f);
+        }
+    }
+
+    public bool IsHotEnough => DistillSpeedFactor > 0f;
 
     public float MashLitres => LitresOf(MashSlot);
     public float WaterLitres => LitresOf(WaterSlot);
@@ -89,7 +135,6 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
 
     public BlockEntityEDistiller()
     {
-        _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 100);
         _inventory = new InventoryEDistiller();
         _inventory.SlotModified += OnSlotModified;
     }
@@ -112,22 +157,52 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
         base.Initialize(api);
         _inventory.LateInitialize(InventoryClassName + "-" + Pos, api);
         _inventory.SetBlockPos(Pos);
+        // В конструкторе Block ещё пустой, иначе стрелка считает не те ватты.
+        _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 100);
         if (MashTemperature <= 0.01f)
             MashTemperature = GetAmbientTemperature();
-        TargetTemperature = 80f;
         RegisterGameTickListener(Every1000Ms, 1000);
 
         if (api.Side == EnumAppSide.Client)
         {
             _capi = api as ICoreClientAPI;
-            if (AnimUtil != null)
-            {
-                PrepareAnimUtil(api, InventoryClassName);
-                AnimUtil.InitializeAnimator(InventoryClassName, _mesh, _resultingShape, new Vec3f(0, GetRotation(), 0f));
-            }
-
-            _workSound = new AssetLocation("electricalprogressiveindustry:sounds/erecycler/erecycler.ogg");
+            EnsureAnimatorReady();
+            _workSound = new AssetLocation("electricalprogressiveindustry:sounds/edistiller/distiller.ogg");
+            RegisterGameTickListener(UpdatePowerIndicator, 50);
+            RegisterGameTickListener(SpawnSteam, 400);
         }
+    }
+
+    private static SimpleParticleProperties CreateSteam()
+    {
+        var particles = new SimpleParticleProperties(
+            1, 1,
+            ColorUtil.ToRgba(80, 235, 235, 235),
+            Vec3d.Zero, Vec3d.Zero,
+            new Vec3f(-0.012f, 0.03f, -0.012f),
+            new Vec3f(0.012f, 0.07f, 0.012f),
+            1.3f,
+            -0.012f,
+            0.05f,
+            0.11f,
+            EnumParticleModel.Quad);
+        particles.OpacityEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, -60f);
+        particles.SizeEvolve = new EvolvingNatFloat(EnumTransformFunction.LINEAR, 0.1f);
+        particles.WindAffectednes = 0.3f;
+        particles.AddPos = new Vec3d(0.02, 0.01, 0.02);
+        return particles;
+    }
+
+    private void EnsureAnimatorReady()
+    {
+        if (Api?.Side != EnumAppSide.Client || AnimUtil == null)
+            return;
+        if (_animatorReady && AnimUtil.animator != null)
+            return;
+
+        PrepareAnimUtil(Api, InventoryClassName);
+        AnimUtil.InitializeAnimator(InventoryClassName, _mesh, _resultingShape, new Vec3f(0, GetRotation(), 0f));
+        _animatorReady = AnimUtil.animator != null;
     }
 
     private void PrepareAnimUtil(ICoreAPI api, string cacheDictKey)
@@ -467,9 +542,6 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
     private static string T(string key) => Lang.Get("electricalprogressiveindustry:" + key);
     private static string T(string key, params object[] args) => Lang.Get("electricalprogressiveindustry:" + key, args);
 
-    public string LiquidName(ItemSlot slot)
-        => slot == null || slot.Empty ? T("edistiller-empty") : slot.Itemstack.GetName();
-
     public string GetStatusKey()
     {
         if (!StructureComplete)
@@ -500,21 +572,15 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
         var power = beh?.PowerSetting ?? 0;
         var sb = new System.Text.StringBuilder();
         sb.AppendLine(Lang.Get(GetStatusKey()));
-        sb.AppendLine(T("edistiller-temp-value", MashTemperature.ToString("0"), TargetTemperature.ToString("0")));
-        sb.AppendLine(T("edistiller-input") + ": " + LiquidName(MashSlot));
-        sb.AppendLine("  " + T("edistiller-litres", MashLitres.ToString("0.#"), MashCapacity.ToString("0")));
-        sb.AppendLine(T("edistiller-output") + ": " + (CurrentJob != null ? CurrentJob.Output.GetName() : LiquidName(ProductSlot)));
-        sb.AppendLine("  " + T("edistiller-litres", ProductLitres.ToString("0.#"), ProductCapacity.ToString("0")));
+        sb.AppendLine(T("edistiller-temp-value", MashTemperature.ToString("0"), BoilTempMax.ToString("0")));
         sb.AppendLine(T("edistiller-power-value", power, _maxConsumption));
-        sb.AppendLine(T("edistiller-use-water", WaterPerMashLitre.ToString("0.##")));
-        sb.Append(T("edistiller-use-energy", EnergyPerMashLitre.ToString("0")));
-        if (CanDistill() && power > 0 && CurrentJob is { Energy: > 0 })
+        RefreshJob();
+        if (CurrentJob is { Energy: > 0 })
         {
-            var batchesPerHour = power * 3600f / CurrentJob.Energy;
-            sb.AppendLine();
-            sb.AppendLine(T("edistiller-rate-mash", (batchesPerHour * CurrentJob.MashLitres).ToString("0.##")));
-            sb.AppendLine(T("edistiller-rate-water", (batchesPerHour * CurrentJob.WaterLitres).ToString("0.##")));
-            sb.Append(T("edistiller-rate-product", (batchesPerHour * CurrentJob.ProductLitres).ToString("0.##")));
+            var perHour = power * 3600f / CurrentJob.Energy * DistillSpeedFactor;
+            sb.AppendLine(T("edistiller-rate-mash", (perHour * CurrentJob.MashLitres).ToString("0.##")));
+            sb.AppendLine(T("edistiller-rate-water", (perHour * CurrentJob.WaterLitres).ToString("0.##")));
+            sb.Append(T("edistiller-rate-product", (perHour * CurrentJob.ProductLitres).ToString("0.##")));
         }
 
         return sb.ToString();
@@ -532,18 +598,16 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
             return;
         }
 
-        var beh = GetBehavior<BEBehaviorEDistiller>();
-        var frac = beh == null || _maxConsumption <= 0 ? 0f : beh.PowerSetting / (float)_maxConsumption;
-        if (frac > 0.05f)
-        {
-            var rate = frac * 48f / Math.Max(10f, MashLitres);
-            MashTemperature = Math.Min(TargetTemperature + 1.5f, MashTemperature + rate * dt);
-        }
-        else
-        {
-            var cool = 1f - MathF.Exp(-0.08f * dt);
-            MashTemperature += (ambient - MashTemperature) * cool;
-        }
+        // Равновесие само едет за ваттами: меньше мощность — температура падает к нему.
+        var equilibrium = TargetTemperature;
+        var litres = Math.Max(10f, MashLitres);
+        var maxStep = 48f / litres * dt;
+        var delta = equilibrium - MashTemperature;
+        if (delta > maxStep)
+            delta = maxStep;
+        else if (delta < -maxStep)
+            delta = -maxStep;
+        MashTemperature += delta;
     }
 
     private void Every1000Ms(float dt)
@@ -570,6 +634,105 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
         MarkDirty(true);
         if (Api?.Side == EnumAppSide.Client)
             _clientDialog?.Update();
+    }
+
+    /// <summary>
+    /// Стрелка needle на циферблате бака. 0 Вт — влево, maxConsumption — вправо.
+    /// </summary>
+    private void UpdatePowerIndicator(float dt)
+    {
+        if (!StructureComplete)
+            return;
+
+        EnsureAnimatorReady();
+        if (AnimUtil?.animator == null)
+            return;
+
+        if (!AnimUtil.activeAnimationsByAnimCode.ContainsKey("power"))
+        {
+            AnimUtil.StartAnimation(new AnimationMetaData
+            {
+                Animation = "power",
+                Code = "power",
+                AnimationSpeed = 0.0001f,
+                EaseInSpeed = 1000f,
+                EaseOutSpeed = 1000f,
+                Weight = 1f,
+                BlendMode = EnumAnimationBlendMode.Add
+            });
+            // Иначе чанк оставляет статичную стрелку в позе сборки.
+            MarkDirty(true);
+        }
+
+        var ratio = PowerFraction;
+        var k = GameMath.Clamp(dt * 8f, 0.05f, 1f);
+        _powerDisplay += (ratio - _powerDisplay) * k;
+        SetAnimFrame("power", _powerDisplay);
+    }
+
+    /// <summary>Немного пара с верхнего буртика, пока брага теплее 60 °C.</summary>
+    private void SpawnSteam(float dt)
+    {
+        if (!StructureComplete || MashTemperature <= BoilTempMin)
+            return;
+
+        var local = RotateLocal(SteamX, SteamY, SteamZ);
+        var world = Pos.ToVec3d().Add(local.X, local.Y, local.Z);
+        SteamParticles.MinPos.Set(world);
+        Api.World.SpawnParticles(SteamParticles);
+    }
+
+    private Vec3d RotateLocal(float lx, float ly, float lz)
+    {
+        var deg = GetRotation();
+        if (Math.Abs(deg) < 0.01f)
+            return new Vec3d(lx, ly, lz);
+
+        var rad = deg * GameMath.DEG2RAD;
+        var ox = lx - 0.5f;
+        var oz = lz - 0.5f;
+        var cos = GameMath.Cos(rad);
+        var sin = GameMath.Sin(rad);
+        return new Vec3d(0.5f + ox * cos + oz * sin, ly, 0.5f - ox * sin + oz * cos);
+    }
+
+    private void SetAnimFrame(string code, float t)
+    {
+        var anims = AnimUtil?.animator?.Animations;
+        if (anims == null)
+            return;
+
+        foreach (var anim in anims)
+        {
+            var animCode = anim?.Animation?.Code ?? anim?.Animation?.Name;
+            if (!string.Equals(animCode, code, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            var frames = anim.Animation.QuantityFrames;
+            anim.CurrentFrame = t >= 0.999f
+                ? Math.Max(frames - 1, 1)
+                : GameMath.Clamp(t, 0f, 1f) * Math.Max(frames - 1, 1);
+            break;
+        }
+    }
+
+    public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
+    {
+        var construct = GetBehavior<MachineConstruct>();
+        if (construct is { IsRenderingBlueprint: true })
+            return base.OnTesselation(mesher, tesselator);
+
+        if (StructureComplete)
+            EnsureAnimatorReady();
+
+        base.OnTesselation(mesher, tesselator);
+
+        // Аниматор рисует всю модель. Статичный меш держит needle по центру циферблата.
+        var anims = AnimUtil?.activeAnimationsByAnimCode;
+        if (anims != null && (anims.ContainsKey("power") || anims.ContainsKey("work-on")))
+            return true;
+
+        return false;
     }
 
     private void StartAnimation()
@@ -606,7 +769,7 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
             ShouldLoop = true,
             Position = Pos.ToVec3f().Add(0.5f, 0.25f, 0.5f),
             DisposeOnFinish = false,
-            Volume = 0.8f
+            Volume = 0.6f
         });
         _ambientSound.Start();
     }
@@ -634,10 +797,147 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
         return true;
     }
 
+    public const int PacketTakeLiquid = 1210;
+
     public override void OnReceivedClientPacket(IPlayer player, int packetid, byte[] data)
     {
+        if (packetid == PacketTakeLiquid)
+        {
+            if (Api.Side == EnumAppSide.Server && data is { Length: >= 2 })
+                TakeIntoHeldContainer(player, data[0], data[1] != 0);
+            return;
+        }
+
         base.OnReceivedClientPacket(player, packetid, data);
         ElectricalProgressive?.OnReceivedClientPacket(player, packetid, data);
+    }
+
+    /// <summary>Ведро на курсоре забирает жидкость из выбранной шкалы. Shift — одна порция.</summary>
+    private void TakeIntoHeldContainer(IPlayer player, int tankId, bool onePortion)
+    {
+        if (player?.Entity == null || !StructureComplete)
+            return;
+        if (!Api.World.Claims.TryAccess(player, Pos, EnumBlockAccessFlags.Use))
+            return;
+        if (player.Entity.Pos.DistanceTo(Pos.ToVec3d().Add(0.5, 0.5, 0.5)) > 8)
+            return;
+
+        var hand = player.InventoryManager.MouseItemSlot;
+        if (hand == null || hand.Empty || hand.Itemstack?.Collectible is not ILiquidSink)
+            hand = player.InventoryManager.ActiveHotbarSlot;
+        if (hand == null || hand.Empty)
+            return;
+
+        var tank = tankId switch
+        {
+            InventoryEDistiller.MashSlotId => MashSlot,
+            InventoryEDistiller.WaterSlotId => WaterSlot,
+            InventoryEDistiller.ProductSlotId => ProductSlot,
+            _ => null
+        };
+        if (tank == null)
+            return;
+
+        var block = Block as BlockEDistiller;
+        if (block == null)
+            return;
+
+        if (hand.Itemstack.Collectible is ILiquidSource source)
+        {
+            var inside = source.GetContent(hand.Itemstack);
+            if (inside != null && inside.StackSize > 0)
+            {
+                PourFromHeld(player, hand, tank, tankId, onePortion, inside, block);
+                return;
+            }
+        }
+
+        if (hand.Itemstack.Collectible is not ILiquidSink sink || !sink.AllowHeldLiquidTransfer)
+            return;
+        if (tank.Empty || tank.Itemstack == null)
+            return;
+
+        var litres = onePortion ? sink.TransferSizeLitres : sink.CapacityLitres;
+        var content = tank.Itemstack.Clone();
+        var moved = block.SplitStackAndPerformAction(player.Entity, hand, stack =>
+        {
+            var put = sink.TryPutLiquid(stack, content, litres);
+            if (put <= 0)
+                return 0;
+            var taken = Math.Min(put, tank.StackSize);
+            tank.TakeOut(taken);
+            tank.MarkDirty();
+            return taken;
+        });
+
+        if (moved <= 0)
+            return;
+
+        MarkDirty();
+        block.PlayLiquidMoved(player, content, moved, BlockLiquidContainerBase.EnumLiquidDirection.Fill);
+    }
+
+    /// <summary>
+    /// Ведро с жидкостью заливает шкалу, если та пустая или жидкость та же.
+    /// </summary>
+    private void PourFromHeld(IPlayer player, ItemSlot hand, ItemSlot tank, int tankId,
+        bool onePortion, ItemStack bucketLiquid, BlockEDistiller block)
+    {
+        if (!tank.Empty && (tank.Itemstack == null ||
+            !tank.Itemstack.Equals(Api.World, bucketLiquid, GlobalConstants.IgnoredStackAttributes)))
+            return;
+
+        var props = BlockLiquidContainerBase.GetContainableProps(bucketLiquid);
+        if (props == null || !props.Containable || props.ItemsPerLitre <= 0)
+            return;
+
+        var cap = tankId switch
+        {
+            InventoryEDistiller.MashSlotId => MashCapacity,
+            InventoryEDistiller.WaterSlotId => WaterCapacity,
+            InventoryEDistiller.ProductSlotId => ProductCapacity,
+            _ => 0f
+        };
+        var maxItems = (int)(cap * props.ItemsPerLitre);
+        var room = tank.Empty ? maxItems : maxItems - tank.StackSize;
+        if (room <= 0)
+            return;
+
+        var moved = block.SplitStackAndPerformAction(player.Entity, hand, stack =>
+        {
+            if (stack.Collectible is not ILiquidSource src)
+                return 0;
+            var inside = src.GetContent(stack);
+            if (inside == null || inside.StackSize <= 0)
+                return 0;
+            if (!tank.Empty && (tank.Itemstack == null ||
+                !tank.Itemstack.Equals(Api.World, inside, GlobalConstants.IgnoredStackAttributes)))
+                return 0;
+
+            var free = tank.Empty ? maxItems : maxItems - tank.StackSize;
+            if (free <= 0)
+                return 0;
+            var wantLitres = onePortion ? src.TransferSizeLitres : src.CapacityLitres;
+            var wantItems = (int)(props.ItemsPerLitre * wantLitres);
+            if (wantItems <= 0)
+                wantItems = inside.StackSize;
+            wantItems = Math.Min(wantItems, Math.Min(inside.StackSize, free));
+            var taken = src.TryTakeContent(stack, wantItems);
+            if (taken == null || taken.StackSize <= 0)
+                return 0;
+            if (tank.Empty)
+                tank.Itemstack = taken;
+            else
+                tank.Itemstack.StackSize += taken.StackSize;
+            tank.MarkDirty();
+            return taken.StackSize;
+        });
+
+        if (moved <= 0)
+            return;
+
+        MarkDirty();
+        block.PlayLiquidMoved(player, bucketLiquid, moved, BlockLiquidContainerBase.EnumLiquidDirection.Pour);
     }
 
     public override void OnReceivedServerPacket(int packetid, byte[] data)
@@ -659,7 +959,6 @@ public class BlockEntityEDistiller : BlockEntityGenericTypedContainer
         RecipeProgress = tree.GetFloat("PowerCurrent");
         AccumulatedEnergy = tree.GetInt("accumulatedEnergy");
         MashTemperature = tree.GetFloat("mashTemp", MashTemperature);
-        TargetTemperature = 80f;
         if (Api != null)
         {
             Inventory.AfterBlocksLoaded(Api.World);

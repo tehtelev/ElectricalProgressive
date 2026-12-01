@@ -29,8 +29,8 @@
         "productCapacityLitres": 50,
         "waterPerMashLitre": 0.25,
         "energyPerMashLitre": 4000,
-        "boilTempMin": 70,
-        "boilTempMax": 100,
+        "boilTempMin": 60,
+        "boilTempMax": 80,
         "handbook": {
             "groupBy": [
                 "edistiller-*"

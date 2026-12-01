@@ -264,6 +264,10 @@ public class BlockEDistiller : Vintagestory.API.Common.Block, ILiquidSink, ILiqu
     ItemStack ILiquidSource.TryTakeContent(ItemStack containerStack, int quantityItems)
         => TryTakeContent(containerStack, quantityItems);
 
+    internal void PlayLiquidMoved(IPlayer player, ItemStack contentStack, int moved,
+        BlockLiquidContainerBase.EnumLiquidDirection dir)
+        => DoLiquidMovedEffects(player, contentStack, moved, dir);
+
     private void DoLiquidMovedEffects(IPlayer player, ItemStack contentStack, int moved,
         BlockLiquidContainerBase.EnumLiquidDirection dir)
     {
