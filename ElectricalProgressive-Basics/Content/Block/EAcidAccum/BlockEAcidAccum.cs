@@ -374,10 +374,7 @@ public class BlockEAcidAccum : ImmersiveWireBlock, ILiquidSink, ILiquidSource, I
     public bool MBOnBlockInteractCancel(float secondsUsed, IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, EnumItemUseCancelReason cancelReason, Vec3i offset) => true;
 
     public ItemStack MBOnPickBlock(IWorldAccessor world, BlockPos pos, Vec3i offset)
-    {
-        var controllerPos = MachineConstructAccess.GetControllerPos(pos, offset);
-        return OnPickBlock(world, controllerPos);
-    }
+        => MachineConstructAccess.IterateBlockBehaviors(this, world, pos, offset) ?? OnPickBlock(world, MachineConstructAccess.GetControllerPos(pos, offset));
 
     public WorldInteraction[] MBGetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection blockSel, IPlayer forPlayer, Vec3i offset)
     {
@@ -387,16 +384,6 @@ public class BlockEAcidAccum : ImmersiveWireBlock, ILiquidSink, ILiquidSource, I
     }
 
     public BlockSounds MBGetSounds(IBlockAccessor blockAccessor, BlockSelection blockSel, ItemStack stack, Vec3i offset) => Sounds;
-
-    public override ItemStack OnPickBlock(IWorldAccessor world, BlockPos pos)
-    {
-        var blockCode = CodeWithVariants(new Dictionary<string, string>
-        {
-            { "state", Variant["state"] ?? "formed" },
-            { "side", "north" }
-        });
-        return new ItemStack(world.BlockAccessor.GetBlock(blockCode) ?? this);
-    }
 
     public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
     {

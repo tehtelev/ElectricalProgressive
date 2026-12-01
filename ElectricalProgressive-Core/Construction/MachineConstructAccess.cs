@@ -54,5 +54,24 @@ public static class MachineConstructAccess
 
     public static bool TryConstructInteract(IWorldAccessor world, IPlayer byPlayer, BlockPos clickedPos, Vec3i offsetInv)
         => TryConstructInteract(world, byPlayer, GetControllerPos(clickedPos, offsetInv));
+
+    /// <summary>
+    /// Перебирает BlockBehaviors контроллера и возвращает первый непустой результат OnPickBlock.
+    /// Если ни один не обработал — возвращает null (чтобы вызывающий дозвонил OnPickBlock).
+    /// </summary>
+    public static ItemStack? IterateBlockBehaviors(Block block, IWorldAccessor world, BlockPos pos, Vec3i offset)
+    {
+        var controllerPos = GetControllerPos(pos, offset);
+
+        foreach (var bh in block.BlockBehaviors)
+        {
+            var h = EnumHandling.PassThrough;
+            var stack = bh.OnPickBlock(world, controllerPos, ref h);
+            if (h != EnumHandling.PassThrough && stack != null)
+                return stack;
+        }
+
+        return null;
+    }
 }
 
