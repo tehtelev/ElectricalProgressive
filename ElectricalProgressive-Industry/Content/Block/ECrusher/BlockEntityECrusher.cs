@@ -72,8 +72,7 @@ namespace ElectricalProgressive.Content.Block.ECrusher
         private static Shape? _resultingShape;
         private BlockEntityAnimationUtil AnimUtil => GetBehavior<BEBehaviorAnimatable>()?.animUtil;
         private bool _animatorReadyForFormed;
-        private int _lastSoundFrame = -1;
-        private long _lastAnimationCheckTime;
+        private ILoadedSound _crushSound;
 
         // Новые поля для системы мешей (как в холодильнике)
         private MeshData?[] _meshes;
@@ -190,7 +189,6 @@ namespace ElectricalProgressive.Content.Block.ECrusher
                 _soundCrusher = new AssetLocation("electricalprogressiveindustry:sounds/ecrusher/crusher.ogg");
 
                 this.RegisterGameTickListener(CrushFxTick, 80);
-                this.RegisterGameTickListener(new Action<float>(this.CheckAnimationFrame), 50);
                 EnsureAnimatorReady();
                 UpdateMeshes();
             }
@@ -416,7 +414,8 @@ namespace ElectricalProgressive.Content.Block.ECrusher
                 var z = BedZ0 + MessyZ[i] * (BedZ1 - BedZ0);
                 var y = ShaftTopY + (i >= 6 ? 0.045f : (i % 3) * 0.012f);
 
-                var scale = (layFlat ? 0.32f : 0.48f) * scaleJitter;
+                // Предметы в наземном хранилище (Messy12) рисуются в масштабе 1.
+                var scale = (layFlat ? 1f : 0.48f) * scaleJitter;
                 piece.Scale(origin, scale, scale, scale);
                 if (layFlat)
                     piece.Rotate(origin, 0f, 0f, 90f * GameMath.DEG2RAD);
@@ -930,6 +929,7 @@ namespace ElectricalProgressive.Content.Block.ECrusher
                 return;
 
             EnsureAnimatorReady();
+            StartSound();
             if (AnimUtil == null) return;
 
             var beh = GetBehavior<BEBehaviorECrusher>();
@@ -950,6 +950,8 @@ namespace ElectricalProgressive.Content.Block.ECrusher
 
         private void StopAnimation()
         {
+            StopSound();
+
             if (Api?.Side != EnumAppSide.Client || AnimUtil == null)
                 return;
 
@@ -958,49 +960,33 @@ namespace ElectricalProgressive.Content.Block.ECrusher
                 AnimUtil.StopAnimation("work-on");
             }
         }
-        
-        private void CheckAnimationFrame(float dt)
+
+        private void StartSound()
         {
-            if (Api?.Side != EnumAppSide.Client || AnimUtil == null!)
+            if (_crushSound != null || Api?.Side != EnumAppSide.Client || _capi == null || _soundCrusher == null)
                 return;
 
-            const int startFrame = 280;
-            if (AnimUtil.activeAnimationsByAnimCode.ContainsKey("work-on"))
+            _crushSound = _capi.World.LoadSound(new SoundParams()
             {
-                var currentTime = Api.World.ElapsedMilliseconds;
-                _lastAnimationCheckTime = currentTime;
+                Location = _soundCrusher,
+                ShouldLoop = true,
+                Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f),
+                DisposeOnFinish = false,
+                Volume = 0.7f,
+                Range = 22f
+            });
 
-                var currentFrame = AnimUtil.animator.Animations[0].CurrentFrame;
-                if (currentFrame >= startFrame && _lastSoundFrame != startFrame)
-                {
-                    PlayCrusherSound();
-                    _lastSoundFrame = startFrame;
-                }
-                else if ((int)currentFrame < startFrame)
-                {
-                    _lastSoundFrame = -1;
-                }
-            }
-            else
-            {
-                _lastSoundFrame = -1;
-            }
+            _crushSound?.Start();
         }
 
-        private void PlayCrusherSound()
+        private void StopSound()
         {
-            if (Api?.Side != EnumAppSide.Client)
+            if (_crushSound == null)
                 return;
 
-            var capi = Api as ICoreClientAPI;
-            capi.World.PlaySoundAt(
-                _soundCrusher,
-                Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5,
-                null,
-                false,
-                32,
-                1f
-            );
+            _crushSound.Stop();
+            _crushSound.Dispose();
+            _crushSound = null;
         }
 
         #endregion
@@ -1154,6 +1140,7 @@ namespace ElectricalProgressive.Content.Block.ECrusher
 
         public override void OnBlockUnloaded()
         {
+            StopSound();
             base.OnBlockUnloaded();
             this._clientDialog?.TryClose();
 
