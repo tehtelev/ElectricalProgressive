@@ -726,6 +726,11 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             UpdateState(RecipeProgress);
         }
 
+        // Крицу кладут — слиток уже выбран. Раньше вызов стоял после проверки
+        // клиентского окна, а на сервере окна нет, и выбор не случался.
+        if (Api?.Side == EnumAppSide.Server)
+            TryAutoSelectBloom();
+
         if (slotid == 0 && Api.Side == EnumAppSide.Client)
         {
             UpdateMesh(0);
@@ -739,11 +744,6 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             return;
 
         this._clientDialog.SingleComposer.ReCompose();
-        if (Api?.Side == EnumAppSide.Server)
-        {
-            FindMatchingRecipe(ref CurrentRecipe, ref CurrentRecipeName, inventory[0]);
-            MarkDirty();
-        }
     }
 
     public static bool FindMatchingRecipe(ref HammerRecipe currentRecipe, ref string currentRecipeName, ItemSlot inputSlot)
@@ -780,6 +780,11 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             StopAnimation();
             return;
         }
+
+        if (Api.Side == EnumAppSide.Server &&
+            string.IsNullOrEmpty(SelectedProductKey) &&
+            !_work.Active)
+            TryAutoSelectBloom();
 
         if (!string.IsNullOrEmpty(SelectedProductKey))
         {
@@ -1059,7 +1064,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             {
                 this._clientDialog =
                   new GuiDialogHammer(this.DialogTitle, this.Inventory, this.Pos, this.Api as ICoreClientAPI);
-                this._clientDialog.Update(RecipeProgress);
+                this._clientDialog.Update(RecipeProgress, CurrentRecipeName);
                 return (GuiDialogBlockEntity)this._clientDialog;
             }));
         return true;
@@ -1142,7 +1147,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         var api = this.Api;
         if ((api != null ? (api.Side == EnumAppSide.Client ? 1 : 0) : 0) == 0 || this._clientDialog == null)
             return;
-        this._clientDialog.Update(RecipeProgress);
+        this._clientDialog.Update(RecipeProgress, CurrentRecipeName);
     }
 
     public override void ToTreeAttributes(ITreeAttribute tree)
@@ -1239,6 +1244,10 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             return;
         }
 
+        // У крицы одно изделие — слиток. Список не открываем.
+        if (HammerSmithing.IsBloom(InputSlot?.Itemstack))
+            return;
+
         var groups = SmithingRecipesForInput()
             .GroupBy(HammerSmithing.ProductKey)
             .Where(g => !string.IsNullOrEmpty(g.Key))
@@ -1293,6 +1302,54 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             _clientDialog?.Update(RecipeProgress, CurrentRecipeName);
     }
 
+    /// <summary>
+    /// У крицы один рецепт — слиток. Наковальня выбирает его сама, молот тоже.
+    /// </summary>
+    private void TryAutoSelectBloom()
+    {
+        if (Api?.Side != EnumAppSide.Server || _work.Active)
+            return;
+
+        var key = BloomProductKey();
+        if (string.IsNullOrEmpty(key))
+            return;
+
+        if (!string.Equals(SelectedProductKey, key, StringComparison.Ordinal))
+            SelectProduct(key);
+    }
+
+    /// <summary>
+    /// Имя слитка, в который куётся лежащая крица. Для подписи в окне,
+    /// пока сервер ещё не прислал выбранный рецепт.
+    /// </summary>
+    public string BloomProductName()
+    {
+        var key = BloomProductKey();
+        if (string.IsNullOrEmpty(key))
+            return "";
+
+        return SmithingRecipesForInput()
+            .FirstOrDefault(r => HammerSmithing.ProductKey(r) == key)
+            ?.Output?.ResolvedItemstack?.GetName() ?? "";
+    }
+
+    private string BloomProductKey()
+    {
+        if (!HammerSmithing.IsBloom(InputSlot?.Itemstack))
+            return "";
+
+        var groups = SmithingRecipesForInput()
+            .GroupBy(HammerSmithing.ProductKey)
+            .Where(g => !string.IsNullOrEmpty(g.Key))
+            .ToList();
+        if (groups.Count == 0)
+            return "";
+
+        var ingot = groups.FirstOrDefault(g =>
+            g.Key.Contains(":ingot", StringComparison.OrdinalIgnoreCase));
+        return (ingot ?? groups[0]).Key;
+    }
+
     public SmithingRecipe? ResolveSmithingRecipe()
     {
         if (string.IsNullOrEmpty(SelectedProductKey) || Api == null)
@@ -1313,9 +1370,8 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
 
             var metal = _work.Metal;
             var byProduct = all.FirstOrDefault(r =>
-                HammerSmithing.IsIngotRecipe(r) &&
                 HammerSmithing.ProductKey(r) == SelectedProductKey &&
-                OutputMatchesMetal(r, metal));
+                HammerSmithing.IsRecipeForWork(r, metal));
             if (byProduct != null)
                 return byProduct;
         }
@@ -1326,24 +1382,8 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
 
         var workable = stack!.Collectible.GetCollectibleInterface<IAnvilWorkable>();
         return workable?.GetMatchingRecipes(stack)?
-            .FirstOrDefault(r => HammerSmithing.IsIngotRecipe(r) &&
+            .FirstOrDefault(r => !HammerSmithing.OutputIsInput(r, stack) &&
                                  HammerSmithing.ProductKey(r) == SelectedProductKey);
-    }
-
-    private static bool OutputMatchesMetal(SmithingRecipe recipe, string metal)
-    {
-        if (string.IsNullOrEmpty(metal))
-            return false;
-
-        var output = recipe.Output?.ResolvedItemstack?.Collectible?.Code?.Path;
-        if (!string.IsNullOrEmpty(output) &&
-            output.EndsWith("-" + metal, StringComparison.OrdinalIgnoreCase))
-            return true;
-
-        var ingredient = recipe.Ingredient?.ResolvedItemStack?.Collectible?.Code?.Path
-                         ?? recipe.Ingredient?.Code?.Path;
-        return ingredient != null &&
-               ingredient.EndsWith("-" + metal, StringComparison.OrdinalIgnoreCase);
     }
 
     private void AddSmithingEnergy(int amount)
@@ -1364,7 +1404,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (temp < CraftStartTemp)
         {
             SetWorkTemperature(Math.Min(temp + safeAmount * HeatPerEnergy, CraftStartTemp));
-            RecipeProgress = _work.Active ? _work.MatchRatio(recipe) : 0f;
+            RecipeProgress = _work.Active ? _work.WorkProgress(recipe) : 0f;
             SetForging(false);
             UpdateState(RecipeProgress);
             MarkDirty();
@@ -1394,10 +1434,13 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             if (!HammerSmithing.IsWorkableInput(InputSlot?.Itemstack))
                 return false;
 
-            var metal = InputSlot.Itemstack.Collectible.LastCodePart();
+            var source = InputSlot.Itemstack;
+            var metal = HammerSmithing.WorkMetal(source);
+            var fromPlate = HammerSmithing.IsPlate(source);
+            var bloom = source.Collectible as ItemIronBloom;
             _workTemperature = GetInputTemperature();
             ConsumeOneIngot();
-            _work.Begin(Api, metal, recipe);
+            _work.Begin(Api, metal, recipe, fromPlate, bloom);
             PublishSmithingProgress(recipe);
             return true;
         }
@@ -1418,8 +1461,8 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             return true;
         }
 
-        // Двигать нечего. Следующий слиток не засыпаем пачкой: выше 6 слоёв
-        // клетка не существует, и лишние воксели раньше просто пропадали.
+        // Двигать нечего. Следующий слиток или пластину не засыпаем пачкой:
+        // выше 6 слоёв клетка не существует, и лишние воксели раньше пропадали.
         if (!_work.HasEmptyRequired(recipe))
             return false;
 
@@ -1428,8 +1471,9 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
             if (!InputIsWorkMetal())
                 return false;
 
+            var added = HammerSmithing.VoxelCount(InputSlot.Itemstack);
             ConsumeOneIngot();
-            _work.IngotReserve = ItemIngot.VoxelCount;
+            _work.IngotReserve = added;
             _workTemperature = Math.Max(_workTemperature, GetInputTemperature());
         }
 
@@ -1446,7 +1490,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
 
     private void PublishSmithingProgress(SmithingRecipe recipe)
     {
-        RecipeProgress = _work.MatchRatio(recipe);
+        RecipeProgress = _work.WorkProgress(recipe);
         UpdateState(RecipeProgress);
     }
 
@@ -1494,6 +1538,9 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (count <= 0 || string.IsNullOrEmpty(metal) || Api?.World == null)
             return null;
 
+        if (metal.Equals("blistersteel", StringComparison.OrdinalIgnoreCase))
+            metal = "steel";
+
         var item = Api.World.GetItem(new AssetLocation("game:metalbit-" + metal));
         return item == null ? null : new ItemStack(item, count);
     }
@@ -1519,8 +1566,8 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
     private bool InputIsWorkMetal()
     {
         var stack = InputSlot?.Itemstack;
-        return HammerSmithing.IsIngot(stack) &&
-               string.Equals(stack!.Collectible.LastCodePart(), _work.Metal, StringComparison.OrdinalIgnoreCase);
+        return HammerSmithing.IsWorkMetal(stack) &&
+               string.Equals(HammerSmithing.WorkMetal(stack!), _work.Metal, StringComparison.OrdinalIgnoreCase);
     }
 
     private List<SmithingRecipe> SmithingRecipesForInput()
@@ -1534,7 +1581,7 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (list == null || list.Count == 0)
             return [];
 
-        return list.Where(HammerSmithing.IsIngotRecipe).ToList();
+        return list.Where(r => !HammerSmithing.OutputIsInput(r, stack)).ToList();
     }
 
     private MeshData? GenWorkpieceMesh()
@@ -1542,7 +1589,10 @@ public class BlockEntityEHammer : BlockEntityGenericTypedContainer, ITexPosition
         if (_capi == null || string.IsNullOrEmpty(_work.Metal))
             return null;
 
-        var item = Api.World.GetItem(new AssetLocation("game:workitem-" + _work.Metal));
+        var code = _work.FromBloom
+            ? "game:ironbloom"
+            : "game:workitem-" + _work.Metal;
+        var item = Api.World.GetItem(new AssetLocation(code));
         if (item == null)
             return null;
 

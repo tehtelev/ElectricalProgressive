@@ -184,39 +184,38 @@ public class BEBehaviorElectricalProgressive : BlockEntityBehavior
         // тип частиц
         ParticlesType = MyMiniLib.GetAttributeInt(this.Block, "particlesType", 0);
 
-        // получаем позиции частиц из атрибутов блока
-        ParticlesOffsetPos?.Clear(); // чистим данные из сохранений
+        // Новый список, не Clear: поток asyncparticles в этот момент перебирает старый.
         var arrayOffsetPos = MyMiniLib.GetAttributeArrayArrayFloat(this.Block, "particlesOffsetPos", new float[1][] { [0, 0, 0] });
+        var offsets = new List<Vec3d>(arrayOffsetPos?.Length ?? 0);
         if (arrayOffsetPos != null)
         {
             for (int i = 0; i < arrayOffsetPos.Length; i++)
             {
-                Vec3d buf = new Vec3d(
-                    arrayOffsetPos[i][0],
-                    arrayOffsetPos[i][1],
-                    arrayOffsetPos[i][2]
-                );
+                var row = arrayOffsetPos[i];
+                if (row == null || row.Length < 3)
+                    continue;
 
-                ParticlesOffsetPos.Add(buf);
+                offsets.Add(new Vec3d(row[0], row[1], row[2]));
             }
         }
 
-        // получаем привязку частиц к фрэймам анимации
-        ParticlesFramesAnim?.Clear(); // чистим данные из сохранений
+        ParticlesOffsetPos = offsets;
+
         var arrayFrames = MyMiniLib.GetAttributeArrayArrayInt(this.Block, "particlesFramesAnim", new int[1][] { [-1, -1] });
+        var frames = new List<int[]>(arrayFrames?.Length ?? 0);
         if (arrayFrames != null)
         {
             for (int i = 0; i < arrayFrames.Length; i++)
             {
-                int[] buf =
-                [
-                    arrayFrames[i][0],
-                    arrayFrames[i][1]
-                ];
+                var row = arrayFrames[i];
+                if (row == null || row.Length < 2)
+                    continue;
 
-                ParticlesFramesAnim.Add(buf);
+                frames.Add([row[0], row[1]]);
             }
         }
+
+        ParticlesFramesAnim = frames;
     }
 
 
@@ -246,11 +245,15 @@ public class BEBehaviorElectricalProgressive : BlockEntityBehavior
                 break;
         }
 
+        // Ссылка на список, который уже не будут чистить. Поле могут подменить новым.
+        var positions = ParticlesOffsetPos;
+        var frames = ParticlesFramesAnim;
+
         // Спавн частиц в указанных позициях
-        if (ParticlesOffsetPos != null && ParticlesOffsetPos.Count > 0)
+        if (positions != null && positions.Count > 0)
         {
             int k = 0;
-            foreach (var partPos in ParticlesOffsetPos)
+            foreach (var partPos in positions)
             {
                 // Обработка prepareBurnout
                 if (prepareBurnout)
@@ -268,10 +271,10 @@ public class BEBehaviorElectricalProgressive : BlockEntityBehavior
                 if (ParticlesType > 1 && !hasBurnout && !prepareBurnout)
                 {
                     // Проверяем, что индекс k существует в ParticlesFramesAnim
-                    bool framesValid = ParticlesFramesAnim != null && k < ParticlesFramesAnim.Count;
+                    bool framesValid = frames != null && k < frames.Count;
 
                     // Если нет кадров анимации или они не заданы (значения -1)
-                    if (!framesValid || ParticlesFramesAnim[k][0] == -1 || ParticlesFramesAnim[k][1] == -1)
+                    if (!framesValid || frames[k][0] == -1 || frames[k][1] == -1)
                     {
                         ParticleManager.SpawnParticlesAsync(manager, Blockentity.Pos.ToVec3d().Offset(partPos), ParticlesType);
                     }
@@ -281,7 +284,7 @@ public class BEBehaviorElectricalProgressive : BlockEntityBehavior
                         if (AnimUtil?.animator != null && AnimUtil.animator.Animations.Length > 0)
                         {
                             float currentFrame = AnimUtil.animator.Animations[0].CurrentFrame;
-                            if (currentFrame > ParticlesFramesAnim[k][0] && currentFrame < ParticlesFramesAnim[k][1])
+                            if (currentFrame > frames[k][0] && currentFrame < frames[k][1])
                             {
                                 ParticleManager.SpawnParticlesAsync(manager, Blockentity.Pos.ToVec3d().Offset(partPos), ParticlesType);
                             }
@@ -834,6 +837,11 @@ public class BEBehaviorElectricalProgressive : BlockEntityBehavior
         this.allEparams = AllEparamss;
         this.dirty = true;
         this.Update();
+
+        // Позиции живут в json блока. Сохранённая копия иначе остаётся
+        // на старом месте после правки смещения.
+        if (Block?.Attributes != null)
+            GetParticles();
     }
 
 

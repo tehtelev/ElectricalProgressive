@@ -23,6 +23,13 @@ public sealed class HammerWorkpiece
     /// Выше 6 слоёв их не кладём и пачкой в рецепт не засыпаем.
     /// </summary>
     public int IngotReserve;
+    public bool FromBloom;
+
+    /// <summary>
+    /// Сколько вокселей отличалось от рецепта в момент постановки заготовки.
+    /// Уже верные клетки в прогресс не входят.
+    /// </summary>
+    public int InitialWork;
 
     public int MetalCount
     {
@@ -47,6 +54,8 @@ public sealed class HammerWorkpiece
         RecipeId = -1;
         RemovedMetal = 0;
         IngotReserve = 0;
+        FromBloom = false;
+        InitialWork = 0;
     }
 
     public void Read(ITreeAttribute tree)
@@ -56,6 +65,8 @@ public sealed class HammerWorkpiece
         RecipeId = tree.GetInt("workRecipeId", -1);
         RemovedMetal = tree.GetInt("workRemoved");
         IngotReserve = tree.GetInt("workIngotReserve");
+        FromBloom = tree.GetBool("workFromBloom");
+        InitialWork = tree.GetInt("workInitial");
         Voxels = BlockEntityAnvil.deserializeVoxels(tree.GetBytes("workVoxels"));
         if (!Active)
             Voxels = new byte[16, 6, 16];
@@ -68,16 +79,32 @@ public sealed class HammerWorkpiece
         tree.SetInt("workRecipeId", RecipeId);
         tree.SetInt("workRemoved", RemovedMetal);
         tree.SetInt("workIngotReserve", IngotReserve);
+        tree.SetBool("workFromBloom", FromBloom);
+        tree.SetInt("workInitial", InitialWork);
         tree.SetBytes("workVoxels", Active ? BlockEntityAnvil.serializeVoxels(Voxels) : Array.Empty<byte>());
     }
 
-    public void Begin(ICoreAPI api, string metal, SmithingRecipe recipe)
+    public void Begin(ICoreAPI api, string metal, SmithingRecipe recipe, bool fromPlate, ItemIronBloom? bloom)
     {
         Metal = metal;
         RecipeId = recipe.RecipeId;
         RemovedMetal = 0;
         IngotReserve = 0;
-        ItemIngot.CreateVoxelsFromIngot(api, ref Voxels, metal.Equals("blistersteel", StringComparison.OrdinalIgnoreCase));
+        FromBloom = false;
+        if (bloom != null && HammerSmithing.TryCreateIronBloomVoxels(bloom, ref Voxels))
+            FromBloom = true;
+        else if (bloom != null)
+            api.Logger.Warning("Автомолот не смог взять форму железной крицы и ставит слиток.");
+
+        if (!FromBloom)
+        {
+            if (fromPlate)
+                ItemMetalPlate.CreateVoxels(ref Voxels);
+            else
+                ItemIngot.CreateVoxelsFromIngot(api, ref Voxels, metal.Equals("blistersteel", StringComparison.OrdinalIgnoreCase));
+        }
+
+        InitialWork = WorkLeft(recipe);
         Active = true;
     }
 
@@ -192,38 +219,56 @@ public sealed class HammerWorkpiece
         return true;
     }
 
-    public float MatchRatio(SmithingRecipe recipe)
+    /// <summary>
+    /// Доля уже исправленных клеток. Знаменатель — только те воксели,
+    /// которые в начале отличались от рецепта, а не весь слиток.
+    /// </summary>
+    public float WorkProgress(SmithingRecipe recipe)
     {
-        if (recipe.Voxels == null)
+        if (recipe?.Voxels == null)
             return 0f;
 
+        var left = WorkLeft(recipe);
+        if (InitialWork <= 0)
+            InitialWork = left;
+        if (left > InitialWork)
+            InitialWork = left;
+        if (InitialWork <= 0)
+            return 1f;
+
+        return Math.Clamp((InitialWork - left) / (float)InitialWork, 0f, 1f);
+    }
+
+    /// <summary>
+    /// Клетки, которые ещё не такие, как в рецепте: пустое место слитка,
+    /// лишний металл и шлак. Уже верный металл сюда не входит.
+    /// </summary>
+    public int WorkLeft(SmithingRecipe recipe)
+    {
+        if (recipe?.Voxels == null)
+            return 0;
+
         var ymax = AnvilHeight(recipe);
-        var need = 0;
-        var got = 0;
-        var extra = 0;
+        var xLim = Math.Min(16, recipe.Voxels.GetLength(0));
+        var zLim = Math.Min(16, recipe.Voxels.GetLength(2));
+        var left = 0;
         for (var x = 0; x < 16; x++)
         {
-            for (var y = 0; y < ymax; y++)
+            for (var y = 0; y < 6; y++)
             {
                 for (var z = 0; z < 16; z++)
                 {
-                    var metal = Voxels[x, y, z] == (byte)EnumVoxelMaterial.Metal;
-                    if (recipe.Voxels[x, y, z])
-                    {
-                        need++;
-                        if (metal)
-                            got++;
-                    }
-                    else if (metal)
-                    {
-                        extra++;
-                    }
+                    var inRecipe = x < xLim && z < zLim && y < ymax && recipe.Voxels[x, y, z];
+                    var desired = inRecipe
+                        ? (byte)EnumVoxelMaterial.Metal
+                        : (byte)EnumVoxelMaterial.Empty;
+                    if (Voxels[x, y, z] != desired)
+                        left++;
                 }
             }
         }
 
-        var denom = need + extra;
-        return denom == 0 ? 0f : got / (float)denom;
+        return left;
     }
 
     public int LeftoverMetal(SmithingRecipe recipe)

@@ -72,9 +72,7 @@ public class GuiDialogHammer : GuiDialogBlockEntity
         var progressBounds = ElementBounds.Fixed(65, 67, 155, 25);
         var recipeTextBounds = ElementBounds.Fixed(10, 112, 260, 20);
         var buttonBounds = ElementBounds.Fixed(10, 136, 170, 26);
-        var recipeLabel = string.IsNullOrEmpty(_recipeName)
-            ? Lang.Get("electricalprogressiveindustry:emetalforming-no-selection")
-            : _recipeName;
+        var recipeLabel = DisplayRecipeName();
 
         var bounds4 = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
         bounds4.BothSizing = ElementSizing.FitToChildren;
@@ -84,7 +82,7 @@ public class GuiDialogHammer : GuiDialogBlockEntity
             .WithFixedAlignmentOffset(-GuiStyle.DialogToScreenPadding, 0.0);
 
         this.ClearComposers();
-        this.SingleComposer = this.capi.Gui
+        var composer = this.capi.Gui
             .CreateCompo("blockentityhammer" + this.BlockEntityPosition?.ToString(), bounds5)
             .AddShadedDialogBG(bounds4)
             .AddDialogTitleBar(this.DialogTitle, new Action(this.OnTitleBarClose))
@@ -96,10 +94,15 @@ public class GuiDialogHammer : GuiDialogBlockEntity
             // Слоты
             .AddItemSlotGrid((IInventory)this.Inventory, new Action<object>(this.SendInvPacket), 1, new int[1] { 0 }, bounds2, "inputSlot")
             .AddItemSlotGrid((IInventory)this.Inventory, new Action<object>(this.SendInvPacket), 1, new int[2] { 1,2 }, bounds3, "outputslot")
-            .AddDynamicText(recipeLabel, CairoFont.WhiteDetailText(), recipeTextBounds, "recipename")
-            .AddSmallButton(Lang.Get("electricalprogressiveindustry:emetalforming-select"),
-                OnSelectRecipe, buttonBounds)
+            .AddDynamicText(recipeLabel, CairoFont.WhiteDetailText(), recipeTextBounds, "recipename");
 
+        // У крицы одно изделие. Кнопку выбора не показываем.
+        if (!InputIsBloom())
+            composer = composer.AddSmallButton(
+                Lang.Get("electricalprogressiveindustry:emetalforming-select"),
+                OnSelectRecipe, buttonBounds);
+
+        this.SingleComposer = composer
             .EndChildElements()
             .Compose();
 
@@ -114,6 +117,26 @@ public class GuiDialogHammer : GuiDialogBlockEntity
     {
         _beHammer?.OpenRecipeSelector();
         return true;
+    }
+
+    private bool InputIsBloom()
+        => HammerSmithing.IsBloom(this.Inventory?[0]?.Itemstack);
+
+    private string DisplayRecipeName()
+    {
+        // Крица всегда становится своим слитком. Старое имя изделия от пластины
+        // или слитка в этой строке не оставляем.
+        if (InputIsBloom())
+        {
+            var peeked = _beHammer?.BloomProductName();
+            if (!string.IsNullOrEmpty(peeked))
+                return peeked;
+        }
+
+        if (!string.IsNullOrEmpty(_recipeName))
+            return _recipeName;
+
+        return Lang.Get("electricalprogressiveindustry:emetalforming-no-selection");
     }
 
     public void Update(float RecipeProgress, string? recipeName = null)
@@ -133,10 +156,7 @@ public class GuiDialogHammer : GuiDialogBlockEntity
         if (this.SingleComposer != null)
         {
             this.SingleComposer.GetCustomDraw("progressDrawer")?.Redraw();
-            var label = string.IsNullOrEmpty(_recipeName)
-                ? Lang.Get("electricalprogressiveindustry:emetalforming-no-selection")
-                : _recipeName;
-            this.SingleComposer.GetDynamicText("recipename")?.SetNewText(label);
+            this.SingleComposer.GetDynamicText("recipename")?.SetNewText(DisplayRecipeName());
         }
         this.lastRedrawMs = this.capi.ElapsedMilliseconds;
     }
