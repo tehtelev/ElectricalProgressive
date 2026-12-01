@@ -1,7 +1,7 @@
 ﻿[
   {
     "code": "ecable-32v",
-    "energyOperation": 5000,
+    "energyOperation": 2000,
     "ingredients": [
       {
         "type": "item",
@@ -36,7 +36,7 @@
   },
   {
     "code": "ecable-128v",
-    "energyOperation": 5000,
+    "energyOperation": 2000,
     "ingredients": [
       {
         "type": "item",
@@ -71,7 +71,7 @@
   },
 {
     "code": "hammer",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -102,7 +102,7 @@
   },
   {
     "code": "axe",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -132,7 +132,7 @@
   },
   {
     "code": "pickaxe",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -162,7 +162,7 @@
   },
   {
     "code": "shovel",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -192,7 +192,7 @@
   },
   {
     "code": "falx",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -223,7 +223,7 @@
   },
   {
     "code": "hoe",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -253,7 +253,7 @@
   },
   {
     "code": "prospectingpick",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -283,7 +283,7 @@
   },
   {
     "code": "hammerplate",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -313,7 +313,7 @@
   },
   {
     "code": "axeplate",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -343,7 +343,7 @@
   },
   {
     "code": "pickaxeplate",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -373,7 +373,7 @@
   },
   {
     "code": "shovelplate",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -403,7 +403,7 @@
   },
   {
     "code": "falxplate",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -433,7 +433,7 @@
   },
   {
     "code": "hoeplate",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -463,7 +463,7 @@
   },
   {
     "code": "prospectingpickplate",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -493,7 +493,7 @@
   },
   {
     "code": "nails",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",
@@ -518,7 +518,7 @@
   },
   {
     "code": "rod",
-    "energyOperation": 8000,
+    "energyOperation": 3000,
     "ingredients": [
       {
         "type": "item",

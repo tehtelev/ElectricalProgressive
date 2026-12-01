@@ -155,6 +155,8 @@
   "game:epress-title-gui": "Auto-Press",
   "game:esieve-title-gui": "Electric Sieve",
   "game:edrawing-title-gui": "Drawing Machine",
+  "game:eextruder-title-gui": "Extruder",
+  "block-eextruder-*": "Extruder",
   "game:ecrusher-title-gui": "Electric Crusher",
   "game:eblastfurnace-title-gui": "Electric Blast Furnace",
   "eblastfurnace-slot-charge": "Charge",

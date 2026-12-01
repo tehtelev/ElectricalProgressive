@@ -21,7 +21,7 @@ namespace ElectricalProgressive.Content.Block.EExtruder
         internal InventoryExtruder inventory;
         private GuiDialogExtruder _clientDialog;
         public override string InventoryClassName => "eextruder";
-        private readonly int _maxConsumption;
+        private int _maxConsumption = 200;
         private ICoreClientAPI _capi;
         private bool _wasCraftingLastTick;
 
@@ -57,7 +57,6 @@ namespace ElectricalProgressive.Content.Block.EExtruder
         private const string AnimPress = "work-press";
         private const string AnimUnload = "work-unload";
         private const int PressFrames = 100;
-        private const float PressImpactFrame = 90f;
         private const float OneShotSpeed = 2f;
         private const float LeverDoneFrame = 36f;
         private const float LoadDoneFrame = 80f;
@@ -92,7 +91,6 @@ namespace ElectricalProgressive.Content.Block.EExtruder
         private static Shape? _resultingShape;
         private BlockEntityAnimationUtil? AnimUtil => GetBehavior<BEBehaviorAnimatable>()?.animUtil;
         private bool _animatorReadyForFormed;
-        private int _lastSoundFrame = -1;
         private ExtruderAnimPhase _phase;
         private float _pressPeak;
 
@@ -122,10 +120,11 @@ namespace ElectricalProgressive.Content.Block.EExtruder
         //----------------------------------------------------------------------------------------------------------------------------
 
         private AssetLocation _soundPress;
+        private AssetLocation _soundMotor;
+        private ILoadedSound? _motorSound;
 
         public BlockEntityEExtruder()
         {
-            _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 100);
             this.inventory = new InventoryExtruder(4, InventoryClassName, (string)null, (ICoreAPI)null, null, this);
             inventory.SlotModified += OnSlotModified;
         }
@@ -257,6 +256,7 @@ namespace ElectricalProgressive.Content.Block.EExtruder
         public override void Initialize(ICoreAPI api)
         {
             base.Initialize(api);
+            _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 200);
             this.inventory.LateInitialize(InventoryClassName + "-" + this.Pos.X.ToString() + "/" + this.Pos.Y.ToString() + "/" + this.Pos.Z.ToString(), api);
             this.RegisterGameTickListener(new Action<float>(this.Every1000Ms), 1000);
 
@@ -277,6 +277,7 @@ namespace ElectricalProgressive.Content.Block.EExtruder
                 UpdateMeshes();
 
                 _soundPress = new AssetLocation("electricalprogressiveindustry:sounds/eextruder/extruder.ogg");
+                _soundMotor = new AssetLocation("electricalprogressiveindustry:sounds/eextruder/extruder-motor.ogg");
 
                 this.RegisterGameTickListener(new Action<float>(this.CheckAnimationFrame), 50);
                 EnsureAnimatorReady();
@@ -822,6 +823,7 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             if (beh == null || !StructureComplete)
             {
                 StopAnimation();
+                StopMotor();
                 return;
             }
 
@@ -854,6 +856,12 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             }
 
             _wasCraftingLastTick = isCraftingNow;
+
+            if (Api.Side == EnumAppSide.Client)
+            {
+                var machineOn = hasPower && hasRecipe && CurrentRecipe != null;
+                UpdateMotorSound(machineOn || _phase != ExtruderAnimPhase.Idle);
+            }
         }
 
         protected virtual void UpdateState(float progress)
@@ -882,7 +890,6 @@ namespace ElectricalProgressive.Content.Block.EExtruder
 
             _phase = ExtruderAnimPhase.Lever;
             _pressPeak = 0f;
-            _lastSoundFrame = -1;
             StartClip(AnimLever, OneShotSpeed);
         }
 
@@ -933,8 +940,8 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             StopClip(AnimPress);
             _phase = ExtruderAnimPhase.Unload;
             _pressPeak = 0f;
-            _lastSoundFrame = -1;
             StartClip(AnimUnload, OneShotSpeed);
+            PlayPressSound();
         }
 
         private void StopAnimation()
@@ -943,7 +950,6 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             {
                 _phase = ExtruderAnimPhase.Idle;
                 _pressPeak = 0f;
-                _lastSoundFrame = -1;
                 return;
             }
 
@@ -953,7 +959,6 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             StopClip(AnimLever);
             _phase = ExtruderAnimPhase.Idle;
             _pressPeak = 0f;
-            _lastSoundFrame = -1;
         }
 
         private bool MachineAnimRunning()
@@ -1022,8 +1027,8 @@ namespace ElectricalProgressive.Content.Block.EExtruder
 
             _phase = ExtruderAnimPhase.Press;
             _pressPeak = Math.Max(0f, RecipeProgress);
-            _lastSoundFrame = -1;
             StartClip(AnimPress, PressAnimationSpeed());
+            PlayPressSound();
         }
 
         private void AdvancePress()
@@ -1038,26 +1043,12 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             var util = AnimUtil;
             var press = util?.animator?.GetAnimationState(AnimPress);
             if (util == null || press is not { Active: true })
-            {
-                _lastSoundFrame = -1;
                 return;
-            }
 
             if (util.activeAnimationsByAnimCode.TryGetValue(AnimPress, out var meta))
                 meta.AnimationSpeed = PressAnimationSpeed();
 
-            var frame = Math.Clamp(RecipeProgress, 0f, 1f) * PressFrames;
-            press.CurrentFrame = frame;
-
-            if (frame >= PressImpactFrame && _lastSoundFrame < 0)
-            {
-                PlayPressSound();
-                _lastSoundFrame = (int)PressImpactFrame;
-            }
-            else if (frame < PressImpactFrame)
-            {
-                _lastSoundFrame = -1;
-            }
+            press.CurrentFrame = Math.Clamp(RecipeProgress, 0f, 1f) * PressFrames;
         }
 
         private void FinishUnloadIfDone()
@@ -1067,6 +1058,8 @@ namespace ElectricalProgressive.Content.Block.EExtruder
                 _phase = ExtruderAnimPhase.Idle;
                 if (IsForging && CurrentRecipe != null)
                     StartAnimation();
+                else
+                    StopMotor();
                 return;
             }
 
@@ -1078,6 +1071,8 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             _phase = ExtruderAnimPhase.Idle;
             if (IsForging && CurrentRecipe != null)
                 StartAnimation();
+            else
+                StopMotor();
         }
 
         private bool ClipActive(string code)
@@ -1103,19 +1098,59 @@ namespace ElectricalProgressive.Content.Block.EExtruder
                 AnimUtil?.StopAnimation(code);
         }
 
+        private void UpdateMotorSound(bool running)
+        {
+            if (running)
+                StartMotor();
+            else
+                StopMotor();
+        }
+
+        private void StartMotor()
+        {
+            if (_motorSound != null || Api?.Side != EnumAppSide.Client || _capi == null || _soundMotor == null)
+                return;
+
+            _motorSound = _capi.World.LoadSound(new SoundParams
+            {
+                Location = _soundMotor,
+                ShouldLoop = true,
+                Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f),
+                DisposeOnFinish = false,
+                Volume = 0.6f,
+                Range = 16f
+            });
+            _motorSound?.Start();
+        }
+
+        private void StopMotor()
+        {
+            if (_motorSound == null)
+                return;
+
+            _motorSound.Stop();
+            _motorSound.Dispose();
+            _motorSound = null;
+        }
+
         private void PlayPressSound()
         {
-            if (Api?.Side != EnumAppSide.Client)
+            PlayMachineSound(_soundPress, 1f);
+        }
+
+        private void PlayMachineSound(AssetLocation sound, float volume)
+        {
+            if (Api?.Side != EnumAppSide.Client || sound == null)
                 return;
 
             var capi = Api as ICoreClientAPI;
             capi.World.PlaySoundAt(
-                _soundPress,
+                sound,
                 Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5,
                 null,
                 false,
                 32,
-                1f
+                volume
             );
         }
 
@@ -1253,6 +1288,7 @@ namespace ElectricalProgressive.Content.Block.EExtruder
             }
 
             StopAnimation();
+            StopMotor();
 
             if (this.Api.Side == EnumAppSide.Client && this.AnimUtil != null!)
             {
@@ -1270,6 +1306,7 @@ namespace ElectricalProgressive.Content.Block.EExtruder
         public override void OnBlockUnloaded()
         {
             base.OnBlockUnloaded();
+            StopMotor();
             this._clientDialog?.TryClose();
 
             _mesh?.Dispose();

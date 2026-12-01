@@ -26,9 +26,9 @@
                 290
             ]
         ],
-        "maxConsumption": 100,
+        "maxConsumption": 200,
         "voltage": 128,
-        "maxCurrent": 100.0,
+        "maxCurrent": 200.0,
         "isolated": true,
         "isolatedEnvironment": true,
         "handbook": {

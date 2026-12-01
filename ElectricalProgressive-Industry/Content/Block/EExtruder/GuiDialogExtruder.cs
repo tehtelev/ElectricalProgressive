@@ -56,9 +56,9 @@ public class GuiDialogExtruder : GuiDialogBlockEntity
             itemSlot = (ItemSlot)null;
             
         // Слоты: 0,1 - вход, 2,3 - выход
-        var bounds1 = ElementBounds.Fixed(0.0, 0.0, 300.0, 160.0);
+        var bounds1 = ElementBounds.Fixed(0.0, 0.0, 330.0, 180.0);
         var inputSlotBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 5.0, 45.0, 1, 2);
-        var outputSlotBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 200.0, 70.0, 1, 1);
+        var outputSlotBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 196.0, 69.0, 2, 1);
         
         // Прогресс-бар (шире и выше)
         var progressBounds = ElementBounds.Fixed(55, 82, 140, 25);
@@ -86,7 +86,7 @@ public class GuiDialogExtruder : GuiDialogBlockEntity
             
             // Подписи
             .AddStaticText(Lang.Get("electricalprogressive:input"), CairoFont.WhiteDetailText(), ElementBounds.Fixed(10, 150, 50, 20))
-            .AddStaticText(Lang.Get("electricalprogressive:output"), CairoFont.WhiteDetailText(), ElementBounds.Fixed(230, 120, 50, 20))
+            .AddStaticText(Lang.Get("electricalprogressive:output"), CairoFont.WhiteDetailText(), ElementBounds.Fixed(196, 122, 110, 20))
             
             .EndChildElements()
             .Compose();

@@ -35,7 +35,7 @@ public class BEBehaviorEExtruder : BlockEntityBehavior, IElectricConsumer
     /// <summary>
     /// Максимальное потребление
     /// </summary>
-    private readonly int _maxConsumption;
+    private int _maxConsumption = 200;
     
     /// <summary>
     /// Прогресс текущего крафта (0-1)
@@ -46,7 +46,12 @@ public class BEBehaviorEExtruder : BlockEntityBehavior, IElectricConsumer
 
     public BEBehaviorEExtruder(BlockEntity blockEntity) : base(blockEntity)
     {
-        _maxConsumption = MyMiniLib.GetAttributeInt(this.Block, "maxConsumption", 100);
+    }
+
+    public override void Initialize(ICoreAPI api, JsonObject properties)
+    {
+        base.Initialize(api, properties);
+        _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 200);
     }
 
     public bool IsWorking
