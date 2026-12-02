@@ -117,10 +117,13 @@ public static class MachineConstructMeshUtils
         return adjustedIndex * 90;
     }
 
-    private static void SetRenderPass(MeshData mesh, EnumChunkRenderPass pass)
+    public static void SetRenderPass(MeshData mesh, EnumChunkRenderPass pass)
     {
         var ipf = mesh.IndicesPerFace > 0 ? mesh.IndicesPerFace : 3;
         var faces = Math.Max(1, mesh.IndicesCount / ipf);
+        if (faces * ipf != mesh.IndicesCount && mesh.IndicesCount > 0)
+            faces = Math.Max(1, mesh.IndicesCount / 3);
+
         if (mesh.RenderPassesAndExtraBits == null || mesh.RenderPassesAndExtraBits.Length != faces)
             mesh.RenderPassesAndExtraBits = new short[faces];
         mesh.RenderPassesAndExtraBits.Fill((short)pass);

@@ -267,18 +267,6 @@ public class MachineConstructMeshBuilder
     private static bool HasDrawables(MeshData? mesh)
         => mesh is { VerticesCount: > 0, IndicesCount: > 0 };
 
-    private static void SetRenderPass(MeshData mesh, EnumChunkRenderPass pass)
-    {
-        var ipf = mesh.IndicesPerFace > 0 ? mesh.IndicesPerFace : 3;
-        var faces = Math.Max(1, mesh.IndicesCount / ipf);
-        if (faces * ipf != mesh.IndicesCount && mesh.IndicesCount > 0)
-            faces = Math.Max(1, mesh.IndicesCount / 3);
-
-        if (mesh.RenderPassesAndExtraBits == null || mesh.RenderPassesAndExtraBits.Length != faces)
-            mesh.RenderPassesAndExtraBits = new short[faces];
-        mesh.RenderPassesAndExtraBits.Fill((short)pass);
-    }
-
     public MeshData? BuildMesh(ITesselatorAPI tesselator, ICoreClientAPI capi, MachineConstructState state, byte fillR, byte fillG, byte fillB, byte fillA)
     {
         // Строит mesh: если этап 0 и нет материалов — blueprint (TintBlueprint); иначе stage-shape с selective elements.
@@ -329,7 +317,7 @@ public class MachineConstructMeshBuilder
             if (!HasDrawables(mesh))
                 return null;
 
-            SetRenderPass(mesh!, EnumChunkRenderPass.Opaque);
+            MachineConstructMeshUtils.SetRenderPass(mesh!, EnumChunkRenderPass.Opaque);
             ApplyBlockShapeOffset(mesh!);
             mesh!.Translate(0f, 0.01f, 0f);
             return mesh;
