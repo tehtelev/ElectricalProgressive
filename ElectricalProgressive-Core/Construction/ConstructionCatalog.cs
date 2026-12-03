@@ -158,7 +158,7 @@ public static class ConstructionCatalog
         return block;
     }
 
-    static bool HasConstructionLevels(Block block)
+    public static bool HasConstructionLevels(Block block)
     {
         try
         {
