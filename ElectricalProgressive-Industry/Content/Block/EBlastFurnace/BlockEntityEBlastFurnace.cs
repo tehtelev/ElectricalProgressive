@@ -1,4 +1,5 @@
 using ElectricalProgressive.Content.Block;
+using ElectricalProgressive.Content.Gui;
 using ElectricalProgressive.RecipeSystem;
 using ElectricalProgressive.RecipeSystem.Recipe;
 using ElectricalProgressive.Utils;
@@ -121,7 +122,7 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
             5 => new ItemSlotBlastFurnaceMold(inv),
             0 or 1 or 4 => new ItemSlotBlastFurnaceCharge(inv),
             3 => new ItemSlotBlastFurnaceChance(inv),
-            _ => new ItemSlot(inv)
+            _ => new ItemSlot(inv) { BackgroundIcon = MachineSlotIcons.Ingot }
         };
 
         #region Анимации

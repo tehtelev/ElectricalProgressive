@@ -1,4 +1,5 @@
 using System;
+using ElectricalProgressive.Content.Gui;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
@@ -24,13 +25,21 @@ public class InventoryECloche : InventoryGeneric
 
     protected override ItemSlot NewSlot(int slotId)
     {
+        ItemSlot slot = slotId switch
+        {
+            0 => new ItemSlotClocheSingle(this),
+            >= 2 => new ItemSlotClocheOutput(this),
+            _ => new ItemSlot(this)
+        };
+
         if (slotId == 0)
-            return new ItemSlotClocheSingle(this);
+            slot.BackgroundIcon = MachineSlotIcons.Seed;
+        else if (slotId == 1)
+            slot.BackgroundIcon = MachineSlotIcons.Fertilizer;
+        else
+            slot.BackgroundIcon = MachineSlotIcons.Fruit;
 
-        if (slotId >= 2)
-            return new ItemSlotClocheOutput(this);
-
-        return new ItemSlot(this);
+        return slot;
     }
 
     public override bool CanContain(ItemSlot sinkSlot, ItemSlot sourceSlot)

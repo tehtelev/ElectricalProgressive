@@ -1,3 +1,5 @@
+using ElectricalProgressive.Content.Block.EBlastFurnace;
+using ElectricalProgressive.Content.Gui;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -101,4 +103,16 @@ public class InventoryHammer : InventoryGeneric
     public ItemSlot InputSlot => this[0];
     public ItemSlot OutputSlot => this[1];
     public ItemSlot SecondaryOutputSlot => this[2];
+
+    protected override ItemSlot NewSlot(int slotId)
+    {
+        var slot = base.NewSlot(slotId);
+        if (slotId == 0)
+            slot.BackgroundIcon = MachineSlotIcons.Ingot;
+        else if (slotId == 1)
+            slot.BackgroundIcon = MachineSlotIcons.Plate;
+        else if (slotId == 2)
+            slot.BackgroundIcon = BlastFurnaceSlotIcons.Chance;
+        return slot;
+    }
 }

@@ -8,6 +8,7 @@ using ElectricalProgressive.Content.Block.ESieve;
 using ElectricalProgressive.Content.Block.ESolenoid;
 using ElectricalProgressive.Content.Block.ECloche;
 using ElectricalProgressive.Content.Block.EWoodcutter;
+using ElectricalProgressive.Content.Gui;
 using ElectricalProgressive.Content.Block.Gauge;
 using ElectricalProgressive.Content.Block.PressForm;
 using ElectricalProgressive.Content.EAquaAccum;
@@ -104,6 +105,7 @@ public class ElectricalProgressiveIndustry : ModSystem
         this.capi = api;
         HandbookPatch.ApplyPatches(api);
         BlastFurnaceSlotIcons.Register(api);
+        MachineSlotIcons.Register(api);
     }
 
 }

@@ -1,4 +1,6 @@
+using ElectricalProgressive.Content.Block.EBlastFurnace;
 using ElectricalProgressive.Content.Block.EHammer;
+using ElectricalProgressive.Content.Gui;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -78,5 +80,19 @@ public class InventoryExtruder : InventoryGeneric
         }
 
         return null!;
+    }
+
+    protected override ItemSlot NewSlot(int slotId)
+    {
+        var slot = base.NewSlot(slotId);
+        if (slotId == 0)
+            slot.BackgroundIcon = MachineSlotIcons.Ingot;
+        else if (slotId == 1)
+            slot.BackgroundIcon = BlastFurnaceSlotIcons.Mold;
+        else if (slotId == 2)
+            slot.BackgroundIcon = MachineSlotIcons.Cable;
+        else if (slotId == 3)
+            slot.BackgroundIcon = BlastFurnaceSlotIcons.Chance;
+        return slot;
     }
 }

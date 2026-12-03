@@ -1,4 +1,5 @@
 using System;
+using ElectricalProgressive.Content.Gui;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
@@ -89,5 +90,15 @@ public class InventoryEWoodcutter : InventoryGeneric, ISlotProvider
     {
         base.ToTreeAttributes(tree);
         ResolveBlocksOrItems();
+    }
+
+    protected override ItemSlot NewSlot(int slotId)
+    {
+        var slot = base.NewSlot(slotId);
+        if (slotId == 0)
+            slot.BackgroundIcon = MachineSlotIcons.Sapling;
+        else
+            slot.BackgroundIcon = MachineSlotIcons.Log;
+        return slot;
     }
 }
