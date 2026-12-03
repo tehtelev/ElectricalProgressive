@@ -80,7 +80,7 @@
   "block-epress-*": "Auto-Press",
   "block-esieve-*": "Electric Sieve",
   "block-handbooktitle-esieve": "Usage",
-  "block-handbooktext-esieve": "Electric sieve for sorting crushed materials. Multiblock 5×3×3, 128 V. Assemble with steel plates, copper coils, iron and copper plates (RMB on controller). Supports hoppers.",
+  "block-handbooktext-esieve": "Electric sieve for sorting crushed materials. Multiblock 5×3×3, 128 V. Assemble with iron plates, copper coils, a 128 V motor and copper plates (RMB on controller). Supports hoppers.",
   "esieve-structure-complete": "Sieve assembled",
   "esieve-formed-hint": "Assembled electric sieve.",
   "block-handbooktitle-epress": "Usage",

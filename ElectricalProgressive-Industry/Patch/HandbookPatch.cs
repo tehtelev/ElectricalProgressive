@@ -466,22 +466,31 @@ public class HandbookPatch
                             allIngredients.Add([]);
 
                         var qty = (int)ing.Quantity;
+                        var code = (AssetLocation)ing.Code;
                         string[] variants = null;
                         try { variants = ing.AllowedVariants; } catch { /* dynamic */ }
 
-                        if (variants != null && variants.Length > 0)
+                        // После раскрытия код уже конкретный (sand-granite).
+                        // AllowedVariants при этом кусок имени («granite»), не полный код.
+                        var wildcard = code?.Path != null && code.Path.IndexOf('*') >= 0;
+                        if (wildcard && variants != null && variants.Length > 0)
                         {
-                            var domain = ((AssetLocation)ing.Code).Domain ?? "game";
+                            var domain = code.Domain ?? "game";
                             foreach (var v in variants)
                             {
+                                if (string.IsNullOrEmpty(v))
+                                    continue;
+
                                 var resolvedVar = GetOrCreateStack(new AssetLocation(domain, v), qty, capi.World);
+                                if (resolvedVar == null)
+                                    resolvedVar = GetOrCreateStack(new AssetLocation(domain, code.Path.Replace("*", v)), qty, capi.World);
                                 if (resolvedVar != null)
                                     allIngredients[ingIndex].Add(resolvedVar);
                             }
                         }
                         else
                         {
-                            foreach (var resolved in GetMatchingStacks((AssetLocation)ing.Code, qty, capi.World))
+                            foreach (var resolved in GetMatchingStacks(code, qty, capi.World))
                                 allIngredients[ingIndex].Add(resolved);
                         }
 

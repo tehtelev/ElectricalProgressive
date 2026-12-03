@@ -23,7 +23,7 @@
   "block-epress-*": "Prensa Automática",
   "block-esieve-*": "Tamiz eléctrico",
   "block-handbooktitle-esieve": "Uso",
-  "block-handbooktext-esieve": "Tamiz eléctrico para clasificar materiales triturados. Multibloque 5×3×3, 128 V. Ensamblar con placas de acero, bobinas de cobre, placas de hierro y cobre (clic derecho en el controlador). Admite tolvas.",
+  "block-handbooktext-esieve": "Tamiz eléctrico para clasificar materiales triturados. Multibloque 5×3×3, 128 V. Ensamblar con placas de hierro, bobinas de cobre, un motor de 128 V y placas de cobre (clic derecho en el controlador). Admite tolvas.",
   "esieve-structure-complete": "Tamiz ensamblado",
   "esieve-formed-hint": "Tamiz eléctrico ensamblado.",
   "block-handbooktitle-epress": "Uso",
