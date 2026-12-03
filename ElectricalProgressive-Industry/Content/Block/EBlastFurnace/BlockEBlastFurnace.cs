@@ -22,16 +22,6 @@ public class BlockEBlastFurnace : ImmersiveWireBlock, IMultiBlockInteract, IMult
     public bool IsFormed => Variant["state"] == "formed";
     public bool IsIncomplete => Variant["state"] == "incomplete";
 
-    public override byte[] GetLightHsv(IBlockAccessor blockAccess, BlockPos pos, ItemStack stack)
-    {
-        if (stack == null && pos != null &&
-            blockAccess.GetBlockEntity(pos) is BlockEntityEBlastFurnace furnace &&
-            furnace.IsConsumingEnergy())
-            return [7, 7, 11];
-
-        return base.GetLightHsv(blockAccess, pos, stack);
-    }
-
     private WorldInteraction[] _interactions = [];
 
     public override bool OnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection? blockSel)

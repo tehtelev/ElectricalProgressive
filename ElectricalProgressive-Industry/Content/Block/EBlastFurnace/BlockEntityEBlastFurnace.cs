@@ -180,15 +180,15 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
                 Api.World.BlockAccessor.MarkBlockDirty(Pos);
         }
 
-        private static void DisableFaces(ShapeElement elem)
+        /// <summary>Грань с Enabled=false тесселятор всё равно рисует. Пустая ячейка — нет.</summary>
+        private static void ClearFaces(ShapeElement elem)
         {
+            elem.Faces?.Clear();
             if (elem.FacesResolved == null)
                 return;
-            foreach (var face in elem.FacesResolved)
-            {
-                if (face != null)
-                    face.Enabled = false;
-            }
+
+            for (var i = 0; i < elem.FacesResolved.Length; i++)
+                elem.FacesResolved[i] = null;
         }
 
         /// <summary>
@@ -198,8 +198,7 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
         {
             if (string.Equals(elem.Name, "Cube52", StringComparison.OrdinalIgnoreCase))
             {
-                DisableFaces(elem);
-                elem.Faces?.Clear();
+                ClearFaces(elem);
                 if (elem.Children != null)
                 {
                     foreach (var child in elem.Children)
@@ -209,8 +208,7 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
                 return;
             }
 
-            DisableFaces(elem);
-            elem.Faces?.Clear();
+            ClearFaces(elem);
             if (elem.Children == null || elem.Children.Length == 0)
                 return;
 
@@ -329,6 +327,26 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
                 SetFaceGlow(child, glow);
         }
 
+        /// <summary>Накал только у детей Cube52. IndFurnc и железо пластины не красим.</summary>
+        private static void GlowSpiral(ShapeElement elem)
+        {
+            if (string.Equals(elem.Name, "Cube52", StringComparison.OrdinalIgnoreCase))
+            {
+                if (elem.Children == null)
+                    return;
+
+                foreach (var child in elem.Children)
+                    SetFaceGlow(child, 255);
+                return;
+            }
+
+            if (elem.Children == null)
+                return;
+
+            foreach (var child in elem.Children)
+                GlowSpiral(child);
+        }
+
         private static void SetVertexGlow(MeshData mesh, int level)
         {
             if (mesh.Flags == null)
@@ -380,9 +398,9 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
             if (cold == null || cold.VerticesCount <= 0)
                 return;
 
-            // Включённый горн: на меди спирали glow 255. generalGlowLevel — тот же канал.
+            // generalGlowLevel красит каждую грань, включая IndFurnc. Накал только на меди.
             foreach (var root in coilShape.Elements)
-                SetFaceGlow(root, 255);
+                GlowSpiral(root);
 
             _capi.Tesselator.TesselateShape(
                 "eblastfurnace-coil-hot",
@@ -390,7 +408,7 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
                 out var hot,
                 texSrc,
                 new Vec3f(0, 0, 0),
-                255, 0, 0,
+                0, 0, 0,
                 null,
                 null);
 
