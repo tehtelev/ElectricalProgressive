@@ -124,7 +124,7 @@ public class GuiDialogECloche : GuiDialogBlockEntity
     {
         _be = capi.World.BlockAccessor.GetBlockEntity(BlockEntityPosition) as BlockEntityECloche;
         float amount = _be?.Litres ?? 0f;
-        float cap = _be?.Capacity > 0f ? _be.Capacity : 10f;
+        float cap = _be?.Capacity > 0f ? _be.Capacity : 30f;
         float fill = GameMath.Clamp(amount / cap, 0f, 1f);
         double top = (1.0 - fill) * currentBounds.InnerHeight;
 

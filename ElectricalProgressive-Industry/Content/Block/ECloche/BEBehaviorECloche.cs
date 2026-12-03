@@ -51,6 +51,8 @@ public class BEBehaviorECloche : BlockEntityBehavior, IElectricConsumer
             return;
 
         entity.RefreshClimate();
+        var voltage = MyMiniLib.GetAttributeInt(Block, "voltage", 32);
+        stringBuilder.AppendLine(Lang.Get("electricalprogressivebasics:Voltage") + ": " + voltage + " " + Lang.Get("electricalprogressivebasics:V"));
         stringBuilder.AppendLine(StringHelper.Progressbar(PowerSetting * 100f / _maxConsumption));
         stringBuilder.AppendLine("└ " + Lang.Get("electricalprogressivebasics:Consumption") + ": " + PowerSetting + "/" + (int)entity.DesiredWatts + " " + Lang.Get("electricalprogressivebasics:W"));
         stringBuilder.AppendLine("└ " + entity.CropTitle());

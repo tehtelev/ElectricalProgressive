@@ -35,6 +35,17 @@
     "maxCurrent": 20.0,
     "isolated": true,
     "isolatedEnvironment": true,
+    "handbook": {
+      "groupBy": [
+        "ewoodcutter-*"
+      ],
+      "extraSections": [
+        {
+          "title": "electricalprogressiveindustry:block-handbooktitle-ewoodcutter",
+          "text": "electricalprogressiveindustry:block-handbooktext-ewoodcutter"
+        }
+      ]
+    },
 
     "plantSaplingRadius": 3,
     "treeChopRadius": 5,

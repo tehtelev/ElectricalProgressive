@@ -131,6 +131,9 @@ public class BEBehaviorEWoodcutter : BlockEntityBehavior, IElectricConsumer
         //проверяем не сгорел ли прибор
         if (Api.World.BlockAccessor.GetBlockEntity(Blockentity.Pos) is BlockEntityEWoodcutter entity)
         {
+            var voltage = MyMiniLib.GetAttributeInt(Block, "voltage", 32);
+            stringBuilder.AppendLine(Lang.Get("electricalprogressivebasics:Voltage") + ": " + voltage + " " + Lang.Get("electricalprogressivebasics:V"));
+
             if (IsBurned)
             {
                 stringBuilder.AppendLine(Lang.Get("Burned"));
