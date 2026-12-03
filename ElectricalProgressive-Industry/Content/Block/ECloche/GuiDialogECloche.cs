@@ -33,9 +33,6 @@ public class GuiDialogECloche : GuiDialogBlockEntity
 
         _be = capi.World.BlockAccessor.GetBlockEntity(BlockEntityPosition) as BlockEntityECloche;
         SingleComposer?.GetCustomDraw("waterDrawer")?.Redraw();
-        SingleComposer?.GetCustomDraw("seedHint")?.Redraw();
-        SingleComposer?.GetCustomDraw("fertHint")?.Redraw();
-        SingleComposer?.GetCustomDraw("outHint")?.Redraw();
         SingleComposer?.GetDynamicText("statusText")?.SetNewText(StatusText());
         _lastRedrawMs = capi.ElapsedMilliseconds;
     }
@@ -64,11 +61,8 @@ public class GuiDialogECloche : GuiDialogBlockEntity
             .AddDialogTitleBar(DialogTitle, OnTitleBarClose)
             .BeginChildElements(bg)
             .AddItemSlotGrid(Inventory, SendInvPacket, 1, [0], seed, "seed")
-            .AddDynamicCustomDraw(seed, OnSeedHint, "seedHint")
             .AddItemSlotGrid(Inventory, SendInvPacket, 1, [1], fert, "fert")
-            .AddDynamicCustomDraw(fert, OnFertHint, "fertHint")
             .AddItemSlotGrid(Inventory, SendInvPacket, 4, [2, 3, 4, 5], outputs, "output")
-            .AddDynamicCustomDraw(outputs, OnOutputHint, "outHint")
             .AddSmallButton(AutoLabel(), OnToggleAuto, autoBtn, EnumButtonStyle.Small, "autoBtn")
             .AddDynamicCustomDraw(status, OnStatusBg, "statusBg")
             .AddDynamicText(StatusText(), CairoFont.WhiteDetailText(), ElementBounds.Fixed(6, top + 82, 268, 142), "statusText")
@@ -76,102 +70,6 @@ public class GuiDialogECloche : GuiDialogBlockEntity
             .AddDynamicCustomDraw(tank, OnWaterDraw, "waterDrawer")
             .EndChildElements()
             .Compose();
-    }
-
-    private void OnSeedHint(Context ctx, ImageSurface surface, ElementBounds bounds)
-    {
-        if (Inventory?[0]?.Empty != true)
-            return;
-
-        HintBg(ctx, bounds);
-        double cx = bounds.InnerWidth / 2;
-        double cy = bounds.InnerHeight / 2 + 4;
-        ctx.SetSourceRGBA(0.85, 0.75, 0.35, 0.85);
-        ctx.Arc(cx, cy + 4, 6, 0, Math.PI * 2);
-        ctx.Fill();
-        ctx.SetSourceRGBA(0.35, 0.7, 0.32, 0.9);
-        ctx.MoveTo(cx, cy + 2);
-        ctx.CurveTo(cx - 10, cy - 10, cx - 2, cy - 18, cx, cy - 14);
-        ctx.CurveTo(cx + 2, cy - 18, cx + 10, cy - 10, cx, cy + 2);
-        ctx.Fill();
-        ctx.SetSourceRGBA(0.25, 0.55, 0.22, 0.9);
-        ctx.MoveTo(cx, cy + 2);
-        ctx.LineTo(cx, cy - 12);
-        ctx.Stroke();
-    }
-
-    private void OnFertHint(Context ctx, ImageSurface surface, ElementBounds bounds)
-    {
-        if (Inventory?[1]?.Empty != true)
-            return;
-
-        HintBg(ctx, bounds);
-        double cx = bounds.InnerWidth / 2;
-        double cy = bounds.InnerHeight / 2;
-        ctx.SetSourceRGBA(0.55, 0.38, 0.22, 0.9);
-        RoundRect(ctx, cx - 11, cy - 8, 22, 18, 3);
-        ctx.Fill();
-        ctx.SetSourceRGBA(0.7, 0.52, 0.3, 0.95);
-        RoundRect(ctx, cx - 8, cy - 14, 16, 8, 3);
-        ctx.Fill();
-        ctx.SetSourceRGBA(0.9, 0.82, 0.4, 0.95);
-        ctx.Arc(cx - 4, cy + 2, 2.2, 0, Math.PI * 2);
-        ctx.Fill();
-        ctx.Arc(cx + 3, cy + 4, 2.2, 0, Math.PI * 2);
-        ctx.Fill();
-        ctx.Arc(cx, cy - 1, 2.0, 0, Math.PI * 2);
-        ctx.Fill();
-    }
-
-    private void OnOutputHint(Context ctx, ImageSurface surface, ElementBounds bounds)
-    {
-        double slot = bounds.InnerHeight;
-        for (int i = 0; i < 4; i++)
-        {
-            if (Inventory?[2 + i]?.Empty != true)
-                continue;
-
-            ctx.Save();
-            ctx.Translate(i * slot, 0);
-            HintBg(ctx, slot, slot);
-            double cx = slot / 2;
-            double cy = slot / 2;
-            ctx.SetSourceRGBA(0.75, 0.78, 0.55, 0.9);
-            ctx.MoveTo(cx - 8, cy - 2);
-            ctx.LineTo(cx, cy + 8);
-            ctx.LineTo(cx + 8, cy - 2);
-            ctx.ClosePath();
-            ctx.Fill();
-            ctx.SetSourceRGBA(0.55, 0.6, 0.4, 0.9);
-            ctx.Rectangle(cx - 3, cy - 10, 6, 10);
-            ctx.Fill();
-            ctx.Restore();
-        }
-    }
-
-    private static void HintBg(Context ctx, ElementBounds bounds)
-        => HintBg(ctx, bounds.InnerWidth, bounds.InnerHeight);
-
-    private static void HintBg(Context ctx, double w, double h)
-    {
-        ctx.SetSourceRGBA(0, 0, 0, 0.12);
-        ctx.Rectangle(4, 4, w - 8, h - 8);
-        ctx.Fill();
-    }
-
-    private static void RoundRect(Context ctx, double x, double y, double w, double h, double r)
-    {
-        ctx.NewPath();
-        ctx.MoveTo(x + r, y);
-        ctx.LineTo(x + w - r, y);
-        ctx.Arc(x + w - r, y + r, r, -Math.PI / 2, 0);
-        ctx.LineTo(x + w, y + h - r);
-        ctx.Arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
-        ctx.LineTo(x + r, y + h);
-        ctx.Arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
-        ctx.LineTo(x, y + r);
-        ctx.Arc(x + r, y + r, r, Math.PI, 3 * Math.PI / 2);
-        ctx.ClosePath();
     }
 
     private void OnStatusBg(Context ctx, ImageSurface surface, ElementBounds currentBounds)

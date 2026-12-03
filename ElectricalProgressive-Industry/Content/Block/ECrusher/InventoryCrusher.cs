@@ -1,3 +1,5 @@
+using ElectricalProgressive.Content.Block.EBlastFurnace;
+using ElectricalProgressive.Content.Gui;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -70,5 +72,17 @@ public class InventoryCrusher : InventoryGeneric
         }
 
         return null!;
+    }
+
+    protected override ItemSlot NewSlot(int slotId)
+    {
+        var slot = base.NewSlot(slotId);
+        if (slotId == 0)
+            slot.BackgroundIcon = BlastFurnaceSlotIcons.Ore;
+        else if (slotId == 1)
+            slot.BackgroundIcon = MachineSlotIcons.Nugget;
+        else if (slotId == 2)
+            slot.BackgroundIcon = BlastFurnaceSlotIcons.Chance;
+        return slot;
     }
 }

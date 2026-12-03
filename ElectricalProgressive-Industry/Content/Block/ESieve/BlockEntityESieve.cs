@@ -57,8 +57,7 @@ namespace ElectricalProgressive.Content.Block.ESieve
         private static Shape? _resultingShape;
         private BlockEntityAnimationUtil? AnimUtil => GetBehavior<BEBehaviorAnimatable>()?.animUtil;
         private bool _animatorReadyForFormed;
-        private int _lastSoundFrame = -1;
-        private long _lastAnimationCheckTime;
+        private ILoadedSound? _ambientSound;
 
         private Facing _facing = Facing.None;
         public BEBehaviorElectricalProgressive ElectricalProgressive => GetBehavior<BEBehaviorElectricalProgressive>();
@@ -164,7 +163,6 @@ namespace ElectricalProgressive.Content.Block.ESieve
             {
                 _capi = api as ICoreClientAPI;
                 _soundSieve = new AssetLocation("electricalprogressiveindustry:sounds/esieve/sieve.ogg");
-                this.RegisterGameTickListener(CheckAnimationFrame, 50);
                 EnsureAnimatorReady();
             }
         }
@@ -319,34 +317,18 @@ namespace ElectricalProgressive.Content.Block.ESieve
 
             try
             {
-                // Распределяем выходы по 25 слотам
-                for (int i = 0; i < CurrentRecipe.Outputs.Length && i < OUTPUT_SLOTS_COUNT; i++)
+                for (int i = 0; i < CurrentRecipe.Outputs.Length; i++)
                 {
                     var output = CurrentRecipe.Outputs[i];
-                    if (output == null) continue;
-                    
-                    if (Api.World.Rand.NextDouble() <= output.Chance)
-                    {
-                        var outputItem = output.ResolvedItemstack?.Clone();
-                        if (outputItem != null && outputItem.StackSize > 0)
-                        {
-                            TryMergeOrSpawn(outputItem, GetOutputSlot(i));
-                        }
-                    }
-                }
+                    if (output == null)
+                        continue;
 
-                // Если в рецепте больше выходов чем слотов - выкидываем в мир
-                for (int i = OUTPUT_SLOTS_COUNT; i < CurrentRecipe.Outputs.Length; i++)
-                {
-                    var output = CurrentRecipe.Outputs[i];
-                    if (output != null && Api.World.Rand.NextDouble() <= output.Chance)
-                    {
-                        var outputItem = output.ResolvedItemstack?.Clone();
-                        if (outputItem != null)
-                        {
-                            Api.World.SpawnItemEntity(outputItem, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
-                        }
-                    }
+                    if (Api.World.Rand.NextDouble() > output.Chance)
+                        continue;
+
+                    var outputItem = output.ResolvedItemstack?.Clone();
+                    if (outputItem != null && outputItem.StackSize > 0)
+                        PlaceOutput(outputItem);
                 }
 
                 // Расход ингредиентов
@@ -382,31 +364,55 @@ namespace ElectricalProgressive.Content.Block.ESieve
             }
         }
 
-        private void TryMergeOrSpawn(ItemStack stack, ItemSlot targetSlot)
+        /// <summary>
+        /// Сначала докладывает в слот с тем же предметом, где есть место.
+        /// Иначе занимает пустой выход. В мир — только когда все 25 заняты.
+        /// </summary>
+        private void PlaceOutput(ItemStack stack)
         {
-            if (targetSlot.Empty)
-            {
-                targetSlot.Itemstack = stack;
-            }
-            else if (targetSlot.Itemstack.Collectible == stack.Collectible &&
-                    targetSlot.Itemstack.StackSize < targetSlot.Itemstack.Collectible.MaxStackSize)
-            {
-                var freeSpace = targetSlot.Itemstack.Collectible.MaxStackSize - targetSlot.Itemstack.StackSize;
-                var toAdd = Math.Min(freeSpace, stack.StackSize);
+            if (stack.StackSize <= 0 || Api?.World == null)
+                return;
 
-                targetSlot.Itemstack.StackSize += toAdd;
+            for (int i = 0; i < OUTPUT_SLOTS_COUNT && stack.StackSize > 0; i++)
+            {
+                var slot = GetOutputSlot(i);
+                var held = slot.Itemstack;
+                if (held?.Collectible == null)
+                    continue;
+                if (!held.Equals(Api.World, stack, GlobalConstants.IgnoredStackAttributes))
+                    continue;
+                if (held.StackSize >= held.Collectible.MaxStackSize)
+                    continue;
+
+                var toAdd = Math.Min(held.Collectible.MaxStackSize - held.StackSize, stack.StackSize);
+                held.StackSize += toAdd;
                 stack.StackSize -= toAdd;
+                slot.MarkDirty();
+            }
 
-                if (stack.StackSize > 0)
-                {
-                    Api.World.SpawnItemEntity(stack, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
-                }
-            }
-            else
+            for (int i = 0; i < OUTPUT_SLOTS_COUNT && stack.StackSize > 0; i++)
             {
-                Api.World.SpawnItemEntity(stack, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
+                var slot = GetOutputSlot(i);
+                if (!slot.Empty)
+                    continue;
+
+                var max = Math.Max(1, stack.Collectible?.MaxStackSize ?? stack.StackSize);
+                if (stack.StackSize <= max)
+                {
+                    slot.Itemstack = stack;
+                    slot.MarkDirty();
+                    return;
+                }
+
+                var part = stack.Clone();
+                part.StackSize = max;
+                slot.Itemstack = part;
+                stack.StackSize -= max;
+                slot.MarkDirty();
             }
-            targetSlot.MarkDirty();
+
+            if (stack.StackSize > 0)
+                Api.World.SpawnItemEntity(stack, Pos.ToVec3d().Add(0.5, 0.5, 0.5));
         }
 
         #endregion
@@ -419,6 +425,7 @@ namespace ElectricalProgressive.Content.Block.ESieve
             if (beh == null || !StructureComplete)
             {
                 StopAnimation();
+                StopSound();
                 _wasSievingLastTick = false;
                 return;
             }
@@ -431,6 +438,7 @@ namespace ElectricalProgressive.Content.Block.ESieve
             {
                 if (!_wasSievingLastTick)
                     StartAnimation();
+                StartSound();
 
                 if (CurrentRecipe != null && CurrentRecipe.EnergyOperation > 0)
                 {
@@ -441,6 +449,7 @@ namespace ElectricalProgressive.Content.Block.ESieve
             else if (_wasSievingLastTick)
             {
                 StopAnimation();
+                StopSound();
                 MarkDirty(true);
             }
 
@@ -452,17 +461,28 @@ namespace ElectricalProgressive.Content.Block.ESieve
         /// </summary>
         private void SievingFxTick(float dt)
         {
-            if (Api?.Side != EnumAppSide.Client || !StructureComplete)
+            if (Api?.Side != EnumAppSide.Client)
                 return;
 
-            var beh = GetBehavior<BEBehaviorESieve>();
-            if (beh == null || beh.PowerSetting <= 0 || InputSlot.Empty)
-                return;
+            var animating = AnimUtil?.activeAnimationsByAnimCode?.ContainsKey("work-on") == true;
+            var sieving = false;
+            if (StructureComplete)
+            {
+                var beh = GetBehavior<BEBehaviorESieve>();
+                if (beh != null && beh.PowerSetting > 0 && !InputSlot.Empty)
+                {
+                    sieving = _wasSievingLastTick ||
+                              (beh.PowerSetting >= _maxConsumption * 0.1f &&
+                               FindMatchingRecipe(ref CurrentRecipe, ref CurrentRecipeName, inventory) &&
+                               CurrentRecipe != null);
+                }
+            }
 
-            var sieving = _wasSievingLastTick ||
-                          (beh.PowerSetting >= _maxConsumption * 0.1f &&
-                           FindMatchingRecipe(ref CurrentRecipe, ref CurrentRecipeName, inventory) &&
-                           CurrentRecipe != null);
+            if (sieving || animating)
+                StartSound();
+            else
+                StopSound();
+
             if (!sieving)
                 return;
 
@@ -693,48 +713,39 @@ namespace ElectricalProgressive.Content.Block.ESieve
             }
         }
         
-        private void CheckAnimationFrame(float dt)
+        private void StartSound()
         {
-            if (Api?.Side != EnumAppSide.Client || AnimUtil == null)
+            if (Api?.Side != EnumAppSide.Client || _capi == null || _soundSieve == null)
                 return;
 
-            const int startFrame = 280;
-            if (AnimUtil.activeAnimationsByAnimCode.ContainsKey("work-on") && AnimUtil.animator != null)
+            if (_ambientSound != null)
             {
-                var currentTime = Api.World.ElapsedMilliseconds;
-                _lastAnimationCheckTime = currentTime;
+                if (!_ambientSound.IsDisposed && !_ambientSound.IsPlaying)
+                    _ambientSound.Start();
+                return;
+            }
 
-                var currentFrame = AnimUtil.animator.Animations[0].CurrentFrame;
-                if (currentFrame >= startFrame && _lastSoundFrame != startFrame)
-                {
-                    PlaySieveSound();
-                    _lastSoundFrame = startFrame;
-                }
-                else if ((int)currentFrame < startFrame)
-                {
-                    _lastSoundFrame = -1;
-                }
-            }
-            else
+            _ambientSound = _capi.World.LoadSound(new SoundParams
             {
-                _lastSoundFrame = -1;
-            }
+                Location = _soundSieve,
+                ShouldLoop = true,
+                Position = Pos.ToVec3f().Add(0.5f, 0.5f, 0.5f),
+                DisposeOnFinish = false,
+                Volume = 1f,
+                Range = 32f,
+                Pitch = 1f
+            });
+            _ambientSound?.Start();
         }
 
-        private void PlaySieveSound()
+        private void StopSound()
         {
-            if (Api?.Side != EnumAppSide.Client)
+            if (_ambientSound == null)
                 return;
 
-            var capi = Api as ICoreClientAPI;
-            capi.World.PlaySoundAt(
-                _soundSieve,
-                Pos.X + 0.5, Pos.Y + 0.5, Pos.Z + 0.5,
-                null,
-                false,
-                32,
-                1f
-            );
+            _ambientSound.Stop();
+            _ambientSound.Dispose();
+            _ambientSound = null;
         }
 
         #endregion
@@ -859,6 +870,7 @@ namespace ElectricalProgressive.Content.Block.ESieve
             }
 
             StopAnimation();
+            StopSound();
 
             if (this.Api.Side == EnumAppSide.Client && this.AnimUtil != null!)
             {
@@ -871,6 +883,7 @@ namespace ElectricalProgressive.Content.Block.ESieve
 
         public override void OnBlockUnloaded()
         {
+            StopSound();
             base.OnBlockUnloaded();
             this._clientDialog?.TryClose();
 

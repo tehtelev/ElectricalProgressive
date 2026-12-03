@@ -1,4 +1,5 @@
 // InventorySieve.cs
+using ElectricalProgressive.Content.Gui;
 using Vintagestory.API.Common;
 using Vintagestory.API.MathTools;
 
@@ -62,5 +63,13 @@ public class InventorySieve : InventoryGeneric
         }
 
         return null!;
+    }
+
+    protected override ItemSlot NewSlot(int slotId)
+    {
+        var slot = base.NewSlot(slotId);
+        if (slotId == 0)
+            slot.BackgroundIcon = MachineSlotIcons.Gravel;
+        return slot;
     }
 }
