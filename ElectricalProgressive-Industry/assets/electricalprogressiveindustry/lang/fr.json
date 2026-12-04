@@ -23,7 +23,7 @@
   "block-epress-*": "Presse automatique",
   "block-esieve-*": "Tamis électrique",
   "block-handbooktitle-esieve": "Utilisation",
-  "block-handbooktext-esieve": "Tamis électrique pour trier les matériaux broyés. Multibloc 5×3×3, 128 V. Assemblage avec plaques d'acier, bobines de cuivre, plaques de fer et de cuivre (clic droit sur le contrôleur). Prend en charge les trémies.",
+  "block-handbooktext-esieve": "Tamis électrique pour trier les matériaux broyés. Multibloc 5×3×3, 128 V. Assemblage avec plaques de fer, bobines de cuivre, un moteur 128 V et plaques de cuivre (clic droit sur le contrôleur). Prend en charge les trémies.",
   "esieve-structure-complete": "Tamis assemblé",
   "esieve-formed-hint": "Tamis électrique assemblé.",
   "block-handbooktitle-epress": "Utilisation",

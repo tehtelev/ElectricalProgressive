@@ -211,7 +211,7 @@
                     "requireStacks": [
                         {
                             "type": "item",
-                            "code": "game:metalplate-steel",
+                            "code": "game:metalplate-iron",
                             "quantity": 8
                         }
                     ]
@@ -469,9 +469,9 @@
                     "actionLangCode": "game:rollers-construct",
                     "requireStacks": [
                         {
-                            "type": "item",
-                            "code": "game:metalplate-iron",
-                            "quantity": 4
+                            "type": "block",
+                            "code": "electricalprogressivebasics:emotor-tier3-stator",
+                            "quantity": 1
                         },
                         {
                             "type": "item",

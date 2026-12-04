@@ -67,7 +67,7 @@
         "maxCurrent": 5.0,
         "isolated": true,
         "isolatedEnvironment": true,
-        "capacityLitres": 10,
+        "capacityLitres": 30,
         "transitionSpeedMul": {
             "perish": 0.5
         },
@@ -108,6 +108,12 @@
     "shapeInventory": {
         "base": "block/ecloche/ecloche",
         "rotateY": 0
+    },
+    "guiTransform": {
+        "origin": { "x": 0.5, "y": 1.27, "z": 0.5 },
+        "translation": { "x": 0, "y": -0.77, "z": 0 },
+        "rotation": { "x": -22, "y": 135, "z": 0 },
+        "scale": 0.33
     },
     "textures": {
         "farmdry": {

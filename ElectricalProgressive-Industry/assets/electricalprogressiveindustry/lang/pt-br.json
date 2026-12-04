@@ -23,7 +23,7 @@
   "block-epress-*": "Prensa Automática",
   "block-esieve-*": "Peneira elétrica",
   "block-handbooktitle-esieve": "Uso",
-  "block-handbooktext-esieve": "Peneira elétrica para classificar materiais triturados. Multibloco 5×3×3, 128 V. Montagem com placas de aço, bobinas de cobre, placas de ferro e cobre (clique direito no controlador). Suporta funis.",
+  "block-handbooktext-esieve": "Peneira elétrica para classificar materiais triturados. Multibloco 5×3×3, 128 V. Montagem com placas de ferro, bobinas de cobre, um motor de 128 V e placas de cobre (clique direito no controlador). Suporta funis.",
   "esieve-structure-complete": "Peneira montada",
   "esieve-formed-hint": "Peneira elétrica montada.",
   "block-handbooktitle-epress": "Uso",

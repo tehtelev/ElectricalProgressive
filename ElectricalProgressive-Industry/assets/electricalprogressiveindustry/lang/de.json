@@ -23,7 +23,7 @@
   "block-epress-*": "Auto-Presse",
   "block-esieve-*": "Elektrisches Sieb",
   "block-handbooktitle-esieve": "Verwendung",
-  "block-handbooktext-esieve": "Elektrisches Sieb zum Sortieren zerkleinerter Materialien. Multiblock 5×3×3, 128 V. Zusammenbau mit Stahlplatten, Kupferspulen, Eisen- und Kupferplatten (RMB auf Controller). Unterstützt Trichter.",
+  "block-handbooktext-esieve": "Elektrisches Sieb zum Sortieren zerkleinerter Materialien. Multiblock 5×3×3, 128 V. Zusammenbau mit Eisenplatten, Kupferspulen, einem 128-V-Motor und Kupferplatten (RMB auf Controller). Unterstützt Trichter.",
   "esieve-structure-complete": "Sieb zusammengebaut",
   "esieve-formed-hint": "Zusammengebautes elektrisches Sieb.",
   "block-handbooktitle-epress": "Verwendung",

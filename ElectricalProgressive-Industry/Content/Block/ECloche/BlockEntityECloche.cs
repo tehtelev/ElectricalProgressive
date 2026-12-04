@@ -64,7 +64,7 @@ public class BlockEntityECloche : BlockEntityOpenableContainer
     private bool _suppress;
     private bool _plantChanged;
     private long _nextSync;
-    private float _capacity = 10f;
+    private float _capacity = 30f;
     private int _maxConsumption = 40;
     private float _fertProgress;
     private bool _shownMoist;
@@ -122,7 +122,7 @@ public class BlockEntityECloche : BlockEntityOpenableContainer
             _inventory.TransitionableSpeedMulByType = Block.Attributes["transitionSpeedMul"].AsObject<Dictionary<EnumTransitionType, float>>();
         if (Block?.Attributes?["spoilSpeedMulByFoodCat"].Exists == true)
             _inventory.PerishableFactorByFoodCategory = Block.Attributes["spoilSpeedMulByFoodCat"].AsObject<Dictionary<EnumFoodCategory, float>>();
-        _capacity = MyMiniLib.GetAttributeFloat(Block, "capacityLitres", 10f);
+        _capacity = MyMiniLib.GetAttributeFloat(Block, "capacityLitres", 30f);
         _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 40);
         if (Litres > _capacity)
             Litres = _capacity;

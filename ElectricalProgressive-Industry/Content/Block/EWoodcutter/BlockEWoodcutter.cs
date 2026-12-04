@@ -1,4 +1,7 @@
+using ElectricalProgressive.Utils;
+using System.Text;
 using Vintagestory.API.Common;
+using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
@@ -50,5 +53,21 @@ public class BlockEWoodcutter : BlockEBase
             return;
 
         world.BlockAccessor.BreakBlock(upPos, null);
+    }
+
+    public override void GetHeldItemInfo(ItemSlot inSlot, StringBuilder dsc, IWorldAccessor world, bool withDebugInfo)
+    {
+        base.GetHeldItemInfo(inSlot, dsc, world, withDebugInfo);
+        dsc.AppendLine(Lang.Get("electricalprogressivebasics:Voltage") + ": " +
+                       MyMiniLib.GetAttributeInt(inSlot.Itemstack.Block, "voltage", 0) + " " +
+                       Lang.Get("electricalprogressivebasics:V"));
+        dsc.AppendLine(Lang.Get("electricalprogressivebasics:Consumption") + ": " +
+                       MyMiniLib.GetAttributeFloat(inSlot.Itemstack.Block, "maxConsumption", 0) + " " +
+                       Lang.Get("electricalprogressivebasics:W"));
+        dsc.AppendLine(Lang.Get("electricalprogressivebasics:WResistance") + ": " +
+                       (MyMiniLib.GetAttributeBool(inSlot.Itemstack.Block, "isolatedEnvironment", false)
+                           ? Lang.Get("electricalprogressivebasics:Yes")
+                           : Lang.Get("electricalprogressivebasics:No")));
+        dsc.AppendLine();
     }
 }

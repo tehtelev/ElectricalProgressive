@@ -75,8 +75,8 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
         private CollectibleObject _nowTesselatingObj;
         private SmithingWorkItemRenderer? _resourceRenderer;
         private BlastFurnaceCoilRenderer? _coilRenderer;
-        private MeshData? _coilGlowMesh;
         private bool _coilMeshReady;
+        private bool _spiralLit;
 
         private static readonly Vec3f[] NuggetPileOffsets =
         [
@@ -141,7 +141,10 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
                 return;
 
             if (_animatorReadyForFormed && AnimUtil.animator != null)
+            {
+                EnsureCoilGlowMesh();
                 return;
+            }
 
             PrepareAnimUtil(Api, InventoryClassName);
             AnimUtil.InitializeAnimator(
@@ -152,6 +155,7 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
             _animatorReadyForFormed = true;
             StartHeldAnim("power");
             StartHeldAnim("lever");
+            EnsureCoilGlowMesh();
         }
 
         public bool IsConsumingEnergy()
@@ -160,30 +164,198 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
             return beh != null && beh.PowerSetting > 0;
         }
 
-        private static void DisableFaces(ShapeElement elem)
+        /// <summary>
+        /// Свет как у включённого горна: один раз на включении и выключении, не каждый тик.
+        /// </summary>
+        private void RefreshSpiralLight()
         {
+            var hot = IsConsumingEnergy();
+            if (hot == _spiralLit || Api?.World == null)
+                return;
+
+            _spiralLit = hot;
+            if (Api.Side == EnumAppSide.Server)
+                MarkDirty(true);
+            else
+                Api.World.BlockAccessor.MarkBlockDirty(Pos);
+        }
+
+        /// <summary>Грань с Enabled=false тесселятор всё равно рисует. Пустая ячейка — нет.</summary>
+        private static void ClearFaces(ShapeElement elem)
+        {
+            elem.Faces?.Clear();
             if (elem.FacesResolved == null)
                 return;
+
+            for (var i = 0; i < elem.FacesResolved.Length; i++)
+                elem.FacesResolved[i] = null;
+        }
+
+        /// <summary>
+        /// В Cube52 всё вложенное — спираль. Сам куб и предки без граней, чужие ветки срезаны.
+        /// </summary>
+        private static void KeepOnlyCoils(ShapeElement elem)
+        {
+            if (string.Equals(elem.Name, "Cube52", StringComparison.OrdinalIgnoreCase))
+            {
+                ClearFaces(elem);
+                if (elem.Children != null)
+                {
+                    foreach (var child in elem.Children)
+                        PaintSpiral(child);
+                }
+
+                return;
+            }
+
+            ClearFaces(elem);
+            if (elem.Children == null || elem.Children.Length == 0)
+                return;
+
+            ShapeElement branch = null;
+            foreach (var child in elem.Children)
+            {
+                if (HoldsCube52(child))
+                {
+                    branch = child;
+                    break;
+                }
+            }
+
+            if (branch == null)
+            {
+                elem.Children = System.Array.Empty<ShapeElement>();
+                return;
+            }
+
+            elem.Children = new[] { branch };
+            KeepOnlyCoils(branch);
+        }
+
+        private static bool HoldsCube52(ShapeElement elem)
+        {
+            if (string.Equals(elem.Name, "Cube52", StringComparison.OrdinalIgnoreCase))
+                return true;
+            if (elem.Children == null)
+                return false;
+            foreach (var child in elem.Children)
+            {
+                if (HoldsCube52(child))
+                    return true;
+            }
+
+            return false;
+        }
+
+        /// <summary>Железо Cube52 остаётся в корпусе. Всё вложенное — спираль, её рисуем отдельно.</summary>
+        private static void StripCoil(ShapeElement elem)
+        {
+            if (string.Equals(elem.Name, "Cube52", StringComparison.OrdinalIgnoreCase))
+            {
+                elem.Children = System.Array.Empty<ShapeElement>();
+                return;
+            }
+
+            if (elem.Children == null)
+                return;
+
+            foreach (var child in elem.Children)
+                StripCoil(child);
+        }
+
+        private static void PaintSpiral(ShapeElement elem)
+        {
+            PaintFaces(elem);
+            if (elem.Children == null)
+                return;
+
+            foreach (var child in elem.Children)
+                PaintSpiral(child);
+        }
+
+        private static void PaintFaces(ShapeElement elem)
+        {
+#pragma warning disable CS0618
+            if (elem.Faces != null)
+            {
+                foreach (var face in elem.Faces.Values)
+                {
+                    if (face == null)
+                        continue;
+                    face.ReflectiveMode = EnumReflectiveMode.Strong;
+                }
+            }
+#pragma warning restore CS0618
+
+            if (elem.FacesResolved == null)
+                return;
+
             foreach (var face in elem.FacesResolved)
             {
-                if (face != null)
-                    face.Enabled = false;
+                if (face == null)
+                    continue;
+                face.ReflectiveMode = EnumReflectiveMode.Strong;
             }
         }
 
-        private static void KeepOnlyCoils(ShapeElement elem, bool keepGeometry)
+        private static void SetFaceGlow(ShapeElement elem, int glow)
         {
-            if (!keepGeometry)
-                DisableFaces(elem);
+#pragma warning disable CS0618
+            if (elem.Faces != null)
+            {
+                foreach (var face in elem.Faces.Values)
+                {
+                    if (face != null)
+                        face.Glow = glow;
+                }
+            }
+#pragma warning restore CS0618
+
+            if (elem.FacesResolved != null)
+            {
+                foreach (var face in elem.FacesResolved)
+                {
+                    if (face != null)
+                        face.Glow = glow;
+                }
+            }
+
             if (elem.Children == null)
                 return;
-            var parentIs52 = string.Equals(elem.Name, "Cube52", StringComparison.OrdinalIgnoreCase);
+
             foreach (var child in elem.Children)
+                SetFaceGlow(child, glow);
+        }
+
+        /// <summary>Накал только у детей Cube52. IndFurnc и железо пластины не красим.</summary>
+        private static void GlowSpiral(ShapeElement elem)
+        {
+            if (string.Equals(elem.Name, "Cube52", StringComparison.OrdinalIgnoreCase))
             {
-                var childKeep = keepGeometry
-                    || (parentIs52 && child.Name is "Cube3" or "Cube153" or "Cube165");
-                KeepOnlyCoils(child, childKeep);
+                if (elem.Children == null)
+                    return;
+
+                foreach (var child in elem.Children)
+                    SetFaceGlow(child, 255);
+                return;
             }
+
+            if (elem.Children == null)
+                return;
+
+            foreach (var child in elem.Children)
+                GlowSpiral(child);
+        }
+
+        private static void SetVertexGlow(MeshData mesh, int level)
+        {
+            if (mesh.Flags == null)
+                return;
+
+            var glow = level & VertexFlags.GlowLevelBitMask;
+            var clear = ~VertexFlags.GlowLevelBitMask;
+            for (var i = 0; i < mesh.Flags.Length; i++)
+                mesh.Flags[i] = (mesh.Flags[i] & clear) | glow;
         }
 
         private void EnsureCoilGlowMesh()
@@ -206,32 +378,45 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
             foreach (var root in coilShape.Elements)
             {
                 root.ResolveReferences();
-                KeepOnlyCoils(root, false);
+                KeepOnlyCoils(root);
             }
+
+            // Тот же сдвиг корней, что у корпуса. Translate меша после тесселяции не нужен.
+            ShiftRootElementsX(coilShape, -16);
 
             var texSrc = new ShapeTextureSource(_capi, coilShape, "eblastfurnace-coil");
             _capi.Tesselator.TesselateShape(
                 "eblastfurnace-coil",
                 coilShape,
-                out var coilMesh,
+                out var cold,
                 texSrc,
                 new Vec3f(0, 0, 0),
-                255, 0, 0,
+                0, 0, 0,
                 null,
                 null);
 
-            if (coilMesh == null || coilMesh.VerticesCount <= 0)
+            if (cold == null || cold.VerticesCount <= 0)
                 return;
 
-            coilMesh = coilMesh.Clone();
-            coilMesh.SetVertexFlags(VertexFlags.GlowLevelBitMask);
-            coilMesh.Translate(-1f, 0f, 0f);
-            var rot = GetRotation();
-            if (rot != 0)
-                coilMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0, rot * GameMath.DEG2RAD, 0);
+            // generalGlowLevel красит каждую грань, включая IndFurnc. Накал только на меди.
+            foreach (var root in coilShape.Elements)
+                GlowSpiral(root);
 
-            _coilGlowMesh = coilMesh;
-            _coilRenderer?.SetMesh(coilMesh);
+            _capi.Tesselator.TesselateShape(
+                "eblastfurnace-coil-hot",
+                coilShape,
+                out var hot,
+                texSrc,
+                new Vec3f(0, 0, 0),
+                0, 0, 0,
+                null,
+                null);
+
+            cold = cold.Clone();
+            hot = hot != null && hot.VerticesCount > 0 ? hot.Clone() : cold.Clone();
+            SetVertexGlow(hot, 255);
+
+            _coilRenderer?.SetMeshes(cold, hot);
             _coilMeshReady = true;
         }
 
@@ -342,6 +527,7 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
 
             SetAnimFrame("power", _powerDisplay);
             SetAnimFrame("lever", _leverDisplay);
+            RefreshSpiralLight();
         }
 
         private void StartHeldAnim(string code)
@@ -535,6 +721,8 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
                 this.inventory.SlotModified += slotId => UpdateMeshes();
                 _resourceRenderer = new SmithingWorkItemRenderer(_capi, () => Pos, () => FindResourceSlot()?.Itemstack);
                 _capi.Event.RegisterRenderer(_resourceRenderer, EnumRenderStage.Opaque, "eblastfurnace-resource");
+                _coilRenderer = new BlastFurnaceCoilRenderer(_capi, this);
+                _capi.Event.RegisterRenderer(_coilRenderer, EnumRenderStage.Opaque, "eblastfurnace-coil");
                 UpdateMeshes();
 
                 _soundDoorOpen = new AssetLocation("game:sounds/block/cokeovendoor-open");
@@ -542,6 +730,7 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
 
                 // Если уже formed (загрузка мира / creative) — сразу готовим аниматор
                 EnsureAnimatorReady();
+                EnsureCoilGlowMesh();
                 RegisterGameTickListener(UpdatePowerIndicator, 1);
             }
         }
@@ -568,8 +757,14 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
             // уходит внутрь и не с той петли (у термогенератора offset нет).
             var animShape = shape.Clone();
             ShiftRootElementsX(animShape, -16);
+            if (animShape.Elements != null)
+            {
+                foreach (var root in animShape.Elements)
+                    StripCoil(root);
+            }
 
-            var src = AnimUtil.CreateMesh(cacheDictKey + "-formed-offx", animShape, out _resultingShape, null);
+            // Новый ключ: старый кэш ещё содержит спираль, и холодная медь закрывала бы накал.
+            var src = AnimUtil.CreateMesh(cacheDictKey + "-formed-offx-nocoil", animShape, out _resultingShape, null);
             _mesh = src?.Clone();
         }
 
@@ -1001,6 +1196,8 @@ namespace ElectricalProgressive.Content.Block.EBlastFurnace
 
         private void Every1000Ms(float dt)
         {
+            if (Api?.Side == EnumAppSide.Server)
+                RefreshSpiralLight();
         }
 
         protected virtual void UpdateState(float progress)

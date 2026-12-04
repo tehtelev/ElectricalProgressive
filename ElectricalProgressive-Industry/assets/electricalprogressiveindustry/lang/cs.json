@@ -23,7 +23,7 @@
   "block-epress-*": "Automatický lis",
   "block-esieve-*": "Elektrické síto",
   "block-handbooktitle-esieve": "Použití",
-  "block-handbooktext-esieve": "Elektrické síto na třídění drcených materiálů. Multiblok 5×3×3, 128 V. Sestavení ocelovými deskami, měděnými cívkami, železnými a měděnými deskami (PKM na kontroler). Podporuje násypky.",
+  "block-handbooktext-esieve": "Elektrické síto na třídění drcených materiálů. Multiblok 5×3×3, 128 V. Sestavení železnými deskami, měděnými cívkami, motorem na 128 V a měděnými deskami (PKM na kontroler). Podporuje násypky.",
   "esieve-structure-complete": "Síto sestaveno",
   "esieve-formed-hint": "Sestavené elektrické síto.",
   "block-handbooktitle-epress": "Použití",
