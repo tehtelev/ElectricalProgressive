@@ -550,7 +550,8 @@ public class BlockEntityETermoGenerator : BlockEntityGenericTypedContainer, IHea
         var stack = Inventory[0].Itemstack;
         var sizeFuel = 0; // размер топлива в генераторе
 
-        if (stack != null && stack.Collectible!=null &&  stack.Collectible.CombustibleProps != null)
+        if (stack != null && stack.Collectible!=null &&  stack.Collectible.CombustibleProps != null 
+            && stack.Collectible.CombustibleProps.BurnDuration > 0)
         {
             // смотрим сколько топлива в генераторе
             sizeFuel = (int)(stack.StackSize * 8.0F / stack.Collectible.MaxStackSize) + 1;
@@ -559,34 +560,37 @@ public class BlockEntityETermoGenerator : BlockEntityGenericTypedContainer, IHea
 
         
 
-        var rotY = Block.Shape.rotateY;
-        if (!MeshData.TryGetValue((sizeFuel, rotY), out var fuelMesh))
+        if (sizeFuel >= 1)
         {
-            // локальный mesh топлива (в model space «как south») → поворот как у блока → сдвиг в топку
-            _capi?.Tesselator.TesselateShape(this.Block,
-                Vintagestory.API.Common.Shape.TryGet(Api,
-                    "electricalprogressivebasics:shapes/block/termogenerator/toplivo/toplivo-" + sizeFuel + ".json"),
-                out fuelMesh);
+            var rotY = Block.Shape.rotateY;
+            if (!MeshData.TryGetValue((sizeFuel, rotY), out var fuelMesh))
+            {
+                // локальный mesh топлива (в model space «как south») → поворот как у блока → сдвиг в топку
+                _capi?.Tesselator.TesselateShape(this.Block,
+                    Vintagestory.API.Common.Shape.TryGet(Api,
+                        "electricalprogressivebasics:shapes/block/termogenerator/toplivo/toplivo-" + sizeFuel + ".json"),
+                    out fuelMesh);
 
-            _capi?.TesselatorManager.ThreadDispose();
+                _capi?.TesselatorManager.ThreadDispose();
+
+                if (fuelMesh != null)
+                {
+                    fuelMesh = fuelMesh.Clone();
+                    // в shape включена south (к люку hatchBase на +Z); крутим как block shape
+                    if (rotY != 0)
+                        fuelMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0, rotY * GameMath.DEG2RAD, 0);
+
+                    if (fuelMeshOffset.TryGetValue(rotY, out var offset) && offset != null)
+                        fuelMesh.Translate(offset.X, offset.Y, offset.Z);
+
+                    MeshData.TryAdd((sizeFuel, rotY), fuelMesh);
+                }
+            }
 
             if (fuelMesh != null)
             {
-                fuelMesh = fuelMesh.Clone();
-                // в shape включена south (к люку hatchBase на +Z); крутим как block shape
-                if (rotY != 0)
-                    fuelMesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0, rotY * GameMath.DEG2RAD, 0);
-
-                if (fuelMeshOffset.TryGetValue(rotY, out var offset) && offset != null)
-                    fuelMesh.Translate(offset.X, offset.Y, offset.Z);
-
-                MeshData.TryAdd((sizeFuel, rotY), fuelMesh);
+                mesher.AddMeshData(fuelMesh);
             }
-        }
-
-        if (fuelMesh != null)
-        {
-            mesher.AddMeshData(fuelMesh);
         }
 
 
