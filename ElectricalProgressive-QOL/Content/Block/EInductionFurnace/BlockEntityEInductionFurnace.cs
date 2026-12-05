@@ -21,7 +21,7 @@ enum EnumIndFurnacePacket
 
 public class BlockEntityEInductionFurnace : BlockEntityContainer
 {
-    public const float MaxTemperature = 1400f; // ограничение до железа
+    public const float MaxTemperature = 1550f; // ограничение до железа
 
     // Индукция греет шихту и доводит плавку быстрее обычного горна.
     public const float MeltSpeed = 4f;

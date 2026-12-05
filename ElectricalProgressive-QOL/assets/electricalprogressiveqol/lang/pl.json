@@ -104,6 +104,6 @@
   "block-eindfurnace-*": "Piec indukcyjny",
   "block-eindfurnace-burned-*": "Piec indukcyjny (spalony)",
   "block-handbooktitle-eindfurnace": "Użycie",
-  "block-handbooktext-eindfurnace": "Piec indukcyjny topi metal w wypalonym tyglu. Multiblok 2×2×2, 128 V, 400 W, do 1600 °C. Stawiany z księgi planów. Montaż: 6 żelaznych płyt i 2 złote pręty, potem płyta i 2 pręty z żelaza meteorytowego, potem 8 miedzianych cewek i płytka. Do tygla wkłada się sztabki, kawałki albo samorodki. Stop leje się do form.",
+  "block-handbooktext-eindfurnace": "Piec indukcyjny topi metal w wypalonym tyglu. Multiblok 2×2×2, 128 V, do 1550 °C. Do tygla wkłada się sztabki, kawałki albo samorodki. Stop wylewa się ręcznie z tygla do form.",
   "eindfurnace-title-gui": "Piec indukcyjny"
 }

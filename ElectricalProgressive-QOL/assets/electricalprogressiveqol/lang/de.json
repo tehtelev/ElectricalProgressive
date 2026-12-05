@@ -104,6 +104,6 @@
   "block-eindfurnace-*": "Induktionsofen",
   "block-eindfurnace-burned-*": "Induktionsofen (verbrannt)",
   "block-handbooktitle-eindfurnace": "Verwendung",
-  "block-handbooktext-eindfurnace": "Induktionsofen. Schmilzt Metall im gebrannten Tiegel. Multiblock 2×2×2, 128 V, 400 W, bis 1600 °C. Wird aus dem Konstruktionsbuch gesetzt. Aufbau: 6 Eisenplatten und 2 Goldstäbe, dann eine Meteoreisenplatte und 2 Meteoreisenstäbe, dann 8 Kupferspulen und eine Leiterplatte. In den Tiegel kommen Barren, Stücke oder Nuggets. Die Schmelze wird in Formen gegossen.",
+  "block-handbooktext-eindfurnace": "Induktionsofen. Schmilzt Metall im gebrannten Tiegel. Multiblock 2×2×2, 128 V, bis 1550 °C. In den Tiegel kommen Barren, Stücke oder Nuggets. Die Schmelze wird von Hand aus dem Tiegel in Formen gegossen.",
   "eindfurnace-title-gui": "Induktionsofen"
 }
