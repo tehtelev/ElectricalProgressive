@@ -37,10 +37,10 @@ public class GuiBlockEntityEWoodcutter : GuiDialogBlockEntity
 
         var dialog = ElementBounds.Fill.WithFixedPadding(20);
 
-        var dialogBounds = ElementBounds.Fixed(250, 60);
+        var dialogBounds = ElementBounds.Fixed(250, 140);
 
         var inputGrid = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, 0 + GuiStyle.TitleBarHeight, 1, 1);
-        var outputGrid = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, 48 + 20 + GuiStyle.TitleBarHeight, 5, 1);
+        var outputGrid = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, 48 + 20 + GuiStyle.TitleBarHeight, 5, 2);
 
         dialog.BothSizing = ElementSizing.FitToChildren;
         dialog.WithChildren([
@@ -56,7 +56,7 @@ public class GuiBlockEntityEWoodcutter : GuiDialogBlockEntity
             .BeginChildElements(dialog)
 
             .AddItemSlotGrid(Inventory, SendInvPacket, 1, [0], inputGrid, "inputSlot")
-            .AddItemSlotGrid(Inventory, SendInvPacket, 5, [1, 2, 3, 4, 5], outputGrid, "outputSlots")
+            .AddItemSlotGrid(Inventory, SendInvPacket, 5, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], outputGrid, "outputSlots")
 
             .EndChildElements()
             .Compose();

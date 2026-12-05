@@ -1,4 +1,3 @@
-using System;
 using ElectricalProgressive.Content.Gui;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
@@ -10,31 +9,24 @@ namespace ElectricalProgressive.Content.Block.EWoodcutter;
 
 public class InventoryEWoodcutter : InventoryGeneric, ISlotProvider
 {
+    public const int SeedSlot = 0;
+    public const int OutputSlotCount = 10;
+    public const int TotalSlots = 1 + OutputSlotCount;
+
     public ItemSlot[] Slots => slots;
 
     public InventoryEWoodcutter(ICoreAPI api)
-        : base(api)
+        : base(TotalSlots, "InvEWoodcutter-tmp", api)
     {
-        // Слоты инициализирует InventoryGeneric в методе Init
-        slots = [];
-    }
-
-    public override void LateInitialize(string inventoryID, ICoreAPI api)
-    {
-        var elems = inventoryID.Split("-");
-
-        Init(6, elems[0], elems[1]);
-
-        base.LateInitialize(inventoryID, api);
     }
 
     public override bool CanContain(ItemSlot sinkSlot, ItemSlot sourceSlot)
     {
         var slotId = GetSlotId(sinkSlot);
-        if (slotId == -1)
+        if (slotId == -1 || sourceSlot?.Itemstack == null)
             return false;
 
-        if (slotId == 0)
+        if (slotId == SeedSlot)
         {
             if (sourceSlot.Itemstack.Collectible is not ItemTreeSeed itemTreeSeed)
                 return false;
@@ -42,15 +34,11 @@ public class InventoryEWoodcutter : InventoryGeneric, ISlotProvider
             var type = itemTreeSeed.Variant["type"];
             return type switch
             {
-                // Запрещаем секвои, идеале надо смотреть существует ли logsection для такого типа дерева
-                //"redwood" => false,
-
                 _ => true,
             };
         }
 
-        var code = sourceSlot.Itemstack.Collectible.Code.Path;
-        return code.StartsWith("log") || code.Contains("stick");
+        return true;
     }
 
     public override ItemSlot? GetAutoPushIntoSlot(BlockFacing atBlockFace, ItemSlot? fromSlot)
@@ -61,15 +49,15 @@ public class InventoryEWoodcutter : InventoryGeneric, ISlotProvider
         if (fromSlot.Itemstack.Collectible is not ItemTreeSeed)
             return null;
 
-        if (Slots[0].Empty)
-            return Slots[0];
+        if (Slots[SeedSlot].Empty)
+            return Slots[SeedSlot];
 
-        var isCollectableEquals = Slots[0].Itemstack.Collectible.Equals(
-            Slots[0].Itemstack,
+        var isCollectableEquals = Slots[SeedSlot].Itemstack.Collectible.Equals(
+            Slots[SeedSlot].Itemstack,
             fromSlot.Itemstack,
             GlobalConstants.IgnoredStackAttributes);
-        if (isCollectableEquals && Slots[0].GetRemainingSlotSpace(fromSlot.Itemstack) > 0)
-            return Slots[0];
+        if (isCollectableEquals && Slots[SeedSlot].GetRemainingSlotSpace(fromSlot.Itemstack) > 0)
+            return Slots[SeedSlot];
 
         return null;
     }
@@ -95,10 +83,7 @@ public class InventoryEWoodcutter : InventoryGeneric, ISlotProvider
     protected override ItemSlot NewSlot(int slotId)
     {
         var slot = base.NewSlot(slotId);
-        if (slotId == 0)
-            slot.BackgroundIcon = MachineSlotIcons.Sapling;
-        else
-            slot.BackgroundIcon = MachineSlotIcons.Log;
+        slot.BackgroundIcon = slotId == SeedSlot ? MachineSlotIcons.Sapling : MachineSlotIcons.Log;
         return slot;
     }
 }

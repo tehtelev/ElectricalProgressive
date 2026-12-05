@@ -19,10 +19,6 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     private Stack<BlockPos> _allTreePos = new();
 
     /// <summary>
-    /// Радиус посадки саженцев
-    /// </summary>
-    private int _plantSaplingRadius;
-    /// <summary>
     /// Радиус поиска деревьев
     /// </summary>
     /// <remarks>Больше радиуса посадки, чтобы гарантировать срубание деревьев больше 1 блока</remarks>
@@ -33,15 +29,17 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     /// <remarks>Иногда деревья не полностью срубаются и остаются висеть в воздухе</remarks>
     private int _flyTreeRadius;
 
-    /// <summary>
-    /// Сколько блоков ломает за 1 тик
-    /// </summary>
-    private int _maxBlocksPerBatch;
-
     public bool IsNotEnoughEnergy { get; set; }
     public int WoodTier { get; private set; }
     public int TreeResistance { get; private set; }
     public WoodcutterStage Stage { get; private set; }
+
+    private BlockEntityAnimationUtil? AnimUtil => GetBehavior<BEBehaviorAnimatable>()?.animUtil;
+    private MeshData? _armMesh;
+    private Shape? _armShape;
+    private bool _armReady;
+    private string? _armClip;
+    private int _plantReachClip;
 
     #region ElectricalProgressive
 
@@ -59,7 +57,7 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     private InventoryEWoodcutter _inventory;
 
     /// <summary>
-    /// SlotID: 0 = input, 1-5 = output
+    /// SlotID: 0 = семена, 1-10 = выход (два ряда).
     /// </summary>
     public override InventoryBase Inventory => _inventory;
 
@@ -76,18 +74,19 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     {
         base.Initialize(api);
 
-        _plantSaplingRadius = MyMiniLib.GetAttributeInt(Block, "plantSaplingRadius", 3);
         _treeChopRadius = MyMiniLib.GetAttributeInt(Block, "treeChopRadius", 5);
         _flyTreeRadius = MyMiniLib.GetAttributeInt(Block, "flyTreeRadius", 5);
-        _maxBlocksPerBatch = MyMiniLib.GetAttributeInt(Block, "maxBlocksPerBatch", 10);
 
         _inventory.Pos = Pos;
         _inventory.LateInitialize($"{InventoryClassName}-{Pos.X}/{Pos.Y}/{Pos.Z}", api);
 
         if (Api.Side.IsClient())
+        {
+            RegisterGameTickListener(UpdateArms, 100);
             return;
+        }
 
-        var canPlantAndChop = _treeChopRadius != 0 && _plantSaplingRadius != 0;
+        var canPlantAndChop = _treeChopRadius != 0;
         if (canPlantAndChop)
         {
             RegisterGameTickListener(StageWatcher, 500);
@@ -99,23 +98,166 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     }
 
     /// <summary>
+    /// Покой — статичный меш. Пока клип играет — только аниматор, статику из чанка убираем.
+    /// </summary>
+    public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
+    {
+        if (Api?.Side == EnumAppSide.Client)
+            EnsureAnimator();
+
+        base.OnTesselation(mesher, tesselator);
+
+        var anims = AnimUtil?.activeAnimationsByAnimCode;
+        return _armClip != null || (anims != null && anims.Count > 0);
+    }
+
+    private void EnsureAnimator()
+    {
+        if (_armReady || Api?.Side != EnumAppSide.Client || AnimUtil == null)
+            return;
+
+        try
+        {
+            var location = Block?.Shape?.Base?.Clone().WithPathPrefixOnce("shapes/").WithPathAppendixOnce(".json");
+            var shape = location == null ? null : Shape.TryGet(Api, location);
+            if (shape == null)
+                return;
+
+            _armMesh = AnimUtil.CreateMesh("ewoodcutter", shape, out _armShape, null);
+            if (_armMesh == null)
+                return;
+
+            AnimUtil.InitializeAnimator("ewoodcutter", _armMesh, _armShape, new Vec3f(0, Block.Shape?.rotateY ?? 0f, 0f));
+        }
+        catch (Exception e)
+        {
+            Api.Logger.Error(e);
+        }
+
+        _armReady = true;
+    }
+
+    private void UpdateArms(float dt)
+    {
+        EnsureAnimator();
+        if (AnimUtil?.animator == null)
+            return;
+
+        var powered = !IsNotEnoughEnergy;
+        var planting = powered && Stage == WoodcutterStage.PlantTree;
+        var chopping = powered && Stage == WoodcutterStage.ChopTree;
+        var reach = 0;
+        if (planting)
+        {
+            TryFindPlantingPosition(Pos, out var plantPos);
+            reach = plantPos == null ? 1 : PlantReachBlocks(plantPos);
+        }
+        else if (chopping)
+        {
+            reach = ChopReachBlocks();
+        }
+
+        var want = chopping ? "chop" : planting ? "plant" : null;
+        if (want == _armClip && reach == _plantReachClip)
+            return;
+
+        var wasDrawingAnim = _armClip != null;
+
+        SetClip("plant1", planting);
+        SetClip("plant2", planting && reach >= 2);
+        SetClip("plant3", planting && reach >= 3);
+        SetClip("reel", planting);
+        SetClip("saw1", chopping);
+        SetClip("saw2", chopping && reach >= 2);
+        SetClip("saw3", chopping && reach >= 3);
+        SetClip("spin", chopping);
+
+        _armClip = want;
+        _plantReachClip = reach;
+
+        var nowDrawingAnim = want != null;
+        if (wasDrawingAnim != nowDrawingAnim)
+            MarkDirty(true);
+    }
+
+    private void SetClip(string code, bool play)
+    {
+        if (AnimUtil == null)
+            return;
+
+        var active = AnimUtil.activeAnimationsByAnimCode.ContainsKey(code);
+        if (play && !active)
+        {
+            var slide = code is "plant1" or "plant2" or "plant3" or "saw1" or "saw2" or "saw3";
+            AnimUtil.StartAnimation(new AnimationMetaData
+            {
+                Animation = code,
+                Code = code,
+                AnimationSpeed = code == "spin" ? 1.15f : code == "reel" ? 0.85f : code == "gears" ? 0.4f : slide ? 0.55f : 0.65f,
+                EaseInSpeed = code is "spin" or "reel" or "gears" ? 8f : slide ? 1.4f : 2.5f,
+                EaseOutSpeed = code is "spin" or "reel" or "gears" ? 4f : slide ? 1.4f : 2.5f,
+                Weight = 1,
+                BlendMode = code is "spin" or "reel" or "gears"
+                    ? EnumAnimationBlendMode.Average
+                    : EnumAnimationBlendMode.Add
+            });
+        }
+        else if (!play && active)
+        {
+            AnimUtil.StopAnimation(code);
+        }
+    }
+
+    /// <summary>
     /// Отслеживает состояние лесоруба и управляет переходами между стадиями
     /// </summary>
     private void StageWatcher(float dt)
     {
+        // Уже нашли крону: дорубаем её, даже если нижнее бревно уже снято.
+        if (_allTreePos.Count > 0)
+        {
+            ChangeStage(WoodcutterStage.ChopTree);
+            return;
+        }
+
         var newTreePos = default(BlockPos?);
 
         // Если сейчас нет дерева на рубку и не нашли новое, то занимаемся посадкой или ожиданием
-        if (_currentTreePos is null && !TryFindNearbyTree(Pos, out newTreePos))
+        if (_currentTreePos is null && !TryFindWorkTree(out newTreePos))
         {
             // Придется постоянно искать саженцы, чтобы корректно отрабатывать стадии сна и ожидания роста
             var (canPlantSapling, anySaplingExists) = TryFindPlantingPosition(Pos, out var plantPos);
 
             // Если есть семена и есть куда сажать, то сажаем
-            if (HasSeed && canPlantSapling)
+            if (HasSeed && canPlantSapling && !IsNotEnoughEnergy)
             {
-                ChangeStage(WoodcutterStage.PlantTree);
+                var now = Api.World.ElapsedMilliseconds;
+                var reach = PlantReachBlocks(plantPos!);
+                if (Stage != WoodcutterStage.PlantTree)
+                {
+                    _plantRow = reach;
+                    _plantAtMs = now + PlantSegmentMs(reach) + PlantDwellMs;
+                    ChangeStage(WoodcutterStage.PlantTree);
+                    return;
+                }
+
+                if (now < _plantAtMs)
+                    return;
+
                 PlantSapling(plantPos!);
+
+                var (canMore, _) = TryFindPlantingPosition(Pos, out var nextPos);
+                if (HasSeed && canMore && nextPos != null)
+                {
+                    var nextReach = PlantReachBlocks(nextPos);
+                    var extra = nextReach > _plantRow ? PlantSegmentMs(nextReach) : 0;
+                    _plantAtMs = now + extra + PlantDwellMs;
+                    _plantRow = nextReach;
+                    MarkDirty();
+                    return;
+                }
+
+                ChangeStage(WoodcutterStage.None);
                 return;
             }
 
@@ -153,7 +295,7 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
         }
 
         // Если позиции совпадают, но мы не можем срубить текущее, то спим
-        if (_currentTreePos == newTreePos)
+        if (newTreePos is null || _currentTreePos == newTreePos)
         {
             ChangeStage(WoodcutterStage.None);
             return;
@@ -185,7 +327,7 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     }
 
     /// <summary>
-    /// Ищет подходящее место для посадки саженца в радиусе <see cref="_plantSaplingRadius"/>
+    /// Делянка 3×3 прямо перед корпусом. Первый ряд — сразу за передней гранью 3×3.
     /// </summary>
     /// <returns>canPlantSapling - Есть свободное место <br/> anySaplingExists - Есть хотя бы 1 саженец</returns>
     private (bool canPlantSapling, bool anySaplingExists) TryFindPlantingPosition(BlockPos centerPos, out BlockPos? plantPos)
@@ -196,15 +338,25 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
         var anySaplingExists = false;
 
         var blockAccessor = Api.World.BlockAccessor;
-        var radius = _plantSaplingRadius;
+        var front = BlockFacing.NORTH;
+        if (Block.Variant != null && Block.Variant.ContainsKey("side"))
+            front = BlockFacing.FromCode(Block.Variant["side"]) ?? BlockFacing.NORTH;
 
-        for (var dx = -radius; dx <= radius; dx++)
+        var fx = front.Normali.X;
+        var fz = front.Normali.Z;
+        var rightX = -fz;
+        var rightZ = fx;
+
+        foreach (var depth in new[] { 2, 3, 4 })
         {
-            for (var dz = -radius; dz <= radius; dz++)
+            var rowHasEmpty = false;
+            BlockPos? rowFirst = null;
+
+            foreach (var lateral in new[] { 0, -1, 1 })
             {
+                var dx = fx * depth + rightX * lateral;
+                var dz = fz * depth + rightZ * lateral;
                 var candidate = centerPos.AddCopy(dx, 0, dz);
-                if (candidate == centerPos)
-                    continue;
 
                 var block = blockAccessor.GetBlock(candidate);
                 if (block.Id != 0)
@@ -218,22 +370,54 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
                     continue;
                 }
 
-                // Если нашли место под посадку, то искать его больше не нужно, только проверять на саженцы
-                if (canPlantSapling)
-                    continue;
-
-                var underPos = candidate.DownCopy();
-                var underBlock = blockAccessor.GetBlock(underPos);
-
+                var underBlock = blockAccessor.GetBlock(candidate.DownCopy());
                 if (underBlock.Fertility <= 0)
                     continue;
 
-                plantPos = candidate;
+                rowHasEmpty = true;
+                rowFirst ??= candidate;
+            }
+
+            // Сначала вся линия ближайшего ряда, потом следующий.
+            if (rowHasEmpty && !canPlantSapling)
+            {
+                plantPos = rowFirst;
                 canPlantSapling = true;
             }
         }
 
         return (canPlantSapling, anySaplingExists);
+    }
+
+    private const int PlantDwellMs = 700;
+    private int _plantRow;
+
+    /// <summary>
+    /// Ряд 1/2/3 делянки — выезд на 1/2/3 блока, чтобы барабан встал над линией.
+    /// </summary>
+    private int PlantReachBlocks(BlockPos plantPos)
+    {
+        var front = BlockFacing.NORTH;
+        if (Block.Variant != null && Block.Variant.ContainsKey("side"))
+            front = BlockFacing.FromCode(Block.Variant["side"]) ?? BlockFacing.NORTH;
+
+        var along = (plantPos.X - Pos.X) * front.Normali.X + (plantPos.Z - Pos.Z) * front.Normali.Z;
+        return GameMath.Clamp(along - 1, 1, 3);
+    }
+
+    private static int PlantSegmentMs(int reach) => reach switch
+    {
+        3 => 2400,
+        2 => 2400,
+        _ => 2200
+    };
+
+    private int ChopReachBlocks()
+    {
+        var tree = _currentTreePos;
+        if (tree == null)
+            TryFindWorkTree(out tree);
+        return tree == null ? 1 : PlantReachBlocks(tree);
     }
 
     /// <summary>
@@ -252,7 +436,7 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
             for (var dz = -radius; dz <= radius; dz++)
             {
                 var candidate = centerPos.AddCopy(dx, 0, dz);
-                if (candidate == centerPos)
+                if (InFootprint(candidate))
                     continue;
 
                 var block = blockAccessor.GetBlock(candidate);
@@ -273,6 +457,36 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
         }
 
         return treePos != null;
+    }
+
+    /// <summary>
+    /// Корпус занимает 3×3 по горизонтали и 2 блока в высоту вокруг Pos.
+    /// </summary>
+    private bool InFootprint(BlockPos p)
+    {
+        var dx = p.X - Pos.X;
+        var dy = p.Y - Pos.Y;
+        var dz = p.Z - Pos.Z;
+        return dx is >= -1 and <= 1 && dz is >= -1 and <= 1 && dy is >= 0 and <= 1;
+    }
+
+    /// <summary>
+    /// Сначала ствол на своём уровне, потом повисшие брёвна выше. Иначе после первого блока ствол остаётся в воздухе и поиск его больше не видит.
+    /// </summary>
+    private bool TryFindWorkTree(out BlockPos treePos)
+    {
+        if (TryFindNearbyTree(Pos, out treePos))
+            return true;
+
+        var height = Math.Max(_flyTreeRadius, _treeChopRadius);
+        for (var y = 1; y <= height; y++)
+        {
+            if (TryFindNearbyTree(Pos.AddCopy(0, y, 0), out treePos))
+                return true;
+        }
+
+        treePos = null!;
+        return false;
     }
 
     /// <summary>
@@ -305,16 +519,23 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
         _inventory[0].MarkDirty();
     }
 
-    private int _blocksBroken;
-    private float _leavesMul = 1;
-    private float _leavesBranchyMul = 0.8f;
+    /// <summary>Когда рука дораскладывается и только тогда кладёт семя.</summary>
+    private long _plantAtMs;
+    private long _chopAtMs;
 
     /// <summary>
     /// Обрабатывает процесс рубки дерева
     /// </summary>
     private void ChopTreeUpdate(float dt)
     {
-        if (Stage != WoodcutterStage.ChopTree || IsNotEnoughEnergy)
+        if (Stage != WoodcutterStage.ChopTree)
+            return;
+
+        var behavior = GetBehavior<BEBehaviorEWoodcutter>();
+        var request = behavior?.getPowerRequest() ?? 0f;
+        var got = behavior?.getPowerReceive() ?? 0f;
+        // Сеть ещё не отдала первый пакет: PowerSetting с прошлого тика может быть 0 при живой линии.
+        if (request > 0f && got < 1f && IsNotEnoughEnergy)
             return;
 
         if (_currentTreePos != null && _allTreePos.Count == 0)
@@ -327,50 +548,36 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
             MarkDirty();
 
             // Если FindTree не нашел дерево, то скорее всего это бревна поставленные игроком.
-            // Это проблемно, рубка таких блоков почти ничего не стоит
             if (_allTreePos.Count == 0)
             {
                 var singleTree = Api.World.BlockAccessor.GetBlock(_currentTreePos);
-                BreakBlockAndCollect(singleTree, _currentTreePos, 1f);
-                return;
+                if (singleTree.Id != 0)
+                    BreakBlockAndCollect(singleTree, _currentTreePos, 1f);
+
+                _currentTreePos = null;
             }
+
+            request = behavior?.getPowerRequest() ?? request;
+            _chopAtMs = Api.World.ElapsedMilliseconds + PlantSegmentMs(ChopReachBlocks()) + PlantDwellMs;
         }
 
-        var blocksProcessed = 0;
+        if (Api.World.ElapsedMilliseconds < _chopAtMs)
+            return;
 
-        while (blocksProcessed < _maxBlocksPerBatch && _allTreePos.Count > 0)
+        // Как топор: всё найденное дерево падает сразу, не по одному блоку.
+        while (_allTreePos.TryPop(out var pos))
         {
-            if (IsNotEnoughEnergy || !_allTreePos.TryPop(out var pos))
-                break;
-
             var block = Api.World.BlockAccessor.GetBlock(pos);
             if (block.BlockMaterial == EnumBlockMaterial.Air)
                 continue;
 
-            _blocksBroken++;
-            blocksProcessed++;
-
             var isBranchy = block.Code.Path.Contains("branchy");
             var isLeaves = block.BlockMaterial == EnumBlockMaterial.Leaves;
-
-            var dropMultiplier = isLeaves
-                ? _leavesMul
-                : isBranchy
-                    ? _leavesBranchyMul
-                    : 1f;
-
+            var dropMultiplier = isLeaves ? 0.8f : isBranchy ? 0.9f : 1f;
             BreakBlockAndCollect(block, pos, dropMultiplier);
-
-            // Обновление множителей для листьев
-            if (isLeaves && _leavesMul > 0.03f)
-                _leavesMul *= 0.85f;
-
-            if (isBranchy && _leavesBranchyMul > 0.015f)
-                _leavesBranchyMul *= 0.7f;
         }
 
-        if (_allTreePos.Count == 0)
-            ResetChoppingState();
+        ResetChoppingState();
     }
 
     /// <summary>
@@ -405,10 +612,6 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     {
         Stage = WoodcutterStage.None;
         TreeResistance = WoodTier = 0;
-
-        _blocksBroken = 0;
-        _leavesMul = 1;
-        _leavesBranchyMul = 0.8f;
         _currentTreePos = null;
 
         MarkDirty();
@@ -438,7 +641,8 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
 
         block.SpawnBlockBrokenParticles(pos);
         Api.World.BlockAccessor.SetBlock(0, pos);
-        Api.World.PlaySoundAt(block.Sounds.Break.Location, pos, 0, null, false, 16);
+        if (block.Sounds != null && block.Sounds.Break.Location != null)
+            Api.World.PlaySoundAt(block.Sounds.Break.Location, pos, 0, null, false, 16);
     }
 
     /// <summary>
@@ -582,7 +786,9 @@ public class BlockEntityEWoodcutter : BlockEntityOpenableContainer
     {
         base.FromTreeAttributes(tree, worldForResolving);
 
-        _inventory.FromTreeAttributes(tree.GetTreeAttribute("_inventory"));
+        var invTree = tree.GetTreeAttribute("_inventory");
+        if (invTree != null)
+            _inventory.FromTreeAttributes(invTree);
         if (Api != null)
             _inventory.AfterBlocksLoaded(worldForResolving);
 

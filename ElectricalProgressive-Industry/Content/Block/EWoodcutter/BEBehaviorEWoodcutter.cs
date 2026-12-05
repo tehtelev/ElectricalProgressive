@@ -5,11 +5,14 @@ using System.Linq;
 using System.Text;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 
 namespace ElectricalProgressive.Content.Block.EWoodcutter;
 
 public class BEBehaviorEWoodcutter : BlockEntityBehavior, IElectricConsumer
 {
+    public const string PowerSettingKey = "electricalprogressive:powersetting";
+
     public int PowerSetting { get; set; }
 
     /// <summary>
@@ -25,48 +28,24 @@ public class BEBehaviorEWoodcutter : BlockEntityBehavior, IElectricConsumer
     public BEBehaviorEWoodcutter(BlockEntity blockentity) : base(blockentity)
     {
 
-        _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 300);
+        _maxConsumption = MyMiniLib.GetAttributeInt(Block, "maxConsumption", 100);
         _entityEWoodcutter = blockentity as BlockEntityEWoodcutter;
 
     }
 
+    private const float IdleWatts = 20f;
+    private const float WorkWatts = 100f;
+
     private float CalculateRequest()
     {
-        var request = 0f;
-        switch (_entityEWoodcutter.Stage)
-        {
-            case BlockEntityEWoodcutter.WoodcutterStage.PlantTree:
-                request = 10f;
-                break;
+        if (IsBurned || _entityEWoodcutter is null)
+            return 0f;
 
-            case BlockEntityEWoodcutter.WoodcutterStage.WaitFullGrowth:
-                request = 5f;
-                break;
-
-            case BlockEntityEWoodcutter.WoodcutterStage.ChopTree:
-                var woodTier = _entityEWoodcutter.WoodTier;
-                var treeResistance = _entityEWoodcutter.TreeResistance;
-
-                const float basePower = 10f;
-
-                if (treeResistance == 0 && woodTier == 0)
-                    return basePower;
-
-                const float resistanceFactor = 0.8f;
-                const float tierFactor = 1.2f;
-                const float nonlinearity = 0.7f;
-
-                var power = basePower + (MathF.Pow(treeResistance, nonlinearity) * resistanceFactor * (1 + woodTier * tierFactor));
-                request = Math.Clamp(power, 0, _maxConsumption);
-                break;
-
-            case BlockEntityEWoodcutter.WoodcutterStage.None:
-            default:
-                request = 0f;
-                break;
-        }
-
-        return request;
+        return _entityEWoodcutter.Stage is
+            BlockEntityEWoodcutter.WoodcutterStage.PlantTree or
+            BlockEntityEWoodcutter.WoodcutterStage.ChopTree
+            ? WorkWatts
+            : IdleWatts;
     }
 
     public float Consume_request()
@@ -78,14 +57,21 @@ public class BEBehaviorEWoodcutter : BlockEntityBehavior, IElectricConsumer
     {
         var request = CalculateRequest();
 
-        var newValue = amount < request;
+        // Частичной мощности хватает: пила замедляется, но не бросает дерево.
+        // Встаёт только когда ватт нет совсем.
+        var newValue = request > 0f && amount < 1f;
         if (newValue != _entityEWoodcutter.IsNotEnoughEnergy)
         {
             _entityEWoodcutter.IsNotEnoughEnergy = newValue;
             _entityEWoodcutter.MarkDirty();
         }
 
-        PowerSetting = (int)amount;
+        var watts = (int)amount;
+        if (watts != PowerSetting)
+        {
+            PowerSetting = watts;
+            Blockentity.MarkDirty();
+        }
     }
 
     public float getPowerReceive()
@@ -146,5 +132,17 @@ public class BEBehaviorEWoodcutter : BlockEntityBehavior, IElectricConsumer
         }
 
         stringBuilder.AppendLine();
+    }
+
+    public override void ToTreeAttributes(ITreeAttribute tree)
+    {
+        base.ToTreeAttributes(tree);
+        tree.SetInt(PowerSettingKey, PowerSetting);
+    }
+
+    public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
+    {
+        base.FromTreeAttributes(tree, worldAccessForResolve);
+        PowerSetting = tree.GetInt(PowerSettingKey);
     }
 }

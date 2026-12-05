@@ -1,13 +1,18 @@
 using ElectricalProgressive.Utils;
 using System.Text;
+using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
+using MachineConstructAccess = global::ElectricalProgressive.Construction.MachineConstructAccess;
 
 namespace ElectricalProgressive.Content.Block.EWoodcutter;
 
-public class BlockEWoodcutter : BlockEBase
+/// <summary>
+/// 3×3×2 multiblock. Клики с dummy идут на контроллер.
+/// </summary>
+public class BlockEWoodcutter : BlockEBase, IMultiBlockInteract
 {
     public override ItemStack[] GetDrops(IWorldAccessor world, BlockPos pos, IPlayer byPlayer, float dropQuantityMultiplier = 1)
     {
@@ -22,11 +27,25 @@ public class BlockEWoodcutter : BlockEBase
         if (!world.Claims.TryAccess(byPlayer, blockSel.Position, EnumBlockAccessFlags.Use))
             return false;
 
+        return HandleInteract(world, byPlayer, blockSel.Position, blockSel);
+    }
+
+    public bool MBOnBlockInteractStart(IWorldAccessor world, IPlayer byPlayer, BlockSelection blockSel, Vec3i offsetInv)
+    {
+        if (!world.Claims.TryAccess(byPlayer, blockSel.Position, EnumBlockAccessFlags.Use))
+            return false;
+
+        var controllerPos = MachineConstructAccess.GetControllerPos(blockSel.Position, offsetInv);
+        return HandleInteract(world, byPlayer, controllerPos, blockSel);
+    }
+
+    private bool HandleInteract(IWorldAccessor world, IPlayer byPlayer, BlockPos controllerPos, BlockSelection blockSel)
+    {
         blockSel.Block = this;
 
-        var blockEntity = world.BlockAccessor.GetBlockEntity(blockSel.Position);
-        if (blockEntity is BlockEntityOpenableContainer openableContainer)
-            openableContainer.OnPlayerRightClick(byPlayer, blockSel);
+        var blockEntity = world.BlockAccessor.GetBlockEntity(controllerPos);
+        if (blockEntity is BlockEntityOpenableContainer openable)
+            openable.OnPlayerRightClick(byPlayer, blockSel);
 
         return true;
     }
@@ -36,16 +55,13 @@ public class BlockEWoodcutter : BlockEBase
         base.OnNeighbourBlockChange(world, pos, neibpos);
 
         var upPos = pos.AddCopy(BlockFacing.UP);
-
         var block = world.BlockAccessor.GetBlock(upPos);
         if (block is not BlockSapling blockSapling)
             return;
 
-        //TODO: Надо вынести все дублирования проверок на валидность саженца и тд
         var isValidType = blockSapling.Variant["type"] switch
         {
             "redwood" => false,
-
             _ => true
         };
 
@@ -70,4 +86,33 @@ public class BlockEWoodcutter : BlockEBase
                            : Lang.Get("electricalprogressivebasics:No")));
         dsc.AppendLine();
     }
+
+    public bool MBDoPartialSelection(IWorldAccessor world, BlockPos pos, Vec3i offset) => false;
+
+    public bool MBOnBlockInteractStep(float secondsUsed, IWorldAccessor world, IPlayer byPlayer,
+        BlockSelection blockSel, Vec3i offset) => false;
+
+    public void MBOnBlockInteractStop(float secondsUsed, IWorldAccessor world, IPlayer byPlayer,
+        BlockSelection blockSel, Vec3i offset)
+    {
+    }
+
+    public bool MBOnBlockInteractCancel(float secondsUsed, IWorldAccessor world, IPlayer byPlayer,
+        BlockSelection blockSel, EnumItemUseCancelReason cancelReason, Vec3i offset) => true;
+
+    public ItemStack MBOnPickBlock(IWorldAccessor world, BlockPos pos, Vec3i offset)
+        => OnPickBlock(world, MachineConstructAccess.GetControllerPos(pos, offset));
+
+    public WorldInteraction[] MBGetPlacedBlockInteractionHelp(IWorldAccessor world, BlockSelection blockSel,
+        IPlayer forPlayer, Vec3i offset)
+    {
+        var controllerPos = MachineConstructAccess.GetControllerPos(blockSel.Position, offset);
+        var sel = blockSel.Clone();
+        sel.Position = controllerPos;
+        return GetPlacedBlockInteractionHelp(world, sel, forPlayer);
+    }
+
+    public BlockSounds MBGetSounds(IBlockAccessor blockAccessor, BlockSelection blockSel, ItemStack stack,
+        Vec3i offset) =>
+        Sounds;
 }
