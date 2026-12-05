@@ -5,11 +5,29 @@
   "behaviors": [
     {
       "name": "Container"
+    },
+    {
+      "name": "HorizontalOrientable",
+      "properties": {
+        "handleDrop": false
+      }
+    },
+    {
+      "name": "Multiblock",
+      "properties": {
+        "sizex": 3,
+        "sizey": 2,
+        "sizez": 3,
+        "cposition": { "x": 1, "y": 0, "z": 1 }
+      }
     }
   ],
   "entityBehaviors": [
     {
       "name": "BEBehaviorEWoodcutter"
+    },
+    {
+      "name": "Animatable"
     },
     {
       "name": "ElectricalProgressive"
@@ -20,17 +38,17 @@
   ],
   "creativeInventory": {
     "general": [
-      "*-normal",
-      "*-burned"
+      "*-normal-*",
+      "*-burned-*"
     ],
     "electricity": [
-      "*-normal"
+      "*-normal-north"
     ]
   },
   "attributes": {
-    "blockEProperties": "main",
+    "blockEProperties": "all",
     "facesEProperties": [ "north", "east", "south", "west", "up", "down" ],
-    "maxConsumption": 300,
+    "maxConsumption": 100,
     "voltage": 32,
     "maxCurrent": 20.0,
     "isolated": true,
@@ -46,11 +64,8 @@
         }
       ]
     },
-
-    "plantSaplingRadius": 3,
     "treeChopRadius": 5,
-    "flyTreeRadius": 5,
-    "maxBlocksPerBatch": 10
+    "flyTreeRadius": 5
   },
   "variantgroups": [
     {
@@ -59,20 +74,52 @@
         "normal",
         "burned"
       ]
+    },
+    {
+      "code": "side",
+      "loadFromProperties": "abstract/horizontalorientation"
     }
   ],
-  "shape": {
-    "base": "block/ewoodcutter/ewoodcutter-{status}"
+  "shapebytype": {
+    "*-north": { "base": "block/ewoodcutter/ewoodcutter-{status}", "rotateY": 0 },
+    "*-east": { "base": "block/ewoodcutter/ewoodcutter-{status}", "rotateY": 270 },
+    "*-south": { "base": "block/ewoodcutter/ewoodcutter-{status}", "rotateY": 180 },
+    "*-west": { "base": "block/ewoodcutter/ewoodcutter-{status}", "rotateY": 90 }
   },
-  "blockmaterial": "Stone",
+  "shapeInventoryByType": {
+    "*-normal-*": { "base": "block/ewoodcutter/ewoodcutter-normal" },
+    "*-burned-*": { "base": "block/ewoodcutter/ewoodcutter-burned" }
+  },
+  "blockmaterial": "Metal",
+  "drawType": "JSON",
+  "renderPass": "OpaqueNoCull",
+  "faceCullMode": "NeverCull",
   "sidesolid": {
     "all": false
   },
   "sideopaque": {
     "all": false
   },
+  "collisionbox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 1, "z2": 1 },
+  "selectionbox": { "x1": 0, "y1": 0, "z1": 0, "x2": 1, "y2": 1, "z2": 1 },
+  "guiTransform": {
+    "rotation": { "x": -22, "y": 140, "z": 0 },
+    "origin": { "x": 0.5, "y": 0.7, "z": 0.5 },
+    "scaleXyz": { "x": 0.22, "y": 0.22, "z": 0.22 }
+  },
+  "groundTransform": {
+    "translation": { "x": 0, "y": 0.1, "z": 0 },
+    "rotation": { "x": 0, "y": -45, "z": 0 },
+    "origin": { "x": 0.5, "y": 0, "z": 0.5 },
+    "scale": 1.15
+  },
+  "tpHandTransform": {
+    "translation": { "x": -0.9, "y": -1.15, "z": -0.95 },
+    "rotation": { "x": -2, "y": 25, "z": -78 },
+    "scale": 0.22
+  },
   "resistance": 3.5,
-  "lightAbsorption": 5,
+  "lightAbsorption": 0,
   "sounds": {
     "walk": "game:walk/stone"
   },
