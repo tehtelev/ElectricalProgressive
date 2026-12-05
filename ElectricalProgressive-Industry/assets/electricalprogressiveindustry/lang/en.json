@@ -2,9 +2,6 @@
   "electricalprogressiveindustry:recipeloading": "Recipe successfully loaded",
   "electricalprogressiveindustry:blockhelp-pickup": "Pick up",
 
-  "block-ecentrifuge-*": "Processor",
-  "block-handbooktitle-ecentrifuge": "Usage",
-  "block-handbooktext-ecentrifuge": "Allows grinding and processing all perishable items/foods directly into compost. The amount of compost obtained is half that of the vanilla method. Also supports custom processing recipes, which will be displayed in the description of the processor and the item itself.<br>Supports automatic loading and unloading via hoppers.",
 
   "block-edistiller-*": "Industrial Distiller",
   "block-handbooktitle-edistiller": "Usage",
@@ -88,9 +85,6 @@
   "epress-structure-complete": "Auto-Press assembled",
   "epress-formed-hint": "Assembled Auto-Press.",
 
-  "block-edrawing-*": "Drawing Machine",
-  "block-handbooktitle-edrawing": "Usage",
-  "block-handbooktext-edrawing": "Allows creating elongated items by extruding metal. Multiblock 3×4×3, 128 V. Assemble with steel plates, copper coils, iron and copper plates (RMB on controller). Supports hoppers.",
   "eextruder-structure-complete": "Extruder assembled",
   "eextruder-formed-hint": "Assembled extruder.",
 
@@ -151,14 +145,14 @@
   "game:ecloche-eta-h": "{0} h",
   "game:ecloche-eta-m": "{0} min",
   "game:ecloche-eta-s": "{0} s",
-  "game:ecentrifuge-title-gui": "Processor",
   "game:erecycler-title-gui": "Recycler",
   "game:ehammer-title-gui": "Auto-Hammer",
   "game:epress-title-gui": "Auto-Press",
   "game:esieve-title-gui": "Electric Sieve",
-  "game:edrawing-title-gui": "Drawing Machine",
   "game:eextruder-title-gui": "Extruder",
   "block-eextruder-*": "Extruder",
+  "block-handbooktitle-eextruder": "Usage",
+  "block-handbooktext-eextruder": "Extrudes metal: cables by gauge, and with a tool head press mold — nails and rods. The mold is not consumed. Multiblock 3×4×3, 128 V. Assemble with steel plates, copper coils, iron and copper plates (RMB on controller). Supports hoppers.",
   "game:ecrusher-title-gui": "Electric Crusher",
   "game:eblastfurnace-title-gui": "Electric Blast Furnace",
   "eblastfurnace-slot-charge": "Charge",

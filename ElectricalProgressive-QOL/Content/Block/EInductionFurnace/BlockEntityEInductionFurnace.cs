@@ -21,7 +21,7 @@ enum EnumIndFurnacePacket
 
 public class BlockEntityEInductionFurnace : BlockEntityContainer
 {
-    public const float MaxTemperature = 1600f;
+    public const float MaxTemperature = 1550f; // ограничение до железа
 
     // Индукция греет шихту и доводит плавку быстрее обычного горна.
     public const float MeltSpeed = 4f;
@@ -125,7 +125,7 @@ public class BlockEntityEInductionFurnace : BlockEntityContainer
         }
     }
 
-    bool IsAssembled
+    public bool IsAssembled
     {
         get
         {
@@ -549,6 +549,10 @@ public class BlockEntityEInductionFurnace : BlockEntityContainer
 
     public override void OnReceivedClientPacket(IPlayer player, int packetid, byte[] data)
     {
+        // База рассылает пакет всем behavior'ам — без этого вызова BEBehaviorElectricalProgressive
+        // не получает MyPacketIdForServer и тултип печи показывает нули.
+        base.OnReceivedClientPacket(player, packetid, data);
+
         if (packetid < 1000)
         {
             Inventory.InvNetworkUtil.HandleClientPacket(player, packetid, data);
@@ -562,6 +566,10 @@ public class BlockEntityEInductionFurnace : BlockEntityContainer
 
     public override void OnReceivedServerPacket(int packetid, byte[] data)
     {
+        // База рассылает пакет всем behavior'ам — иначе BEBehaviorElectricalProgressive
+        // не получит ответ MyPacketIdForClient с информацией о сети.
+        base.OnReceivedServerPacket(packetid, data);
+
         if (packetid != (int)EnumIndFurnacePacket.OpenGui || Api is not ICoreClientAPI capi)
             return;
 

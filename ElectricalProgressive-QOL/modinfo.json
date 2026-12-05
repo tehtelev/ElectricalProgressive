@@ -7,10 +7,10 @@
     "Kotl"
   ],
   "description": "Additional electrical devices!",
-  "Version": "3.4.0",
+  "Version": "3.4.1",
   "dependencies": {
     "game": "1.22.0",
-    "electricalprogressivecore": "3.4.0",
-    "electricalprogressivebasics": "3.4.0"
+    "electricalprogressivecore": "3.4.1",
+    "electricalprogressivebasics": "3.4.1"
   }
 }

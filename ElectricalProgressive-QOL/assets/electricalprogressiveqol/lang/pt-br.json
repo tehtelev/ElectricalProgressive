@@ -104,6 +104,6 @@
   "block-eindfurnace-*": "Forno de indução",
   "block-eindfurnace-burned-*": "Forno de indução (queimado)",
   "block-handbooktitle-eindfurnace": "Uso",
-  "block-handbooktext-eindfurnace": "Forno de indução. Derrete metal num cadinho queimado. Multibloco 2×2×2, 128 V, 400 W, até 1600 °C. Colocado pelo livro de plantas. Montagem: 6 placas de ferro e 2 hastes de ouro, depois uma placa e 2 hastes de ferro meteórico, depois 8 bobinas de cobre e a placa. Lingotes, pedaços ou pepitas no cadinho. O metal fundido é vertido nos moldes.",
+  "block-handbooktext-eindfurnace": "Forno de indução. Derrete metal num cadinho queimado. Multibloco 2×2×2, 128 V, até 1550 °C. Lingotes, pedaços ou pepitas no cadinho. O metal fundido é vertido manualmente do cadinho para os moldes.",
   "eindfurnace-title-gui": "Forno de indução"
 }

@@ -104,6 +104,6 @@
   "block-eindfurnace-*": "Horno de inducción",
   "block-eindfurnace-burned-*": "Horno de inducción (quemado)",
   "block-handbooktitle-eindfurnace": "Uso",
-  "block-handbooktext-eindfurnace": "Horno de inducción. Funde metal en un crisol cocido. Multibloque 2×2×2, 128 V, 400 W, hasta 1600 °C. Se coloca desde el libro de planos. Montaje: 6 placas de hierro y 2 varillas de oro, luego una placa y 2 varillas de hierro meteórico, luego 8 bobinas de cobre y la placa. Lingotes, trozos o pepitas en el crisol. El fundido se vierte en moldes.",
+  "block-handbooktext-eindfurnace": "Horno de inducción. Funde metal en un crisol cocido. Multibloque 2×2×2, 128 V, hasta 1550 °C. Lingotes, trozos o pepitas en el crisol. El fundido se vierte a mano del crisol hacia los moldes.",
   "eindfurnace-title-gui": "Horno de inducción"
 }

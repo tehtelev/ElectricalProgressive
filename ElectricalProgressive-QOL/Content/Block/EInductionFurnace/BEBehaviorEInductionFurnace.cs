@@ -33,7 +33,8 @@ public class BEBehaviorEInductionFurnace : BlockEntityBehavior, IElectricConsume
     {
         base.GetBlockInfo(forPlayer, stringBuilder);
 
-        if (Furnace == null || Burned)
+        // Пока конструкция не собрана, потребление и температура не показываем
+        if (Furnace == null || Burned || !Furnace.IsAssembled)
             return;
 
         stringBuilder.AppendLine(StringHelper.Progressbar(PowerSetting * 100f / _maxConsumption));
